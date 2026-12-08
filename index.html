@@ -3,547 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b10">
-<title>GAME VAULT</title>
+<meta name="theme-color" content="#080a0f">
+<title>Game Vault</title>
 <style>
-:root{--ink:#090811;--paper:#f0edf0;--muted:#9a94a5;--line:#c9c1d455;--teal:#9bbdc5;--warm:#a46b5c;--green:#91c7a8;--gold:#d8bf8c;--red:#d98e9a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:13px/1.6 Arial,Helvetica,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1px 1px at 12% 18%,#fff9 98%,transparent),radial-gradient(1px 1px at 76% 34%,#fff8 98%,transparent),radial-gradient(1px 1px at 45% 77%,#fff8 98%,transparent),linear-gradient(135deg,transparent 49.94%,#fff1 50%,transparent 50.06%);background-size:190px 160px,230px 190px,270px 220px,100% 100%;opacity:.55}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1360px,100%);margin:auto;padding:0 48px}
-header{height:61px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d5cbd51d;position:relative;z-index:3}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:17px;height:17px;border:1px solid #eee;transform:rotate(45deg);display:grid;place-items:center;font-size:0;margin:0 4px}.brand strong{font-size:10px;letter-spacing:3.5px;font-weight:600}.brand small{display:none}
-.header-actions{display:flex;align-items:center;gap:28px}.header-actions:before{content:"01  INDEX     /     02  LIBRARY";font-size:7px;letter-spacing:2px;color:#a8a0b0;white-space:pre}
-.btn{border:1px solid #bdb3c044;background:transparent;color:var(--paper);padding:9px 14px;border-radius:0;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;transition:.2s}.btn:hover{border-color:#e4dbe8;background:#ffffff0b}.btn.primary{background:#e8e1e9;color:#111016;border-color:#e8e1e9}.btn.primary:hover{background:#fff}.btn.ghost{background:transparent}
-.hero{height:570px;position:relative;isolation:isolate;overflow:hidden;margin:0 -48px 0;padding:0;background:#090811;border-bottom:1px solid #d2c9d333}
-.hero:before{content:"";position:absolute;z-index:-1;left:8%;top:105px;width:260px;height:260px;border:1px solid #eee9f2;transform:rotate(45deg);box-shadow:0 0 0 18px #ffffff08,0 0 0 37px #ffffff05}
-.hero:after{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(34deg,transparent 0 14%,#a45f4d75 14.1%,#7c554e50 24%,transparent 24.2%),linear-gradient(34deg,transparent 0 24%,#507e8978 24.1%,#345d6c55 39%,transparent 39.2%),linear-gradient(34deg,transparent 0 60%,#6e9ba522 60.1%,transparent 77%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.hero-inner{position:absolute;inset:0;display:grid;grid-template-columns:42% 58%;align-items:center;padding:30px 8% 52px}
-.hero-number{width:210px;height:210px;border:1px solid #f1edf3;transform:rotate(45deg);display:grid;place-items:center;margin-left:12%;position:relative}
-.hero-number:before,.hero-number:after{content:"";position:absolute;inset:-18px;border:1px solid #ffffff50}.hero-number:after{inset:-36px;border-color:#ffffff20}
-.hero-number span{transform:rotate(-45deg);font-size:52px;font-weight:300;letter-spacing:2px}
-.hero-copy{position:relative;padding:50px 5% 45px 2%;text-align:center}
-.hero-copy:before{content:"";position:absolute;inset:0;border:1px solid #f1edf3;transform:skewX(0deg) rotate(0deg);clip-path:polygon(17% 0,83% 0,100% 50%,83% 100%,17% 100%,0 50%)}
-.hero-copy:after{content:"";position:absolute;inset:14px 5%;border:1px solid #ffffff25;clip-path:polygon(17% 0,83% 0,100% 50%,83% 100%,17% 100%,0 50%);pointer-events:none}
-.eyebrow{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:#b9b1c0}.hero h1{font-size:clamp(34px,5vw,68px);font-weight:300;letter-spacing:.25em;line-height:1.1;margin:20px 0 13px;text-transform:uppercase;white-space:nowrap}.hero h1 span{color:var(--teal)!important}
-.hero p{font-size:9px;line-height:1.9;letter-spacing:1px;color:#b8b0bf;max-width:330px;margin:0 auto}
-.stats{display:flex;justify-content:center;gap:25px;margin:22px auto 0}.stat{padding:0 13px;border:0;border-left:1px solid #ffffff35;background:none;min-width:70px}.stat:first-child{border:0}.stat b{display:block;font-size:16px;font-weight:400;letter-spacing:2px}.stat span{font-size:7px;text-transform:uppercase;letter-spacing:2px;color:#aaa1b1}
-.hero-bottom{position:absolute;bottom:19px;left:7%;right:7%;display:flex;justify-content:space-between;color:#9e96a7;font-size:7px;letter-spacing:2.5px;text-transform:uppercase}
-.library{display:grid;grid-template-columns:230px minmax(0,1fr);gap:65px;padding:76px 0 30px}
-.library-aside{padding-top:7px}.side-kicker{font-size:8px;letter-spacing:3px;color:var(--teal);text-transform:uppercase}.library-aside h2{font-size:30px;line-height:1.1;font-weight:300;letter-spacing:2px;margin:15px 0}.library-aside p{color:#aaa2b1;font-size:11px;line-height:1.9;margin:0}.side-rule{width:40px;height:1px;background:#a5c4ca;margin:25px 0}.side-note{font-size:8px;color:#aaa2b1;letter-spacing:1.8px;line-height:2;text-transform:uppercase}
-.library-main{min-width:0}.toolbar{display:grid;grid-template-columns:minmax(160px,1fr) 170px 170px;gap:8px;margin:0 0 15px}.field{width:100%;background:#0d0c14;border:1px solid #aaa1b344;border-radius:0;padding:11px 12px;color:var(--paper);outline:none;font-size:10px;letter-spacing:.5px}.field:focus{border-color:#9bbdc5;box-shadow:0 0 0 1px #9bbdc533}.field option{background:#0d0c14}.search-wrap{position:relative}.search-wrap input{padding-left:34px}.search-icon{position:absolute;left:12px;top:7px;color:#b8cbd0;font-size:19px}
-.tabs{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid #ffffff28;padding:0 0 12px;margin:0 0 26px}.tab{border:0;border-bottom:1px solid transparent;background:none;color:#9e96a7;padding:7px 0;font-size:8px;letter-spacing:1.7px;text-transform:uppercase}.tab:hover,.tab.active{color:#f3eef5;border-color:#a9c7ce}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 9px;border-bottom:1px solid #ffffff30;padding:0 0 10px}.section-head h2{font-size:10px;margin:0;font-weight:500;letter-spacing:3px;text-transform:uppercase}.section-head span{font-size:8px;color:#a9a0b0;letter-spacing:1.5px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:1fr;gap:0}.game{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 160px;grid-template-rows:auto auto auto;column-gap:17px;align-items:center;padding:17px 5px;border:0;border-bottom:1px solid #ffffff24;background:transparent;min-width:0;transition:background .2s}
-.game:hover{background:#ffffff08}.game-top{display:contents}.game-icon{grid-column:1;grid-row:1/4;width:46px;height:46px;border:1px solid #3c4148;display:grid;place-items:center;font-size:15px;color:#d9e3e5;background:#171a20;overflow:hidden;position:relative;flex-shrink:0}.game-icon img{width:100%;height:100%;object-fit:cover;display:block}.game-icon .icon-fallback{font-size:15px;font-weight:700;letter-spacing:1px;color:#dce7e9}
-.game .status{grid-column:3;grid-row:1;justify-self:end;font-size:7px;letter-spacing:1.4px;padding:3px 6px;border:1px solid transparent}.working{color:#9bd0b5;border-color:#578d6a55}.untested{color:#dec995;border-color:#88704455}.broken{color:#e6a3ac;border-color:#8d435255}
-.game h3{grid-column:2;grid-row:1;margin:0 0 3px;font-size:14px;font-weight:500;letter-spacing:1px}.game p{grid-column:2;grid-row:2;color:#a9a1af;font-size:10px;line-height:1.5;margin:0;min-height:0;overflow-wrap:anywhere}.meta{grid-column:2;grid-row:3;color:#8f8798;font-size:7px;letter-spacing:1.3px;text-transform:uppercase;margin-top:5px}.game-actions{grid-column:3;grid-row:2/4;display:flex;justify-content:flex-end;gap:6px}.game-actions .btn{font-size:7px;padding:8px 10px;white-space:nowrap}
-.empty{grid-column:1/-1;border:1px solid #ffffff30;padding:32px;text-align:center;color:#aaa2b1;background:transparent;font-size:11px}
-footer{border-top:1px solid #ffffff25;margin-top:50px;padding:20px 0;color:#928a9b;font-size:7px;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.modal-backdrop{position:fixed;inset:0;background:#030207e8;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#11101a;border:1px solid #aaa1b366;border-radius:0;padding:22px;box-shadow:0 25px 90px #000b}.modal h2{margin:0 0 15px;font-size:18px;font-weight:400;letter-spacing:2px;text-transform:uppercase}.modal label{display:block;font-size:9px;color:#bcb3c1;margin:13px 0 6px;letter-spacing:1px;text-transform:uppercase}.modal textarea{min-height:88px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{padding:12px 14px;background:#17252b;border:1px solid #63848b55;color:#c9e0e2;font-size:12px;margin:13px 0}.hidden{display:none!important}.admin-list{display:grid;gap:8px;margin-top:14px}.admin-row,.report{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0d0c13;border:1px solid #aaa1b32b;padding:10px}.admin-row small,.report small{display:block;color:var(--muted)}.admin-row .btn{padding:7px 9px;font-size:9px}.report{display:block}.report p{margin:5px 0;color:var(--muted);font-size:13px}
-@media(max-width:850px){.wrap{padding:0 22px}.hero{margin:0 -22px}.hero-inner{padding-left:4%;padding-right:4%;grid-template-columns:35% 65%}.hero-number{width:160px;height:160px;margin-left:8%}.hero-number span{font-size:42px}.library{grid-template-columns:180px minmax(0,1fr);gap:30px}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}}
-@media(max-width:620px){.wrap{padding:0 15px}header{height:54px}.header-actions{gap:10px}.header-actions:before{content:"01 / INDEX";font-size:6px;letter-spacing:1px}.hero{height:540px;margin:0 -15px}.hero-inner{display:flex;flex-direction:column;justify-content:center;gap:42px;padding:30px 18px 50px}.hero-number{width:115px;height:115px;margin:0}.hero-number span{font-size:31px}.hero-number:before{inset:-10px}.hero-number:after{inset:-20px}.hero-copy{width:100%;padding:38px 10px}.hero h1{font-size:clamp(26px,8vw,42px);letter-spacing:.16em;white-space:normal;margin:13px 0}.hero p{font-size:8px}.stats{gap:8px;margin-top:13px}.stat{padding-left:9px;min-width:60px}.stat b{font-size:13px}.hero-bottom{left:5%;right:5%;font-size:6px;letter-spacing:1px}.library{display:block;padding:48px 0 20px}.library-aside{margin-bottom:28px}.library-aside h2{font-size:25px;margin:8px 0}.library-aside p{max-width:400px}.side-rule,.side-note{display:none}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}.tabs{gap:13px}.game{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding:15px 0}.game-icon{grid-column:1;grid-row:1/4;width:29px;height:29px}.game h3{grid-column:2;grid-row:1;font-size:13px;padding-right:82px}.game p{grid-column:2;grid-row:2}.meta{grid-column:2;grid-row:3}.game .status{position:absolute;right:0;top:14px}.game-actions{grid-column:2;grid-row:4;justify-content:flex-start;margin-top:10px}.game-actions .btn{flex:0 0 auto}.footer{margin-top:35px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-/* Interactive motion layer */
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background:radial-gradient(420px circle at var(--mx,50%) var(--my,35%),#8fc5d8,transparent 70%);transition:opacity .25s}
-.wrap{position:relative;z-index:1}
-.hero:before{animation:diamondDrift 18s ease-in-out infinite alternate,diamondGlow 5s ease-in-out infinite}
-.hero-number{animation:numberFloat 6s ease-in-out infinite}
-.hero-number:before{animation:orbitPulse 5s ease-in-out infinite}
-.hero-number:after{animation:orbitPulse 7s ease-in-out infinite reverse}
-.hero:after{animation:lightShift 16s ease-in-out infinite alternate}
-.hero-copy:before{animation:frameBreathe 7s ease-in-out infinite}
-.hero-copy h1 span{display:inline-block;text-shadow:0 0 24px #9bbdc544;animation:titleGlow 4s ease-in-out infinite}
-.hero-cta{display:inline-flex;align-items:center;gap:12px;margin-top:22px;text-decoration:none;color:#f2edf4;font-size:8px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #a9c7ce;padding:8px 0;transition:gap .25s,color .25s}
-.hero-cta:hover{gap:20px;color:var(--teal)}
-.hero-cta i{font-style:normal;font-size:16px}
-.game{animation:rowAppear .55s both;animation-delay:calc(var(--row,0)*45ms)}
-.game:after{content:"";position:absolute;inset:0 auto 0 -120%;width:45%;background:linear-gradient(100deg,transparent,#ffffff0b,transparent);transform:skewX(-20deg);transition:left .65s;pointer-events:none}
-.game:hover:after{left:150%}
-.game-icon{transition:transform .35s,border-color .35s,box-shadow .35s}
-.game:hover .game-icon{transform:rotate(45deg) scale(1.08);border-color:#a9c7ce;box-shadow:0 0 18px #9bbdc533}
-.game h3{transition:letter-spacing .25s,color .25s}.game:hover h3{letter-spacing:1.8px;color:#d9eef0}
-.game-actions .btn{transition:transform .2s,background .2s,border-color .2s}.game-actions .btn:hover{transform:translateY(-2px)}
-.btn:active{transform:scale(.97)}
-.field:focus{transition:box-shadow .2s,border-color .2s}
-.tab{position:relative;transition:color .2s,border-color .2s}
-.section-head span{transition:color .2s}
-@keyframes diamondDrift{from{transform:rotate(45deg) translate(-7px,-4px)}to{transform:rotate(45deg) translate(12px,10px)}}
-@keyframes diamondGlow{0%,100%{box-shadow:0 0 0 18px #ffffff08,0 0 0 37px #ffffff05}50%{box-shadow:0 0 0 25px #9bbdc511,0 0 0 48px #ffffff04}}
-@keyframes numberFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
-@keyframes orbitPulse{0%,100%{opacity:.22;scale:1}50%{opacity:.7;scale:1.04}}
-@keyframes lightShift{0%{filter:hue-rotate(0deg);transform:translateX(-1%)}100%{filter:hue-rotate(16deg);transform:translateX(1%)}}
-@keyframes frameBreathe{0%,100%{opacity:.65}50%{opacity:1}}
-@keyframes titleGlow{0%,100%{text-shadow:0 0 12px #9bbdc522}50%{text-shadow:0 0 28px #9bbdc577}}
-@keyframes rowAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(hover:none){body:after{display:none}.game:after{display:none}}
-@media(prefers-reduced-motion:reduce){body:after,.hero:before,.hero-number,.hero-number:before,.hero-number:after,.hero:after,.hero-copy:before,.hero-copy h1 span,.game{animation:none!important}}
-body[data-density="compact"] .game{padding-top:10px;padding-bottom:10px}.game:hover .game-icon{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 5px 18px #0008}
-/* Editorial finish: quieter, more intentional, less template-like */
-body:before{background-image:none;opacity:0}
-body:after{display:none}
-.hero{background:linear-gradient(112deg,#101319 0%,#0b0d12 56%,#12191c 100%)}
-.hero:before{left:10%;top:115px;width:210px;height:210px;border-color:#a9c5cb33;box-shadow:none;animation:none}
-.hero:after{background:linear-gradient(112deg,transparent 0 58%,#a9c5cb0b 58.1% 72%,transparent 72.1%),linear-gradient(112deg,transparent 0 76%,#a46b5c12 76.1% 88%,transparent 88.1%);animation:none;filter:none}
-.hero-number{width:auto;height:auto;border:0;transform:none;margin-left:12%;animation:none}
-.hero-number:before,.hero-number:after{display:none}
-.hero-number span{transform:none;font-size:12px;letter-spacing:4px;color:#a9c5cb}
-.hero-copy{padding:42px 5% 42px 2%;text-align:left}
-.hero-copy:before,.hero-copy:after{display:none}
-.hero h1{font-size:clamp(34px,5vw,62px);letter-spacing:.13em;font-weight:500;margin:18px 0}
-.hero h1 span{animation:none;text-shadow:none}
-.hero p{margin:0;max-width:380px;letter-spacing:.5px;font-size:10px}
-.stats{justify-content:flex-start;margin-left:0}
-.hero-cta{margin-top:24px}
-.game{animation:none;grid-template-columns:58px minmax(0,1fr) 160px;padding:18px 10px}
-.game:after{display:none}
-.game-icon{width:52px;height:52px;border-radius:4px;background:#171a20;border-color:#343b42;transform:none!important;box-shadow:none!important}
-.game h3{font-size:14px;font-weight:600;letter-spacing:.2px}
-.game:hover h3{letter-spacing:.2px}
-.game:hover{background:#ffffff06}
-.game .status{font-size:8px;letter-spacing:.7px}
-.game-actions .btn{letter-spacing:.8px}
-.section-head h2{font-size:11px;letter-spacing:1.8px}
-.tabs{gap:17px}
-.tab{letter-spacing:1px}
-.btn,.field{border-radius:3px}
-@media(max-width:620px){
- .hero{height:510px}
- .hero-inner{gap:28px;align-items:flex-start;padding:34px 22px 50px}
- .hero-number{margin:0}
- .hero-copy{padding:8px 0;text-align:left}
- .hero h1{font-size:clamp(30px,9vw,42px)}
- .stats{justify-content:flex-start}
- .game{grid-template-columns:42px minmax(0,1fr);padding:14px 0}
- .game-icon{width:38px;height:38px}
-}
-@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-number,.game{animation:none!important}}
-
-/* GAME VAULT visual refresh */
-:root{--accent:#8d9cff;--teal:#9baeff;--ink:#080a12;--paper:#f4f5ff;--muted:#9299b2}
-body{background:radial-gradient(ellipse at 75% -10%,#28305b55,transparent 42%),#080a12;color:var(--paper)}
-header{height:72px;border-bottom-color:#aab4ff20}
-.brand strong{font-size:12px;letter-spacing:4px}
-.logo{border-color:#9baeff;box-shadow:0 0 15px #8d9cff55}
-.header-actions:before{color:#8e96b4}
-.hero{height:500px;background:linear-gradient(115deg,#10162b 0%,#0b1020 52%,#11152b 100%);border:1px solid #8d9cff22;border-radius:0 0 18px 18px;overflow:hidden}
-.hero:before{left:12%;top:100px;width:250px;height:250px;border:1px solid #9baeff35;box-shadow:0 0 80px #6576ff18}
-.hero:after{background:radial-gradient(ellipse at 82% 45%,#687cff24,transparent 40%),linear-gradient(125deg,transparent 50%,#8d9cff0b 50.1% 70%,transparent 70.1%)}
-.hero-inner{grid-template-columns:38% 62%;padding-left:9%;padding-right:9%}
-.hero-number span{color:#aab5ff;font-size:14px;letter-spacing:5px}
-.hero-copy{padding-left:4%}
-.eyebrow,.side-kicker{color:#aab5ff}
-.hero h1{font-size:clamp(38px,5.5vw,70px);letter-spacing:.12em}
-.hero h1 span{color:#aab5ff!important}
-.hero p{font-size:10px;line-height:2;color:#b8bfd8}
-.stat{border-left-color:#aab4ff33}
-.stat b{color:#f5f6ff;font-size:19px}
-.stat span{color:#9ba4c2}
-.hero-cta{border-color:#aab5ff;color:#dfe3ff}
-.hero-bottom{color:#8e98bc}
-.library{grid-template-columns:210px minmax(0,1fr);gap:44px;padding-top:62px}
-.library-aside h2{font-size:32px;letter-spacing:0;font-weight:600}
-.library-aside p{color:#a2a9c1}
-.side-rule{background:#8999ff}
-.toolbar{grid-template-columns:minmax(180px,1fr) 165px 165px;gap:10px}
-.field{background:#101426;border:1px solid #8997d52b;border-radius:8px;padding:12px 14px;color:#f4f5ff}
-.field:focus{border-color:#8d9cff;box-shadow:0 0 0 3px #8d9cff18}
-.tabs{gap:9px;border-bottom-color:#8997d52b}
-.tab{padding:8px 13px;border:1px solid transparent;border-radius:7px;color:#9da5c0}
-.tab.active{background:#8d9cff18;border-color:#8d9cff44;color:#e6e9ff}
-.section-head{border-bottom-color:#8997d52b}
-.section-head h2{font-size:12px;letter-spacing:1.5px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.game{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:8px 12px;align-content:start;min-height:180px;padding:17px;border:1px solid #8997d52b;border-radius:12px;background:linear-gradient(145deg,#12182b,#0d1120);transition:transform .2s,border-color .2s,background .2s}
-.game:hover{transform:translateY(-3px);border-color:#8d9cff88;background:linear-gradient(145deg,#171e36,#10162a)}
-.game-top{display:contents}
-.game-icon{grid-column:1;grid-row:1;width:46px;height:46px;border-radius:10px;background:#202944;border-color:#9baeff30}
-.game h3{grid-column:2;grid-row:1;align-self:center;font-size:14px;padding-right:0;margin:0}
-.game p{grid-column:1/-1;grid-row:2;min-height:34px;color:#aab1c8;font-size:11px;line-height:1.6}
-.meta{grid-column:1/-1;grid-row:3;display:flex;justify-content:space-between;gap:8px;color:#929bb9;font-size:8px;margin:0}
-.game .status{position:absolute;top:17px;right:17px;border-radius:5px;font-size:7px;padding:4px 7px}
-.game-actions{grid-column:1/-1;grid-row:4;justify-content:flex-start;margin-top:3px}
-.game-actions .btn{border-radius:7px;padding:8px 11px;font-size:8px}
-.btn{border-radius:8px;border-color:#8997d555}
-.btn.primary{background:#aab5ff;color:#101426;border-color:#aab5ff;font-weight:700}
-.btn.primary:hover{background:#c5ccff}
-.empty{border:1px dashed #8997d555;border-radius:12px;background:#101426;color:#aab1c8}
-.modal{background:#11172a;border-color:#8997d566;border-radius:14px}
-.modal .field{border-radius:8px}
-footer{border-top-color:#8997d52b;color:#8790af}
-@media(max-width:900px){.library{grid-template-columns:1fr;gap:24px}.library-aside{max-width:560px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){
- .hero{height:520px;border-radius:0 0 12px 12px}
- .hero-inner{align-items:flex-start;padding:34px 22px 50px;gap:24px}
- .hero-number{margin:0}
- .hero-copy{padding:5px 0}
- .hero h1{font-size:clamp(31px,9vw,43px)}
- .library{padding-top:40px}
- .toolbar{grid-template-columns:1fr 1fr}
- .grid{grid-template-columns:1fr;gap:10px}
- .game{min-height:165px}
- .game p{min-height:0}
-}
-
-
-/* GAME VAULT admin control room */
-.modal:has(.admin-shell){width:min(1040px,100%);padding:0;background:#0d0c14;border-color:#aaa1b344}
-.admin-shell{color:var(--paper)}
-.admin-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;border-bottom:1px solid #ffffff20;background:linear-gradient(110deg,#181722,#101018)}
-.admin-eyebrow{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
-.admin-head h2{font-size:22px;letter-spacing:2px;margin:5px 0 2px}
-.admin-subtitle{color:var(--muted);font-size:11px}
-.admin-head-actions{display:flex;gap:8px;flex-wrap:wrap}
-.admin-body{padding:22px 28px 28px}
-.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
-.admin-stat{padding:15px 16px;background:#15141e;border:1px solid #ffffff18;min-width:0}
-.admin-stat span{display:block;color:var(--muted);font-size:8px;letter-spacing:1.6px;text-transform:uppercase}
-.admin-stat strong{display:block;font-size:25px;font-weight:400;letter-spacing:1px;margin-top:5px}
-.admin-stat small{display:block;color:#9e96a7;font-size:9px;margin-top:2px}
-.admin-nav{display:flex;align-items:center;gap:6px;border-bottom:1px solid #ffffff22;margin:0 0 17px;overflow-x:auto}
-.admin-nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:11px 13px;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap}
-.admin-nav button.active{color:var(--paper);border-color:var(--teal)}
-.admin-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}
-.admin-section-head h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin:0}
-.admin-section-head p{font-size:10px;color:var(--muted);margin:4px 0 0}
-.admin-tools{display:grid;grid-template-columns:minmax(180px,1fr) 170px auto;gap:8px;margin-bottom:12px}
-.admin-game-list{display:grid;gap:7px}
-.admin-game-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;background:#13121b;border:1px solid #ffffff16;min-width:0}
-.admin-game-row .game-icon{width:40px;height:40px;grid-row:auto;grid-column:auto}
-.admin-game-main{min-width:0}
-.admin-game-main b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.admin-game-main small{display:block;color:var(--muted);font-size:9px;margin-top:3px;overflow-wrap:anywhere}
-.admin-game-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:5px}
-.admin-pill{display:inline-flex;align-items:center;border:1px solid #ffffff25;padding:2px 6px;color:#c7c0cd;font-size:8px;letter-spacing:.7px;text-transform:uppercase}
-.admin-pill.working{color:#a7d8b8;border-color:#91c7a855}
-.admin-pill.broken{color:#e6a3ac;border-color:#d98e9a66}
-.admin-pill.untested{color:#e2c99a;border-color:#d8bf8c66}
-.admin-game-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.admin-game-actions .btn{padding:7px 9px}
-.admin-empty{padding:30px 15px;text-align:center;border:1px dashed #ffffff2c;color:var(--muted);font-size:11px}
-.admin-report-list{display:grid;gap:9px}
-.admin-report-card{padding:14px 16px;background:#13121b;border:1px solid #ffffff18}
-.admin-report-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.admin-report-card b{font-size:12px}
-.admin-report-card p{color:#c4bdc9;font-size:11px;margin:8px 0}
-.admin-report-card small{color:var(--muted);font-size:9px}
-.admin-appearance-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.admin-setting{padding:15px;background:#13121b;border:1px solid #ffffff18}
-.admin-setting label{margin-top:0}
-.admin-setting input[type=color]{height:42px;padding:4px}
-.admin-setting-note{color:var(--muted);font-size:10px;line-height:1.6;margin:6px 0 0}
-.admin-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff1b;color:var(--muted);font-size:9px}
-.admin-error{padding:10px 12px;margin:0 0 12px;background:#3a2028;border:1px solid #d98e9a55;color:#f0c5cb;font-size:10px}
-@media(max-width:650px){
- .modal:has(.admin-shell){max-height:94vh}
- .admin-head{padding:18px 16px;align-items:flex-start}
- .admin-head h2{font-size:18px}
- .admin-body{padding:16px}
- .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .admin-stat{padding:11px}
- .admin-stat strong{font-size:21px}
- .admin-tools{grid-template-columns:1fr 1fr}
- .admin-tools .field:first-child{grid-column:1/-1}
- .admin-game-row{grid-template-columns:34px minmax(0,1fr);gap:9px}
- .admin-game-row .game-icon{width:34px;height:34px}
- .admin-game-actions{grid-column:2;justify-content:flex-start}
- .admin-appearance-grid{grid-template-columns:1fr}
- .admin-head-actions .btn{font-size:8px;padding:7px}
- .admin-footer{align-items:flex-start;flex-direction:column}
-}
+:root{color-scheme:dark;--bg:#080a0f;--panel:#10141d;--panel2:#151b26;--line:#252d3b;--muted:#929cad;--text:#f3f6fb;--accent:#8df0d0;--red:#ff7f8c;--yellow:#f5cb76}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#173c3b55,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{width:min(1240px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:2px;font-size:15px}.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#07100f;display:grid;place-items:center;font-size:19px}.brand span:last-child{color:var(--accent)}.nav{display:flex;gap:10px;align-items:center}.nav a,.nav button{padding:9px 13px;border:1px solid transparent;border-radius:9px;color:#bdc6d4;background:transparent;font-size:12px}.nav a:hover,.nav button:hover{border-color:var(--line);color:white}.btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#171e29;color:var(--text);font-weight:650;font-size:12px;transition:.18s}.btn:hover{transform:translateY(-1px);border-color:#526174}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100f}.btn.danger{color:#ffabb2;border-color:#63343d;background:#28151a}.hero{padding:74px 0 52px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}.eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:17px 0}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{color:var(--muted);max-width:540px;line-height:1.8;margin:0 0 24px}.hero-art{height:260px;border:1px solid #29413f;border-radius:22px;background:linear-gradient(140deg,#132b2b,#111925 55%,#172131);position:relative;overflow:hidden;display:grid;place-items:center}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #8df0d044;transform:rotate(45deg);width:180px;height:180px}.hero-art:after{width:250px;height:250px;border-color:#8df0d022}.vault-icon{z-index:1;font-size:90px;filter:drop-shadow(0 15px 25px #0008)}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{border:1px solid var(--line);background:#0e131c;border-radius:12px;padding:13px 17px;min-width:115px}.stat b{font-size:22px;display:block}.stat small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.library{padding:30px 0 70px}.section-top{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.section-top h2{font-size:24px;margin:5px 0 0;letter-spacing:-.5px}.section-top p{color:var(--muted);margin:5px 0 0;font-size:12px}.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 180px 170px;gap:10px;margin-bottom:15px}.field{width:100%;background:#0e131c;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px 13px;outline:none}.field:focus{border-color:#6dc9b1;box-shadow:0 0 0 3px #8df0d015}.field::placeholder{color:#6f7b8e}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;border-radius:8px;font-size:11px}.tab.active,.tab:hover{background:#17302d;color:var(--accent);border-color:#315a52}.result-line{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:0 0 10px}.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.game{min-width:0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#121823,#0d1119);padding:16px;display:flex;flex-direction:column;gap:12px;transition:.2s}.game:hover{border-color:#45635f;transform:translateY(-2px)}.game-head{display:flex;align-items:center;gap:12px}.game-icon{width:46px;height:46px;flex:0 0 46px;border-radius:11px;background:#1d2935;border:1px solid #344251;display:grid;place-items:center;font-weight:800;color:var(--accent);overflow:hidden}.game-icon img{width:100%;height:100%;object-fit:cover}.game-title{min-width:0;flex:1}.game h3{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game-category{font-size:10px;color:var(--muted);margin-top:3px}.status{font-size:9px;border-radius:20px;padding:4px 8px;white-space:nowrap;border:1px solid}.working{color:var(--accent);background:#14302a;border-color:#28594c}.untested{color:var(--yellow);background:#302719;border-color:#5a4829}.broken{color:#ff9da6;background:#30191f;border-color:#63333c}.game p{color:#a7b1c0;font-size:12px;line-height:1.6;margin:0;min-height:38px;overflow-wrap:anywhere}.game-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.plays{font-size:10px;color:var(--muted)}.actions{display:flex;gap:7px}.actions .btn{padding:8px 10px;font-size:10px}.empty{grid-column:1/-1;border:1px dashed #344050;border-radius:14px;padding:38px;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#788496;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.backdrop{display:none;position:fixed;inset:0;background:#03060bd9;z-index:20;align-items:center;justify-content:center;padding:16px}.backdrop.show{display:flex}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#111722;border:1px solid #354252;border-radius:16px;padding:22px;box-shadow:0 30px 90px #000b}.modal h2{margin:0 0 15px;font-size:20px}.modal label{display:block;color:#aab5c5;font-size:11px;margin:12px 0 6px}.modal textarea{min-height:80px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{padding:11px 13px;border:1px solid #66532d;background:#2b2417;color:#f5d99c;border-radius:9px;margin:12px 0;font-size:12px}.admin-list{display:grid;gap:8px;margin-top:12px}.admin-row,.report-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#0c1119;border:1px solid var(--line);border-radius:10px}.admin-row small,.report-row small{display:block;color:var(--muted);font-size:10px}.report-row{display:block}.report-row p{margin:6px 0;color:#c4ccda}.hidden{display:none!important}
+@media(max-width:900px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}}
+@media(max-width:620px){.shell{width:min(100% - 28px,1240px)}header{height:64px}.nav a{display:none}.hero{display:block;padding:52px 0 30px}.hero-art{height:170px;margin-top:28px}.vault-icon{font-size:65px}.hero h1{letter-spacing:-2px}.stats{gap:7px}.stat{min-width:0;flex:1;padding:10px}.stat b{font-size:18px}.section-top{align-items:start;display:block}.section-top .btn{margin-top:12px}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.games{grid-template-columns:1fr}.game{padding:14px}.game p{min-height:0}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
 <header>
- <div class="brand"><div class="logo"></div><div><strong>GAME VAULT</strong></div></div>
- <div class="header-actions"><button class="btn ghost" id="adminBtn">Admin / Access</button></div>
+ <a class="brand" href="#"><span class="brand-mark">✦</span><span>GAME <span>VAULT</span></span></a>
+ <nav class="nav"><a href="#library">Browse games</a><a href="#about">About</a><button onclick="openAdmin()">Admin ↗</button></nav>
 </header>
-<section class="hero">
- <div class="hero-inner">
-  <div class="hero-number"><span>01</span></div>
-  <div class="hero-copy">
-   <div class="eyebrow">The browser game collection</div>
-   <h1>GAME <span>VAULT</span></h1>
-   <p>DISCOVER A NEW WORLD OF PLAY. EXPLORE THE COLLECTION, FIND YOUR NEXT GAME, AND HELP KEEP THE ARCHIVE ALIVE.</p>
-   <div class="stats">
-    <div class="stat"><b id="totalGames">0</b><span>Games</span></div>
-    <div class="stat"><b id="totalPlays">0</b><span>Launches</span></div>
-    <div class="stat"><b id="workingGames">0</b><span>Working</span></div>
-   </div>
-   <a class="hero-cta" href="#library">EXPLORE THE COLLECTION <i>↘</i></a>
-  </div>
- </div>
- <div class="hero-bottom"><span>GV / DIGITAL GAME INDEX</span><span>EXPLORE · PLAY · REPORT</span><span>EST. 2026</span></div>
+<main>
+<section class="hero" id="about">
+ <div><div class="eyebrow">Your browser-game archive</div><h1>FIND YOUR<br>NEXT <em>GAME.</em></h1><p>A community-built vault of browser games. Search the collection, discover something new, and flag links that need fixing.</p>
+ <div class="stats"><div class="stat"><b id="totalGames">0</b><small>Games listed</small></div><div class="stat"><b id="workingGames">0</b><small>Working links</small></div><div class="stat"><b id="totalPlays">0</b><small>Total launches</small></div></div></div>
+ <div class="hero-art"><div class="vault-icon">🎮</div></div>
 </section>
 <section class="library" id="library">
- <aside class="library-aside">
-  <div class="side-kicker">02 / The collection</div>
-  <h2>Find your next game.</h2>
-  <p>A growing, community-maintained index of browser games. Browse the archive, launch a game, and flag links that need attention.</p>
-  <div class="side-rule"></div>
-  <div class="side-note">OPEN TO EVERYONE<br>CURATED BY THE COMMUNITY<br>UPDATED REGULARLY</div>
- </aside>
- <div class="library-main">
-  <div class="toolbar">
-   <div class="search-wrap"><span class="search-icon">⌕</span><input class="field" id="search" placeholder="Search the collection..." autocomplete="off"></div>
-   <select class="field" id="category"><option value="">All categories</option><option>Action</option><option>FPS</option><option>Horror</option><option>Multiplayer</option><option>Racing</option><option>Strategy</option><option>Other</option></select>
-   <select class="field" id="sort"><option value="popular">Most used</option><option value="newest">Recently added</option><option value="az">A to Z</option></select>
-  </div>
-  <div class="tabs" id="statusTabs">
-   <button class="tab active" data-status="all">All games</button>
-   <button class="tab" data-status="working">Working</button>
-   <button class="tab" data-status="untested">Not tried</button>
-   <button class="tab" data-status="broken">Not working</button>
-  </div>
-  <div class="section-head"><h2 id="listTitle">Most played</h2><span id="resultCount">0 games</span></div>
-  <div class="grid" id="gamesGrid"><div class="empty">Loading the vault...</div></div>
- </div>
+ <div class="section-top"><div><div class="eyebrow">The collection</div><h2>Explore the vault</h2><p>Find a game. Open it. Let us know if a link is broken.</p></div><button class="btn primary" onclick="openSuggest()">＋ Suggest a game</button></div>
+ <div class="toolbar"><input class="field search" id="search" placeholder="Search games..." autocomplete="off"><select class="field" id="category"><option value="">All categories</option></select><select class="field" id="sort"><option value="popular">Most played</option><option value="newest">Recently added</option><option value="az">A to Z</option></select></div>
+ <div class="tabs" id="statusTabs"><button class="tab active" data-status="all">All games</button><button class="tab" data-status="working">Working</button><button class="tab" data-status="untested">Not tried</button><button class="tab" data-status="broken">Not working</button></div>
+ <div class="result-line"><span id="listTitle">All games</span><span id="resultCount">Loading...</span></div>
+ <div class="games" id="gamesGrid"><div class="empty">Loading the vault...</div></div>
 </section>
-<footer><span>GAME VAULT · DIGITAL GAME INDEX</span><span>Found a broken link? Flag it for review.</span></footer>
+</main>
+<footer><span>GAME VAULT · COMMUNITY GAME INDEX</span><span>Found a broken link? Flag it so it can be checked.</span></footer>
 </div>
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+<div class="backdrop" id="backdrop" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/*
-  SETUP: Paste your Supabase Project URL and anon/public key below.
-  Never put a service_role key in this public website.
-*/
-const SUPABASE_URL = "https://agbhdxbbdxvzxqufdnhw.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_0r1tcIN6waR0GDShE65rgw_FRLi5oe9";
-const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
-const db = configured && window.supabase && typeof window.supabase.createClient === "function" ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-let games = [], currentStatus = "all", adminMode = false, adminPassword = "", adminReportCounts = {};
-
-async function adminRequest(action, data = {}) {
- if (!db) return { error: new Error("Database connection unavailable.") };
- try {
-  const { data: result, error } = await db.functions.invoke("game-vault-admin", {
-   body: { password: adminPassword, action, data }
-  });
-  if (error) {
-   let message = error.message || "Admin request failed.";
-   const response = error.context;
-   if (response && typeof response.clone === "function") {
-    try {
-     const body = await response.clone().json();
-     const detail = body?.error || body?.message || body?.details || body?.hint;
-     if (detail) message = String(detail);
-     else message += " (HTTP " + response.status + ")";
-    } catch {
-     try {
-      const bodyText = (await response.clone().text()).trim();
-      if (bodyText) message = bodyText.slice(0, 500);
-      else message += " (HTTP " + response.status + ")";
-     } catch {
-      message += response.status ? " (HTTP " + response.status + ")" : "";
-     }
-    }
-   }
-   return { error: new Error(message) };
-  }
-  if (!result?.success) return { error: new Error(result?.error || "Admin request failed.") };
-  return { data: result.data ?? null };
- } catch (error) {
-  return { error: new Error(error?.message || "Could not contact the admin service.") };
- }
-}
-
-const $ = id => document.getElementById(id);
-const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const statusLabel = s => s==="working"?"Working":s==="broken"?"Not working":"Not tried";
-const cleanCategory = value => String(value || "Other").trim().replace(/\s+/g," ") || "Other";
-const categoryKey = value => cleanCategory(value).toLocaleLowerCase();
-function updateCategoryOptions(){
- const select=$("category"), previous=select.value;
- const categories=[...new Map(games.map(g=>[categoryKey(g.category),cleanCategory(g.category)])).values()].sort((a,b)=>a.localeCompare(b));
- select.innerHTML=`<option value="">All categories</option>`+categories.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
- const match=categories.find(c=>categoryKey(c)===categoryKey(previous));select.value=match||"";
-}
-const statusClass = s => s==="working"?"working":s==="broken"?"broken":"untested";
-function modal(content){$("modal").innerHTML=content;$("modalBackdrop").classList.add("show")}
-function closeModal(){$("modalBackdrop").classList.remove("show")}
-$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
-function demoGames(){return [
-{id:"demo1",name:"Neon Drift",description:"A fast arcade racing game. Replace this sample with a real game link.",category:"Racing",url:"https://example.com",status:"working",play_count:1240},
-{id:"demo2",name:"Pixel Ops",description:"A quick-action browser shooter. Replace this sample with a real game link.",category:"FPS",url:"https://example.com",status:"untested",play_count:320},
-{id:"demo3",name:"The Backrooms",description:"Explore a strange maze and see how far you get.",category:"Horror",url:"https://example.com",status:"untested",play_count:185}
-]}
-async function loadGames(){
- if(!db){games=demoGames();render();const note=document.createElement("div");note.className="notice";note.textContent="Demo mode: the database connection could not start, so live games and admin features are unavailable. Check that the Supabase library can load."; $("gamesGrid").prepend(note);return}
- const {data,error}=await db.from("games").select("*").order("play_count",{ascending:false});
- if(error){$("gamesGrid").innerHTML=`<div class="empty">Couldn't load games. Check your Supabase setup and database policies.<br><small>${escapeHtml(error.message)}</small></div>`;return}
- games=data||[];updateCategoryOptions();render();
-}
-function gameIcon(g){const initials=escapeHtml((g.name||"?").trim().slice(0,2).toUpperCase());return g.icon_url?`<div class="game-icon"><img src="${escapeHtml(g.icon_url)}" alt="${initials}" loading="lazy"></div>`:`<div class="game-icon"><span class="icon-fallback">${initials}</span></div>`}
+const SUPABASE_URL="https://agbhdxbbdxvzxqufdnhw.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_0r1tcIN6waR0GDShE65rgw_FRLi5oe9";
+const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let games=[],currentStatus="all",adminPassword="",adminMode=false;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const statusLabel=s=>s==="working"?"Working":s==="broken"?"Not working":"Not tried";
+const statusClass=s=>s==="working"?"working":s==="broken"?"broken":"untested";
+function modal(html){$("modal").innerHTML=html;$("backdrop").classList.add("show")}
+function closeModal(){$("backdrop").classList.remove("show")}
+function updateCategories(){const el=$("category"),old=el.value,cats=[...new Set(games.map(g=>g.category||"Other"))].sort();el.innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");el.value=cats.includes(old)?old:""}
 function render(){
  const q=$("search").value.trim().toLowerCase(),cat=$("category").value,sort=$("sort").value;
- let list=games.filter(g=>(currentStatus==="all"||g.status===currentStatus)&&(!cat||categoryKey(g.category)===categoryKey(cat))&&(!q||(g.name+" "+g.description+" "+g.category).toLowerCase().includes(q)));
+ let list=games.filter(g=>(currentStatus==="all"||g.status===currentStatus)&&(!cat||g.category===cat)&&(!q||[g.name,g.description,g.category].join(" ").toLowerCase().includes(q)));
  if(sort==="popular")list.sort((a,b)=>(b.play_count||0)-(a.play_count||0));
  if(sort==="newest")list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
- if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
- $("totalGames").textContent=games.length;$("totalPlays").textContent=games.reduce((n,g)=>n+(g.play_count||0),0).toLocaleString();$("workingGames").textContent=games.filter(g=>g.status==="working").length;
- $("resultCount").textContent=`${list.length} ${list.length===1?"game":"games"}`;$("listTitle").textContent=sort==="popular"?"Most played":sort==="newest"?"Recently added":"Games";
- $("gamesGrid").innerHTML=list.length?list.map((g,index)=>`<article class="game" style="--row:${index}">
-  <div class="game-top">${gameIcon(g)}<span class="status ${statusClass(g.status)}">${statusLabel(g.status)}</span></div>
-  <h3>${escapeHtml(g.name)}</h3><p>${escapeHtml(g.description||"No description yet.")}</p>
-  <div class="meta"><span>${escapeHtml(g.category||"Other")}</span><span>▶ ${(g.play_count||0).toLocaleString()} plays</span></div>
-  <div class="game-actions"><button class="btn primary" onclick="playGame('${escapeHtml(g.id)}')">Play now ↗</button><button class="btn" onclick="reportGame('${escapeHtml(g.id)}')">Flag link</button></div>
- </article>`).join(""):`<div class="empty">No games found. Try another search or filter.</div>`;
+ if(sort==="az")list.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ $("totalGames").textContent=games.length;$("workingGames").textContent=games.filter(g=>g.status==="working").length;$("totalPlays").textContent=games.reduce((n,g)=>n+(Number(g.play_count)||0),0).toLocaleString();
+ $("resultCount").textContent=list.length+" "+(list.length===1?"game":"games");$("listTitle").textContent=sort==="popular"?"Most played":sort==="newest"?"Recently added":"Game results";
+ $("gamesGrid").innerHTML=list.length?list.map(g=>'<article class="game"><div class="game-head"><div class="game-icon">'+(g.icon_url?'<img src="'+esc(g.icon_url)+'" alt="">':esc((g.name||"?").slice(0,2).toUpperCase()))+'</div><div class="game-title"><h3>'+esc(g.name)+'</h3><div class="game-category">'+esc(g.category||"Other")+'</div></div><span class="status '+statusClass(g.status)+'">'+statusLabel(g.status)+'</span></div><p>'+esc(g.description||"No description yet.")+'</p><div class="game-foot"><span class="plays">↗ '+Number(g.play_count||0).toLocaleString()+' launches</span><div class="actions"><button class="btn" onclick="reportGame('+JSON.stringify(String(g.id))+')">Flag</button><button class="btn primary" onclick="playGame('+JSON.stringify(String(g.id))+')">Play ↗</button></div></div></article>').join(""):'<div class="empty">No games found. Try changing your search or filters.</div>';
+}
+async function loadGames(){
+ if(!db){$("gamesGrid").innerHTML='<div class="empty">Could not connect to the game database. Check your internet connection and Supabase settings.</div>';return}
+ const {data,error}=await db.from("games").select("*").order("play_count",{ascending:false});
+ if(error){$("gamesGrid").innerHTML='<div class="empty">Games could not be loaded: '+esc(error.message)+'</div>';return}
+ games=data||[];updateCategories();render();
 }
 async function playGame(id){
  const g=games.find(x=>String(x.id)===String(id));if(!g)return;
- if(!/^https?:\/\//i.test(g.url)){alert("This game link is invalid.");return}
- // Open immediately so the browser does not treat the new tab as a popup.
+ if(!/^https?:\/\//i.test(g.url||"")){alert("This game does not have a valid web link yet.");return}
  window.open(g.url,"_blank","noopener,noreferrer");
- const previous=g.play_count||0;
- g.play_count=previous+1;render();
- if(db){
-  const {error}=await db.rpc("record_game_play",{game_id:id});
-  if(error){g.play_count=previous;render();console.error("Could not record this play:",error.message)}
- }
+ await db.from("games").update({play_count:(Number(g.play_count)||0)+1}).eq("id",g.id);
+ g.play_count=(Number(g.play_count)||0)+1;render();
 }
-function reportGame(id){
- const g=games.find(x=>String(x.id)===String(id));if(!g)return;
- modal(`<h2>Flag a game link</h2><p style="color:var(--muted);font-size:13px">Report <b>${escapeHtml(g.name)}</b> so the site owner can check it.</p>
- <label>What's wrong? (optional)</label><textarea class="field" id="reportMessage" placeholder="e.g. The page won't load..."></textarea>
- <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitReport('${escapeHtml(id)}')">Send report</button></div>`);
-}
+function reportGame(id){modal('<h2>Flag a broken link</h2><p style="color:var(--muted)">Tell us what happened so the link can be checked.</p><label>What went wrong? (optional)</label><textarea class="field" id="reportMessage" maxlength="1000" placeholder="The page does not load..."></textarea><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitReport('+JSON.stringify(id)+')">Send report</button></div>')}
 async function submitReport(id){
- const message=$("reportMessage").value.trim();
- if(!db){alert("Reports will work once the website is connected to Supabase.");return}
- const {error}=await db.from("reports").insert({game_id:id,message});
- if(error){alert("Couldn't send report: "+error.message);return}
+ if(!db){alert("The report service is unavailable.");return}
+ const message=$("reportMessage").value.trim();const {error}=await db.from("reports").insert({game_id:id,message});
+ if(error){alert("Could not send report: "+error.message);return}
  closeModal();alert("Thanks! Your report has been sent.");
 }
-$("adminBtn").onclick=()=>openAdmin();
-async function openAdmin(){
- if(!db){modal(`<h2>Admin unavailable</h2><p>Supabase could not connect. Please try again later.</p><div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button></div>`);return}
- if(adminPassword){adminMode=true;await showAdmin();return}
- modal(`<h2>Admin access</h2><label>Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminLogin()"><div id="loginError" style="color:var(--red);font-size:12px;margin-top:8px"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="adminLogin()">Continue</button></div>`);
+function openSuggest(){modal('<h2>Suggest a game</h2><p style="color:var(--muted)">Game suggestions are currently handled by the site owner. Use the contact details provided by them if available.</p><div class="modal-actions"><button class="btn primary" onclick="closeModal()">Got it</button></div>')}
+async function adminRequest(action,data={}){
+ const {data:result,error}=await db.functions.invoke("game-vault-admin",{body:{password:adminPassword,action,data}});
+ if(error){let message=error.message||"Admin request failed";const response=error.context;if(response?.clone){try{const body=await response.clone().json();message=body?.error||message}catch{}}return {error:new Error(message)}}
+ if(!result?.success)return {error:new Error(result?.error||"Admin request failed")};return {data:result.data??null};
+}
+function openAdmin(){
+ if(!db){modal('<h2>Admin unavailable</h2><p>Database connection could not be started.</p>');return}
+ if(adminPassword){showAdmin();return}
+ modal('<h2>Admin access</h2><label>Admin password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password"><div id="loginError" class="notice hidden"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="adminLogin()">Sign in</button></div>');
+ $("adminPassword").addEventListener("keydown",e=>{if(e.key==="Enter")adminLogin()});
 }
 async function adminLogin(){
- const password=$("adminPassword").value;
- if(!password){$("loginError").textContent="Enter your password.";return}
+ const password=$("adminPassword").value;if(!password){$("loginError").textContent="Enter your password";$("loginError").classList.remove("hidden");return}
  const {error}=await db.functions.invoke("game-vault-admin",{body:{password,action:"login",data:{}}});
- if(error){$("loginError").textContent="Login failed. Check your password and try again.";return}
- adminPassword=password;adminMode=true;closeModal();await showAdmin();
+ if(error){$("loginError").textContent="Login failed. Check the password and try again.";$("loginError").classList.remove("hidden");return}
+ adminPassword=password;adminMode=true;showAdmin();
 }
 async function showAdmin(){
- const {data:reportRows,error:reportError}=await adminRequest("get_reports");
- const reports=reportRows||[];
- const reportCounts={};
- reports.forEach(r=>{reportCounts[r.game_id]=(reportCounts[r.game_id]||0)+1});
- adminReportCounts=reportCounts;
- const plays=games.reduce((n,g)=>n+(Number(g.play_count)||0),0);
- const working=games.filter(g=>g.status==="working").length;
- const needsCheck=games.filter(g=>g.status!=="working").length;
- modal(`<div class="admin-shell">
-  <div class="admin-head"><div><div class="admin-eyebrow">GAME VAULT / CONTROL ROOM</div><h2>Admin dashboard</h2><div class="admin-subtitle">Manage your library, links and visitor feedback.</div></div><div class="admin-head-actions"><button class="btn" onclick="adminLogout()">Sign out</button></div></div>
-  <div class="admin-body">
-   ${reportError?'<div class="admin-error">Reports could not be loaded: '+escapeHtml(reportError.message)+'</div>':''}
-   <div class="admin-stats">
-    <div class="admin-stat"><span>Total games</span><strong>${games.length.toLocaleString()}</strong><small>In your library</small></div>
-    <div class="admin-stat"><span>Working links</span><strong>${working.toLocaleString()}</strong><small>Marked as working</small></div>
-    <div class="admin-stat"><span>Needs checking</span><strong>${needsCheck.toLocaleString()}</strong><small>Untested or broken</small></div>
-    <div class="admin-stat"><span>Total plays</span><strong>${plays.toLocaleString()}</strong><small>${reports.length.toLocaleString()} open reports</small></div>
-   </div>
-   <nav class="admin-nav"><button class="active" onclick="showAdmin()">Games library</button><button onclick="showReports()">Visitor reports ${reports.length?'<span>('+reports.length+')</span>':''}</button><button onclick="appearanceForm()">Appearance</button></nav>
-   <div class="admin-section-head"><div><h3>Game library</h3><p>Search, update or remove games in your directory.</p></div><button class="btn primary" onclick="gameForm()">＋ Add game</button></div>
-   <div class="admin-tools"><input class="field" id="adminGameSearch" placeholder="Search games by name or category..." oninput="renderAdminGames()"><select class="field" id="adminStatusFilter" onchange="renderAdminGames()"><option value="all">All statuses</option><option value="working">Working</option><option value="untested">Not tried</option><option value="broken">Not working</option></select><button class="btn" onclick="loadGames().then(showAdmin)">Refresh</button></div>
-   <div id="adminGamesList" class="admin-game-list"></div>
-   <div class="admin-footer"><span>Changes are saved to your live GAME VAULT database.</span><span>${games.length.toLocaleString()} games shown in library</span></div>
-  </div>
- </div>`);
- renderAdminGames(reportCounts);
+ const {data:reports,error}=await adminRequest("get_reports");
+ modal('<h2>Vault administration</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="gameForm()">＋ Add game</button><button class="btn" onclick="showAdmin()">Refresh reports</button><button class="btn" onclick="adminLogout()">Log out</button></div><h3 style="margin:22px 0 8px">Manage games ('+games.length+')</h3><div class="admin-list">'+(games.map(g=>'<div class="admin-row"><div><strong>'+esc(g.name)+'</strong><small>'+esc(g.category||"Other")+' · '+statusLabel(g.status)+'</small></div><div style="display:flex;gap:6px"><button class="btn" onclick="gameForm('+JSON.stringify(String(g.id))+')">Edit</button><button class="btn danger" onclick="deleteGame('+JSON.stringify(String(g.id))+')">Delete</button></div></div>').join("")||'<p>No games yet.</p>')+'</div><h3 style="margin:22px 0 8px">Broken-link reports</h3>'+(error?'<div class="notice">Reports could not be loaded: '+esc(error.message)+'</div>':(reports||[]).map(r=>'<div class="report-row"><strong>'+esc(r.games?.name||"Unknown game")+'</strong><p>'+esc(r.message||"No details supplied")+'</p><small>'+esc(r.created_at?new Date(r.created_at).toLocaleString():"")+'</small><div style="text-align:right;margin-top:8px"><button class="btn danger" onclick="resolveReport('+JSON.stringify(String(r.id))+')">Resolve / delete</button></div></div>').join("")||'<p style="color:var(--muted)">No reports waiting. Nice.</p>'));
 }
-function renderAdminGames(reportCounts=adminReportCounts){
- const host=$("adminGamesList");if(!host)return;
- const q=($("adminGameSearch")?.value||"").trim().toLowerCase();
- const status=$("adminStatusFilter")?.value||"all";
- const filtered=games.filter(g=>(status==="all"||g.status===status)&&(!q||[g.name,g.category,g.description].some(v=>String(v||"").toLowerCase().includes(q))));
- if(!filtered.length){host.innerHTML='<div class="admin-empty">No games match that search. Try another name or status filter.</div>';return}
- host.innerHTML=filtered.map(g=>`<div class="admin-game-row">
-  ${gameIcon(g)}
-  <div class="admin-game-main"><b>${escapeHtml(g.name)}</b><small>${escapeHtml(g.category||"Other")} · ${(Number(g.play_count)||0).toLocaleString()} plays · ${reportCounts[g.id]||0} reports</small><div class="admin-game-meta"><span class="admin-pill ${statusClass(g.status)}">${statusLabel(g.status)}</span></div></div>
-  <div class="admin-game-actions"><button class="btn" onclick="gameForm('${escapeHtml(g.id)}')">Edit</button><button class="btn" onclick="deleteGame('${escapeHtml(g.id)}')">Delete</button></div>
- </div>`).join("");
-}
-
-async function appearanceForm(){
- const a={accent:"#a9c5cb",background:"#090a0d",density:"comfortable"};
- modal(`<div class="admin-shell"><div class="admin-head"><div><div class="admin-eyebrow">GAME VAULT / CUSTOMISATION</div><h2>Appearance</h2><div class="admin-subtitle">Adjust the visual style of your public library.</div></div><div class="admin-head-actions"><button class="btn" onclick="showAdmin()">Back to dashboard</button></div></div>
- <div class="admin-body"><div class="admin-appearance-grid">
-  <div class="admin-setting"><label for="aAccent">Accent colour</label><input class="field" id="aAccent" type="color" value="${a.accent}"><p class="admin-setting-note">Used for highlights, active filters and small interface details.</p></div>
-  <div class="admin-setting"><label for="aBackground">Background colour</label><input class="field" id="aBackground" type="color" value="${a.background}"><p class="admin-setting-note">Sets the main background behind the library.</p></div>
-  <div class="admin-setting"><label for="aDensity">Directory spacing</label><select class="field" id="aDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select><p class="admin-setting-note">Choose roomier rows or a denser game list.</p></div>
- </div><div id="appearanceError" class="admin-error" style="display:none;margin-top:14px"></div><div class="admin-footer"><span>Changes apply to the public site.</span><div class="admin-head-actions"><button class="btn" onclick="showAdmin()">Cancel</button><button class="btn primary" onclick="saveAppearance()">Save appearance</button></div></div></div></div>`);
- $("aDensity").value=a.density||"comfortable";
-}
-async function saveAppearance(){
- const settings={accent:$("aAccent").value,background:$("aBackground").value,density:$("aDensity").value};
- const {error}=await adminRequest("save_settings",{settings});
- if(error){$("appearanceError").style.display="block";$("appearanceError").textContent=error.message;return}
- document.documentElement.style.setProperty("--accent",settings.accent);
- document.documentElement.style.setProperty("--teal",settings.accent);
- document.body.style.background=settings.background;
- document.body.dataset.density=settings.density;
- showAdmin();
-}
-
+function adminLogout(){adminPassword="";adminMode=false;closeModal()}
 function gameForm(id){
- const g=games.find(x=>String(x.id)===String(id))||{name:"",description:"",category:"Other",url:"",status:"untested"};
- modal(`<h2>${id?"Edit game":"Add a game"}</h2>
- <label>Game name</label><input class="field" id="gName" value="${escapeHtml(g.name)}">
- <label>Game link</label><input class="field" id="gUrl" type="url" placeholder="https://..." value="${escapeHtml(g.url)}">
- <label>Description</label><textarea class="field" id="gDesc">${escapeHtml(g.description)}</textarea>\n <label>Game icon image URL (optional)</label><input class="field" id="gIcon" type="url" placeholder="https://.../cover.jpg" value="${escapeHtml(g.icon_url||"")}">
- <label>Category</label><input class="field" id="gCategory" list="categoryChoices" value="${escapeHtml(cleanCategory(g.category))}" placeholder="e.g. Action"><datalist id="categoryChoices">${[...new Set([...games.map(x=>cleanCategory(x.category)),"Action","FPS","Horror","Multiplayer","Racing","Strategy","Other"])].sort().map(c=>`<option value="${escapeHtml(c)}"></option>`).join("")}</datalist>
- <label>Link status</label><select class="field" id="gStatus"><option value="working" ${g.status==="working"?"selected":""}>Working</option><option value="untested" ${g.status==="untested"?"selected":""}>Not tried</option><option value="broken" ${g.status==="broken"?"selected":""}>Not working</option></select>
- <div id="gameError" style="color:var(--red);font-size:12px;margin-top:8px"></div><div class="modal-actions"><button class="btn" onclick="showAdmin()">Back</button><button class="btn primary" onclick="saveGame('${id||""}')">Save game</button></div>`);
+ const g=games.find(x=>String(x.id)===String(id))||{};
+ modal('<h2>'+(id?'Edit game':'Add a game')+'</h2><label>Game name</label><input class="field" id="gName" value="'+esc(g.name||"")+'" placeholder="Game title"><label>Game URL</label><input class="field" id="gUrl" value="'+esc(g.url||"")+'" placeholder="https://..."><label>Description</label><textarea class="field" id="gDescription" maxlength="500">'+esc(g.description||"")+'</textarea><label>Category</label><input class="field" id="gCategory" value="'+esc(g.category||"Other")+'" placeholder="Action, FPS, Racing..."><label>Icon image URL (optional)</label><input class="field" id="gIcon" value="'+esc(g.icon_url||"")+'" placeholder="https://..."><label>Status</label><select class="field" id="gStatus"><option value="untested">Not tried</option><option value="working">Working</option><option value="broken">Not working</option></select><div class="modal-actions"><button class="btn" onclick="showAdmin()">Cancel</button><button class="btn primary" onclick="saveGame('+JSON.stringify(id||"")+')">Save game</button></div>');
+ $("gStatus").value=g.status||"untested";
 }
 async function saveGame(id){
  const name=$("gName").value.trim(),url=$("gUrl").value.trim();
- if(!name||!/^https?:\/\//i.test(url)){$("gameError").textContent="Enter a game name and a valid http(s) link.";return}
- const payload={name,url,description:$("gDesc").value.trim(),category:cleanCategory($("gCategory").value),status:$("gStatus").value,icon_url:$("gIcon").value.trim()||null};
+ if(!name||!/^https?:\/\//i.test(url)){alert("Enter a game name and a valid http or https link.");return}
+ const payload={name,url,description:$("gDescription").value.trim(),category:$("gCategory").value.trim()||"Other",icon_url:$("gIcon").value.trim()||null,status:$("gStatus").value};
  const result=id?await adminRequest("update_game",{id,...payload}):await adminRequest("add_game",payload);
- if(result.error){$("gameError").textContent=result.error.message;return}
- await loadGames();showAdmin();
+ if(result.error){alert("Could not save game: "+result.error.message);return}
+ closeModal();await loadGames();showAdmin();
 }
 async function deleteGame(id){
- if(!confirm("Delete this game?"))return;
- const {error}=await adminRequest("delete_game",{id});if(error){alert(error.message);return}
+ if(!confirm("Delete this game from the vault?"))return;
+ const {error}=await adminRequest("delete_game",{id});if(error){alert("Could not delete game: "+error.message);return}
  await loadGames();showAdmin();
 }
-async function showReports(){
- const {data,error}=await adminRequest("get_reports");
- if(error){alert("Couldn't load reports: "+error.message);return}
- const rows=data||[];
- modal(`<div class="admin-shell"><div class="admin-head"><div><div class="admin-eyebrow">GAME VAULT / MODERATION</div><h2>Visitor reports</h2><div class="admin-subtitle">Review links that visitors have flagged.</div></div><div class="admin-head-actions"><button class="btn" onclick="showAdmin()">Back to dashboard</button></div></div>
- <div class="admin-body"><div class="admin-section-head"><div><h3>Open reports</h3><p>${rows.length.toLocaleString()} waiting for review.</p></div><button class="btn" onclick="showReports()">Refresh</button></div>
- <div class="admin-report-list">${rows.map(r=>`<div class="admin-report-card"><div class="admin-report-top"><div><b>${escapeHtml(r.games?.name||"Game")}</b><div><small>${new Date(r.created_at).toLocaleString()}</small></div></div><span class="admin-pill broken">Flagged</span></div><p>${escapeHtml(r.message||"No details supplied by visitor.")}</p><button class="btn" onclick="resolveReport('${escapeHtml(r.id)}')">Mark reviewed</button></div>`).join("")||'<div class="admin-empty">No open reports. Your moderation queue is clear.</div>'}</div>
- </div></div>`);
+async function resolveReport(id){
+ const {error}=await adminRequest("resolve_report",{id});if(error){alert("Could not resolve report: "+error.message);return}
+ showAdmin();
 }
-async function resolveReport(id){const {error}=await adminRequest("resolve_report",{id});if(error){alert(error.message);return}showReports()}
-async function adminLogout(){adminPassword="";adminMode=false;closeModal()}
 $("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);
 $("statusTabs").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;currentStatus=b.dataset.status;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
-
-/* Small interactive details */
-const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(motionOK){
- let moveTick=false;
- document.addEventListener("pointermove",e=>{
-  if(moveTick)return;moveTick=true;
-  requestAnimationFrame(()=>{
-   document.documentElement.style.setProperty("--mx",(e.clientX/window.innerWidth*100)+"%");
-   document.documentElement.style.setProperty("--my",(e.clientY/window.innerHeight*100)+"%");
-   moveTick=false;
-  });
- },{passive:true});
-}
-document.querySelector(".hero-cta")?.addEventListener("click",e=>{
- e.preventDefault();$("library").scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
-});
 loadGames();
 </script>
 </body>
