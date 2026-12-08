@@ -285,7 +285,8 @@ async function saveAppearance(){
  document.body.dataset.density=settings.density;
  showAdmin();
 }
-\nfunction gameForm(id){
+
+function gameForm(id){
  const g=games.find(x=>String(x.id)===String(id))||{name:"",description:"",category:"Other",url:"",status:"untested"};
  modal(`<h2>${id?"Edit game":"Add a game"}</h2>
  <label>Game name</label><input class="field" id="gName" value="${escapeHtml(g.name)}">
