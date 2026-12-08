@@ -179,7 +179,7 @@ body:after{display:none}
 const SUPABASE_URL = "https://agbhdxbbdxvzxqufdnhw.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0r1tcIN6waR0GDShE65rgw_FRLi5oe9";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
-const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const db = configured && window.supabase && typeof window.supabase.createClient === "function" ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let games = [], currentStatus = "all", session = null, adminMode = false;
 
 const $ = id => document.getElementById(id);
@@ -203,7 +203,7 @@ function demoGames(){return [
 {id:"demo3",name:"The Backrooms",description:"Explore a strange maze and see how far you get.",category:"Horror",url:"https://example.com",status:"untested",play_count:185}
 ]}
 async function loadGames(){
- if(!db){games=demoGames();render();return}
+ if(!db){games=demoGames();render();const note=document.createElement("div");note.className="notice";note.textContent="Demo mode: the database connection could not start, so live games and admin features are unavailable. Check that the Supabase library can load."; $("gamesGrid").prepend(note);return}
  const {data,error}=await db.from("games").select("*").order("play_count",{ascending:false});
  if(error){$("gamesGrid").innerHTML=`<div class="empty">Couldn't load games. Check your Supabase setup and database policies.<br><small>${escapeHtml(error.message)}</small></div>`;return}
  games=data||[];updateCategoryOptions();render();
