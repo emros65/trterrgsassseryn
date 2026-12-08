@@ -247,7 +247,17 @@ const SUPABASE_URL = "https://agbhdxbbdxvzxqufdnhw.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0r1tcIN6waR0GDShE65rgw_FRLi5oe9";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = configured && window.supabase && typeof window.supabase.createClient === "function" ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-let games = [], currentStatus = "all", session = null, adminMode = false;
+let games = [], currentStatus = "all", adminMode = false, adminPassword = "";
+
+async function adminRequest(action, data = {}) {
+ if (!db) return { error: new Error("Database connection unavailable.") };
+ const { data: result, error } = await db.functions.invoke("game-vault-admin", {
+  body: { password: adminPassword, action, data }
+ });
+ if (error) return { error };
+ if (!result?.success) return { error: new Error(result?.error || "Admin request failed.") };
+ return { data: result.data ?? null };
+}
 
 const $ = id => document.getElementById(id);
 const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -318,21 +328,19 @@ async function submitReport(id){
 }
 $("adminBtn").onclick=()=>openAdmin();
 async function openAdmin(){
- if(!db){modal(`<h2>Admin setup</h2><div class="notice">Connect Supabase first. Follow the included SETUP guide, then sign in here with your admin account.</div><div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button></div>`);return}
- const {data}=await db.auth.getSession();session=data.session;
- if(!session){modal(`<h2>Admin sign in</h2><label>Email</label><input class="field" id="adminEmail" type="email" autocomplete="username"><label>Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password"><div id="loginError" style="color:var(--red);font-size:12px;margin-top:8px"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="adminLogin()">Sign in</button></div>`);return}
- const {data:check,error}=await db.from("admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
- if(error||!check){await db.auth.signOut();session=null;modal(`<h2>Access denied</h2><p style="color:var(--muted)">This account isn't listed as a GAME VAULT administrator.</p><div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button></div>`);return}
- adminMode=true;showAdmin();
+ if(!db){modal(`<h2>Admin unavailable</h2><p>Supabase could not connect. Please try again later.</p><div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button></div>`);return}
+ if(adminPassword){adminMode=true;await showAdmin();return}
+ modal(`<h2>Admin access</h2><label>Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminLogin()"><div id="loginError" style="color:var(--red);font-size:12px;margin-top:8px"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="adminLogin()">Continue</button></div>`);
 }
 async function adminLogin(){
- const email=$("adminEmail").value,password=$("adminPassword").value;
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){$("loginError").textContent=error.message;return}
- session=data.session;closeModal();openAdmin();
+ const password=$("adminPassword").value;
+ if(!password){$("loginError").textContent="Enter your password.";return}
+ const {error}=await db.functions.invoke("game-vault-admin",{body:{password,action:"login",data:{}}});
+ if(error){$("loginError").textContent="Login failed. Check your password and try again.";return}
+ adminPassword=password;adminMode=true;closeModal();await showAdmin();
 }
 async function showAdmin(){
- const {data:reportRows,error:reportError}=await db.from("reports").select("game_id");
+ const {data:reportRows,error:reportError}=await adminRequest("get_reports");
  const reportCounts={};
  if(!reportError)(reportRows||[]).forEach(r=>{reportCounts[r.game_id]=(reportCounts[r.game_id]||0)+1});
  const totalReports=Object.values(reportCounts).reduce((a,b)=>a+b,0);
@@ -343,8 +351,7 @@ async function showAdmin(){
 }
 
 async function appearanceForm(){
- const {data}=await db.from("site_settings").select("settings").eq("id",1).maybeSingle();
- const a=data?.settings||{accent:"#a9c5cb",background:"#090a0d",density:"comfortable"};
+ const a={accent:"#a9c5cb",background:"#090a0d",density:"comfortable"};
  modal("<h2>Appearance</h2><p style='color:var(--muted);font-size:12px'>Customise the shared look of GAME VAULT.</p>"+
  "<label>Accent colour</label><input class='field' id='aAccent' type='color' value='"+escapeHtml(a.accent)+"'>"+
  "<label>Background colour</label><input class='field' id='aBackground' type='color' value='"+escapeHtml(a.background)+"'>"+
@@ -354,8 +361,8 @@ async function appearanceForm(){
 }
 async function saveAppearance(){
  const settings={accent:$("aAccent").value,background:$("aBackground").value,density:$("aDensity").value};
- const {error}=await db.from("site_settings").upsert({id:1,settings});
- if(error){$("appearanceError").textContent=error.message+" (Run the setup SQL in ChatGPT.)";return}
+ const {error}=await adminRequest("save_settings",{settings});
+ if(error){$("appearanceError").textContent=error.message;return}
  document.documentElement.style.setProperty("--accent",settings.accent);
  document.documentElement.style.setProperty("--teal",settings.accent);
  document.body.style.background=settings.background;
@@ -377,22 +384,22 @@ async function saveGame(id){
  const name=$("gName").value.trim(),url=$("gUrl").value.trim();
  if(!name||!/^https?:\/\//i.test(url)){$("gameError").textContent="Enter a game name and a valid http(s) link.";return}
  const payload={name,url,description:$("gDesc").value.trim(),category:cleanCategory($("gCategory").value),status:$("gStatus").value,icon_url:$("gIcon").value.trim()||null};
- const result=id?await db.from("games").update(payload).eq("id",id):await db.from("games").insert(payload);
+ const result=id?await adminRequest("update_game",{id,...payload}):await adminRequest("add_game",payload);
  if(result.error){$("gameError").textContent=result.error.message;return}
  await loadGames();showAdmin();
 }
 async function deleteGame(id){
  if(!confirm("Delete this game?"))return;
- const {error}=await db.from("games").delete().eq("id",id);if(error){alert(error.message);return}
+ const {error}=await adminRequest("delete_game",{id});if(error){alert(error.message);return}
  await loadGames();showAdmin();
 }
 async function showReports(){
- const {data,error}=await db.from("reports").select("id,message,created_at,games(name)").order("created_at",{ascending:false});
+ const {data,error}=await adminRequest("get_reports");
  if(error){alert(error.message);return}
  modal(`<h2>Visitor reports</h2><div class="admin-list">${(data||[]).map(r=>`<div class="report"><b>${escapeHtml(r.games?.name||"Game")}</b><p>${escapeHtml(r.message||"No details supplied")}</p><small style="color:var(--muted)">${new Date(r.created_at).toLocaleString()}</small><div style="margin-top:8px"><button class="btn" onclick="resolveReport('${r.id}')">Mark reviewed</button></div></div>`).join("")||"<p>No reports. Lovely stuff.</p>"}</div><div class="modal-actions"><button class="btn" onclick="showAdmin()">Back</button></div>`);
 }
-async function resolveReport(id){const {error}=await db.from("reports").delete().eq("id",id);if(error){alert(error.message);return}showReports()}
-async function adminLogout(){await db.auth.signOut();session=null;adminMode=false;closeModal()}
+async function resolveReport(id){const {error}=await adminRequest("resolve_report",{id});if(error){alert(error.message);return}showReports()}
+async function adminLogout(){adminPassword="";adminMode=false;closeModal()}
 $("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);
 $("statusTabs").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;currentStatus=b.dataset.status;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
 
