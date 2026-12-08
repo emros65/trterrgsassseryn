@@ -313,7 +313,7 @@ const SUPABASE_URL = "https://agbhdxbbdxvzxqufdnhw.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0r1tcIN6waR0GDShE65rgw_FRLi5oe9";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = configured && window.supabase && typeof window.supabase.createClient === "function" ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-let games = [], currentStatus = "all", adminMode = false, adminPassword = "";
+let games = [], currentStatus = "all", adminMode = false, adminPassword = "", adminReportCounts = {};
 
 async function adminRequest(action, data = {}) {
  if (!db) return { error: new Error("Database connection unavailable.") };
@@ -410,6 +410,7 @@ async function showAdmin(){
  const reports=reportRows||[];
  const reportCounts={};
  reports.forEach(r=>{reportCounts[r.game_id]=(reportCounts[r.game_id]||0)+1});
+ adminReportCounts=reportCounts;
  const plays=games.reduce((n,g)=>n+(Number(g.play_count)||0),0);
  const working=games.filter(g=>g.status==="working").length;
  const needsCheck=games.filter(g=>g.status!=="working").length;
@@ -432,7 +433,7 @@ async function showAdmin(){
  </div>`);
  renderAdminGames(reportCounts);
 }
-function renderAdminGames(reportCounts={}){
+function renderAdminGames(reportCounts=adminReportCounts){
  const host=$("adminGamesList");if(!host)return;
  const q=($("adminGameSearch")?.value||"").trim().toLowerCase();
  const status=$("adminStatusFilter")?.value||"all";
