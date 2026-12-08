@@ -43,6 +43,41 @@ footer{border-top:1px solid #ffffff25;margin-top:50px;padding:20px 0;color:#928a
 @media(max-width:850px){.wrap{padding:0 22px}.hero{margin:0 -22px}.hero-inner{padding-left:4%;padding-right:4%;grid-template-columns:35% 65%}.hero-number{width:160px;height:160px;margin-left:8%}.hero-number span{font-size:42px}.library{grid-template-columns:180px minmax(0,1fr);gap:30px}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}}
 @media(max-width:620px){.wrap{padding:0 15px}header{height:54px}.header-actions{gap:10px}.header-actions:before{content:"01 / INDEX";font-size:6px;letter-spacing:1px}.hero{height:540px;margin:0 -15px}.hero-inner{display:flex;flex-direction:column;justify-content:center;gap:42px;padding:30px 18px 50px}.hero-number{width:115px;height:115px;margin:0}.hero-number span{font-size:31px}.hero-number:before{inset:-10px}.hero-number:after{inset:-20px}.hero-copy{width:100%;padding:38px 10px}.hero h1{font-size:clamp(26px,8vw,42px);letter-spacing:.16em;white-space:normal;margin:13px 0}.hero p{font-size:8px}.stats{gap:8px;margin-top:13px}.stat{padding-left:9px;min-width:60px}.stat b{font-size:13px}.hero-bottom{left:5%;right:5%;font-size:6px;letter-spacing:1px}.library{display:block;padding:48px 0 20px}.library-aside{margin-bottom:28px}.library-aside h2{font-size:25px;margin:8px 0}.library-aside p{max-width:400px}.side-rule,.side-note{display:none}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}.tabs{gap:13px}.game{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding:15px 0}.game-icon{grid-column:1;grid-row:1/4;width:29px;height:29px}.game h3{grid-column:2;grid-row:1;font-size:13px;padding-right:82px}.game p{grid-column:2;grid-row:2}.meta{grid-column:2;grid-row:3}.game .status{position:absolute;right:0;top:14px}.game-actions{grid-column:2;grid-row:4;justify-content:flex-start;margin-top:10px}.game-actions .btn{flex:0 0 auto}.footer{margin-top:35px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Interactive motion layer */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background:radial-gradient(420px circle at var(--mx,50%) var(--my,35%),#8fc5d8,transparent 70%);transition:opacity .25s}
+.wrap{position:relative;z-index:1}
+.hero:before{animation:diamondDrift 18s ease-in-out infinite alternate,diamondGlow 5s ease-in-out infinite}
+.hero-number{animation:numberFloat 6s ease-in-out infinite}
+.hero-number:before{animation:orbitPulse 5s ease-in-out infinite}
+.hero-number:after{animation:orbitPulse 7s ease-in-out infinite reverse}
+.hero:after{animation:lightShift 16s ease-in-out infinite alternate}
+.hero-copy:before{animation:frameBreathe 7s ease-in-out infinite}
+.hero-copy h1 span{display:inline-block;text-shadow:0 0 24px #9bbdc544;animation:titleGlow 4s ease-in-out infinite}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;margin-top:22px;text-decoration:none;color:#f2edf4;font-size:8px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #a9c7ce;padding:8px 0;transition:gap .25s,color .25s}
+.hero-cta:hover{gap:20px;color:var(--teal)}
+.hero-cta i{font-style:normal;font-size:16px}
+.game{animation:rowAppear .55s both;animation-delay:calc(var(--row,0)*45ms)}
+.game:after{content:"";position:absolute;inset:0 auto 0 -120%;width:45%;background:linear-gradient(100deg,transparent,#ffffff0b,transparent);transform:skewX(-20deg);transition:left .65s;pointer-events:none}
+.game:hover:after{left:150%}
+.game-icon{transition:transform .35s,border-color .35s,box-shadow .35s}
+.game:hover .game-icon{transform:rotate(45deg) scale(1.08);border-color:#a9c7ce;box-shadow:0 0 18px #9bbdc533}
+.game h3{transition:letter-spacing .25s,color .25s}.game:hover h3{letter-spacing:1.8px;color:#d9eef0}
+.game-actions .btn{transition:transform .2s,background .2s,border-color .2s}.game-actions .btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.field:focus{transition:box-shadow .2s,border-color .2s}
+.tab{position:relative;transition:color .2s,border-color .2s}
+.section-head span{transition:color .2s}
+@keyframes diamondDrift{from{transform:rotate(45deg) translate(-7px,-4px)}to{transform:rotate(45deg) translate(12px,10px)}}
+@keyframes diamondGlow{0%,100%{box-shadow:0 0 0 18px #ffffff08,0 0 0 37px #ffffff05}50%{box-shadow:0 0 0 25px #9bbdc511,0 0 0 48px #ffffff04}}
+@keyframes numberFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes orbitPulse{0%,100%{opacity:.22;scale:1}50%{opacity:.7;scale:1.04}}
+@keyframes lightShift{0%{filter:hue-rotate(0deg);transform:translateX(-1%)}100%{filter:hue-rotate(16deg);transform:translateX(1%)}}
+@keyframes frameBreathe{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes titleGlow{0%,100%{text-shadow:0 0 12px #9bbdc522}50%{text-shadow:0 0 28px #9bbdc577}}
+@keyframes rowAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:none){body:after{display:none}.game:after{display:none}}
+@media(prefers-reduced-motion:reduce){body:after,.hero:before,.hero-number,.hero-number:before,.hero-number:after,.hero:after,.hero-copy:before,.hero-copy h1 span,.game{animation:none!important}}
 </style>
 </head>
 <body>
@@ -63,6 +98,7 @@ footer{border-top:1px solid #ffffff25;margin-top:50px;padding:20px 0;color:#928a
     <div class="stat"><b id="totalPlays">0</b><span>Launches</span></div>
     <div class="stat"><b id="workingGames">0</b><span>Working</span></div>
    </div>
+   <a class="hero-cta" href="#library">EXPLORE THE COLLECTION <i>↘</i></a>
   </div>
  </div>
  <div class="hero-bottom"><span>GV / DIGITAL GAME INDEX</span><span>EXPLORE · PLAY · REPORT</span><span>EST. 2026</span></div>
@@ -140,7 +176,7 @@ function render(){
  if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
  $("totalGames").textContent=games.length;$("totalPlays").textContent=games.reduce((n,g)=>n+(g.play_count||0),0).toLocaleString();$("workingGames").textContent=games.filter(g=>g.status==="working").length;
  $("resultCount").textContent=`${list.length} ${list.length===1?"game":"games"}`;$("listTitle").textContent=sort==="popular"?"Most played":sort==="newest"?"Recently added":"Games";
- $("gamesGrid").innerHTML=list.length?list.map(g=>`<article class="game">
+ $("gamesGrid").innerHTML=list.length?list.map((g,index)=>`<article class="game" style="--row:${index}">
   <div class="game-top"><div class="game-icon">🎮</div><span class="status ${statusClass(g.status)}">${statusLabel(g.status)}</span></div>
   <h3>${escapeHtml(g.name)}</h3><p>${escapeHtml(g.description||"No description yet.")}</p>
   <div class="meta"><span>${escapeHtml(g.category||"Other")}</span><span>▶ ${(g.play_count||0).toLocaleString()} plays</span></div>
@@ -219,6 +255,23 @@ async function resolveReport(id){const {error}=await db.from("reports").delete()
 async function adminLogout(){await db.auth.signOut();session=null;adminMode=false;closeModal()}
 $("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);
 $("statusTabs").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;currentStatus=b.dataset.status;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+
+/* Small interactive details */
+const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(motionOK){
+ let moveTick=false;
+ document.addEventListener("pointermove",e=>{
+  if(moveTick)return;moveTick=true;
+  requestAnimationFrame(()=>{
+   document.documentElement.style.setProperty("--mx",(e.clientX/window.innerWidth*100)+"%");
+   document.documentElement.style.setProperty("--my",(e.clientY/window.innerHeight*100)+"%");
+   moveTick=false;
+  });
+ },{passive:true});
+}
+document.querySelector(".hero-cta")?.addEventListener("click",e=>{
+ e.preventDefault();$("library").scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
+});
 loadGames();
 </script>
 </body>
