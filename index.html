@@ -208,7 +208,8 @@ async function loadGames(){
  if(error){$("gamesGrid").innerHTML=`<div class="empty">Couldn't load games. Check your Supabase setup and database policies.<br><small>${escapeHtml(error.message)}</small></div>`;return}
  games=data||[];updateCategoryOptions();render();
 }
-function gameIcon(g){const initials=escapeHtml((g.name||"?").trim().slice(0,2).toUpperCase());return g.icon_url?`<div class="game-icon"><img src="${escapeHtml(g.icon_url)}" alt="${initials}" loading="lazy"></div>`:`<div class="game-icon"><span class="icon-fallback">${initials}</span></div>`}\nfunction render(){
+function gameIcon(g){const initials=escapeHtml((g.name||"?").trim().slice(0,2).toUpperCase());return g.icon_url?`<div class="game-icon"><img src="${escapeHtml(g.icon_url)}" alt="${initials}" loading="lazy"></div>`:`<div class="game-icon"><span class="icon-fallback">${initials}</span></div>`}
+function render(){
  const q=$("search").value.trim().toLowerCase(),cat=$("category").value,sort=$("sort").value;
  let list=games.filter(g=>(currentStatus==="all"||g.status===currentStatus)&&(!cat||categoryKey(g.category)===categoryKey(cat))&&(!q||(g.name+" "+g.description+" "+g.category).toLowerCase().includes(q)));
  if(sort==="popular")list.sort((a,b)=>(b.play_count||0)-(a.play_count||0));
