@@ -34,7 +34,7 @@ header{height:61px;display:flex;align-items:center;justify-content:space-between
 .tabs{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid #ffffff28;padding:0 0 12px;margin:0 0 26px}.tab{border:0;border-bottom:1px solid transparent;background:none;color:#9e96a7;padding:7px 0;font-size:8px;letter-spacing:1.7px;text-transform:uppercase}.tab:hover,.tab.active{color:#f3eef5;border-color:#a9c7ce}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 9px;border-bottom:1px solid #ffffff30;padding:0 0 10px}.section-head h2{font-size:10px;margin:0;font-weight:500;letter-spacing:3px;text-transform:uppercase}.section-head span{font-size:8px;color:#a9a0b0;letter-spacing:1.5px;text-transform:uppercase}
 .grid{display:grid;grid-template-columns:1fr;gap:0}.game{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 160px;grid-template-rows:auto auto auto;column-gap:17px;align-items:center;padding:17px 5px;border:0;border-bottom:1px solid #ffffff24;background:transparent;min-width:0;transition:background .2s}
-.game:hover{background:#ffffff08}.game-top{display:contents}.game-icon{grid-column:1;grid-row:1/4;width:34px;height:34px;border:1px solid #aaa1b366;display:grid;place-items:center;font-size:15px;color:#c5d6d8;background:transparent}
+.game:hover{background:#ffffff08}.game-top{display:contents}.game-icon{grid-column:1;grid-row:1/4;width:46px;height:46px;border:1px solid #3c4148;display:grid;place-items:center;font-size:15px;color:#d9e3e5;background:#171a20;overflow:hidden;position:relative;flex-shrink:0}.game-icon img{width:100%;height:100%;object-fit:cover;display:block}.game-icon .icon-fallback{font-size:15px;font-weight:700;letter-spacing:1px;color:#dce7e9}
 .game .status{grid-column:3;grid-row:1;justify-self:end;font-size:7px;letter-spacing:1.4px;padding:3px 6px;border:1px solid transparent}.working{color:#9bd0b5;border-color:#578d6a55}.untested{color:#dec995;border-color:#88704455}.broken{color:#e6a3ac;border-color:#8d435255}
 .game h3{grid-column:2;grid-row:1;margin:0 0 3px;font-size:14px;font-weight:500;letter-spacing:1px}.game p{grid-column:2;grid-row:2;color:#a9a1af;font-size:10px;line-height:1.5;margin:0;min-height:0;overflow-wrap:anywhere}.meta{grid-column:2;grid-row:3;color:#8f8798;font-size:7px;letter-spacing:1.3px;text-transform:uppercase;margin-top:5px}.game-actions{grid-column:3;grid-row:2/4;display:flex;justify-content:flex-end;gap:6px}.game-actions .btn{font-size:7px;padding:8px 10px;white-space:nowrap}
 .empty{grid-column:1/-1;border:1px solid #ffffff30;padding:32px;text-align:center;color:#aaa2b1;background:transparent;font-size:11px}
@@ -78,7 +78,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opaci
 @keyframes rowAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(hover:none){body:after{display:none}.game:after{display:none}}
 @media(prefers-reduced-motion:reduce){body:after,.hero:before,.hero-number,.hero-number:before,.hero-number:after,.hero:after,.hero-copy:before,.hero-copy h1 span,.game{animation:none!important}}
-</style>
+body[data-density="compact"] .game{padding-top:10px;padding-bottom:10px}.game:hover .game-icon{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 5px 18px #0008}</style>
 </head>
 <body>
 <div class="wrap">
@@ -168,7 +168,7 @@ async function loadGames(){
  if(error){$("gamesGrid").innerHTML=`<div class="empty">Couldn't load games. Check your Supabase setup and database policies.<br><small>${escapeHtml(error.message)}</small></div>`;return}
  games=data||[];updateCategoryOptions();render();
 }
-function render(){
+function gameIcon(g){const initials=escapeHtml((g.name||"?").trim().slice(0,2).toUpperCase());return g.icon_url?`<div class="game-icon"><img src="${escapeHtml(g.icon_url)}" alt="${initials}" loading="lazy"></div>`:`<div class="game-icon"><span class="icon-fallback">${initials}</span></div>`}\nfunction render(){
  const q=$("search").value.trim().toLowerCase(),cat=$("category").value,sort=$("sort").value;
  let list=games.filter(g=>(currentStatus==="all"||g.status===currentStatus)&&(!cat||categoryKey(g.category)===categoryKey(cat))&&(!q||(g.name+" "+g.description+" "+g.category).toLowerCase().includes(q)));
  if(sort==="popular")list.sort((a,b)=>(b.play_count||0)-(a.play_count||0));
@@ -177,7 +177,7 @@ function render(){
  $("totalGames").textContent=games.length;$("totalPlays").textContent=games.reduce((n,g)=>n+(g.play_count||0),0).toLocaleString();$("workingGames").textContent=games.filter(g=>g.status==="working").length;
  $("resultCount").textContent=`${list.length} ${list.length===1?"game":"games"}`;$("listTitle").textContent=sort==="popular"?"Most played":sort==="newest"?"Recently added":"Games";
  $("gamesGrid").innerHTML=list.length?list.map((g,index)=>`<article class="game" style="--row:${index}">
-  <div class="game-top"><div class="game-icon">🎮</div><span class="status ${statusClass(g.status)}">${statusLabel(g.status)}</span></div>
+  <div class="game-top">${gameIcon(g)}<span class="status ${statusClass(g.status)}">${statusLabel(g.status)}</span></div>
   <h3>${escapeHtml(g.name)}</h3><p>${escapeHtml(g.description||"No description yet.")}</p>
   <div class="meta"><span>${escapeHtml(g.category||"Other")}</span><span>▶ ${(g.play_count||0).toLocaleString()} plays</span></div>
   <div class="game-actions"><button class="btn primary" onclick="playGame('${escapeHtml(g.id)}')">Play now ↗</button><button class="btn" onclick="reportGame('${escapeHtml(g.id)}')">Flag link</button></div>
@@ -220,15 +220,36 @@ async function adminLogin(){
 }
 function showAdmin(){
  modal(`<h2>Admin dashboard</h2><div class="notice">Only your authenticated admin account can make changes. Reports submitted by visitors appear here.</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="gameForm()">＋ Add game</button><button class="btn" onclick="showReports()">View reports</button><button class="btn" onclick="adminLogout()">Sign out</button></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="gameForm()">＋ Add game</button><button class="btn" onclick="appearanceForm()">Appearance</button><button class="btn" onclick="showReports()">View reports</button><button class="btn" onclick="adminLogout()">Sign out</button></div>
  <div class="admin-list">${games.map(g=>`<div class="admin-row"><div><b>${escapeHtml(g.name)}</b><small>${statusLabel(g.status)} · ${(g.play_count||0)} plays</small></div><div style="display:flex;gap:6px"><button class="btn" onclick="gameForm('${escapeHtml(g.id)}')">Edit</button><button class="btn" onclick="deleteGame('${escapeHtml(g.id)}')">Delete</button></div></div>`).join("")||"<p>No games added yet.</p>"}</div>`);
 }
-function gameForm(id){
+
+async function appearanceForm(){
+ const {data}=await db.from("site_settings").select("settings").eq("id",1).maybeSingle();
+ const a=data?.settings||{accent:"#a9c5cb",background:"#090a0d",density:"comfortable"};
+ modal("<h2>Appearance</h2><p style='color:var(--muted);font-size:12px'>Customise the shared look of GAME VAULT.</p>"+
+ "<label>Accent colour</label><input class='field' id='aAccent' type='color' value='"+escapeHtml(a.accent)+"'>"+
+ "<label>Background colour</label><input class='field' id='aBackground' type='color' value='"+escapeHtml(a.background)+"'>"+
+ "<label>Directory spacing</label><select class='field' id='aDensity'><option value='comfortable'>Comfortable</option><option value='compact'>Compact</option></select>"+
+ "<div id='appearanceError' style='color:var(--red);font-size:12px'></div><div class='modal-actions'><button class='btn' onclick='showAdmin()'>Back</button><button class='btn primary' onclick='saveAppearance()'>Save</button></div>");
+ $("aDensity").value=a.density||"comfortable";
+}
+async function saveAppearance(){
+ const settings={accent:$("aAccent").value,background:$("aBackground").value,density:$("aDensity").value};
+ const {error}=await db.from("site_settings").upsert({id:1,settings});
+ if(error){$("appearanceError").textContent=error.message+" (Run the setup SQL in ChatGPT.)";return}
+ document.documentElement.style.setProperty("--accent",settings.accent);
+ document.documentElement.style.setProperty("--teal",settings.accent);
+ document.body.style.background=settings.background;
+ document.body.dataset.density=settings.density;
+ showAdmin();
+}
+\nfunction gameForm(id){
  const g=games.find(x=>String(x.id)===String(id))||{name:"",description:"",category:"Other",url:"",status:"untested"};
  modal(`<h2>${id?"Edit game":"Add a game"}</h2>
  <label>Game name</label><input class="field" id="gName" value="${escapeHtml(g.name)}">
  <label>Game link</label><input class="field" id="gUrl" type="url" placeholder="https://..." value="${escapeHtml(g.url)}">
- <label>Description</label><textarea class="field" id="gDesc">${escapeHtml(g.description)}</textarea>
+ <label>Description</label><textarea class="field" id="gDesc">${escapeHtml(g.description)}</textarea>\n <label>Game icon image URL (optional)</label><input class="field" id="gIcon" type="url" placeholder="https://.../cover.jpg" value="${escapeHtml(g.icon_url||"")}">
  <label>Category</label><input class="field" id="gCategory" list="categoryChoices" value="${escapeHtml(cleanCategory(g.category))}" placeholder="e.g. Action"><datalist id="categoryChoices">${[...new Set([...games.map(x=>cleanCategory(x.category)),"Action","FPS","Horror","Multiplayer","Racing","Strategy","Other"])].sort().map(c=>`<option value="${escapeHtml(c)}"></option>`).join("")}</datalist>
  <label>Link status</label><select class="field" id="gStatus"><option value="working" ${g.status==="working"?"selected":""}>Working</option><option value="untested" ${g.status==="untested"?"selected":""}>Not tried</option><option value="broken" ${g.status==="broken"?"selected":""}>Not working</option></select>
  <div id="gameError" style="color:var(--red);font-size:12px;margin-top:8px"></div><div class="modal-actions"><button class="btn" onclick="showAdmin()">Back</button><button class="btn primary" onclick="saveGame('${id||""}')">Save game</button></div>`);
@@ -236,7 +257,7 @@ function gameForm(id){
 async function saveGame(id){
  const name=$("gName").value.trim(),url=$("gUrl").value.trim();
  if(!name||!/^https?:\/\//i.test(url)){$("gameError").textContent="Enter a game name and a valid http(s) link.";return}
- const payload={name,url,description:$("gDesc").value.trim(),category:cleanCategory($("gCategory").value),status:$("gStatus").value};
+ const payload={name,url,description:$("gDesc").value.trim(),category:cleanCategory($("gCategory").value),status:$("gStatus").value,icon_url:$("gIcon").value.trim()||null};
  const result=id?await db.from("games").update(payload).eq("id",id):await db.from("games").insert(payload);
  if(result.error){$("gameError").textContent=result.error.message;return}
  await loadGames();showAdmin();
