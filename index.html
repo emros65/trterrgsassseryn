@@ -227,9 +227,14 @@ function render(){
 async function playGame(id){
  const g=games.find(x=>String(x.id)===String(id));if(!g)return;
  if(!/^https?:\/\//i.test(g.url)){alert("This game link is invalid.");return}
- if(db){const {error}=await db.rpc("record_game_play",{game_id:id});if(!error){g.play_count=(g.play_count||0)+1;render()}}
- else {g.play_count=(g.play_count||0)+1;render()}
+ // Open immediately so the browser does not treat the new tab as a popup.
  window.open(g.url,"_blank","noopener,noreferrer");
+ const previous=g.play_count||0;
+ g.play_count=previous+1;render();
+ if(db){
+  const {error}=await db.rpc("record_game_play",{game_id:id});
+  if(error){g.play_count=previous;render();console.error("Could not record this play:",error.message)}
+ }
 }
 function reportGame(id){
  const g=games.find(x=>String(x.id)===String(id));if(!g)return;
@@ -259,10 +264,15 @@ async function adminLogin(){
  if(error){$("loginError").textContent=error.message;return}
  session=data.session;closeModal();openAdmin();
 }
-function showAdmin(){
- modal(`<h2>Admin dashboard</h2><div class="notice">Only your authenticated admin account can make changes. Reports submitted by visitors appear here.</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="gameForm()">＋ Add game</button><button class="btn" onclick="appearanceForm()">Appearance</button><button class="btn" onclick="showReports()">View reports</button><button class="btn" onclick="adminLogout()">Sign out</button></div>
- <div class="admin-list">${games.map(g=>`<div class="admin-row"><div><b>${escapeHtml(g.name)}</b><small>${statusLabel(g.status)} · ${(g.play_count||0)} plays</small></div><div style="display:flex;gap:6px"><button class="btn" onclick="gameForm('${escapeHtml(g.id)}')">Edit</button><button class="btn" onclick="deleteGame('${escapeHtml(g.id)}')">Delete</button></div></div>`).join("")||"<p>No games added yet.</p>"}</div>`);
+async function showAdmin(){
+ const {data:reportRows,error:reportError}=await db.from("reports").select("game_id");
+ const reportCounts={};
+ if(!reportError)(reportRows||[]).forEach(r=>{reportCounts[r.game_id]=(reportCounts[r.game_id]||0)+1});
+ const totalReports=Object.values(reportCounts).reduce((a,b)=>a+b,0);
+ modal(`<h2>Admin dashboard</h2><div class="notice">Plays are counted whenever someone presses Play. Visitor reports are grouped below so you can spot links that need checking.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="gameForm()">＋ Add game</button><button class="btn" onclick="appearanceForm()">Appearance</button><button class="btn" onclick="showReports()">View reports (${totalReports})</button><button class="btn" onclick="adminLogout()">Sign out</button></div>
+ <div class="admin-list">${games.map(g=>`<div class="admin-row"><div><b>${escapeHtml(g.name)}</b><small>${statusLabel(g.status)} · ${(g.play_count||0).toLocaleString()} plays · ${reportCounts[g.id]||0} reports</small></div><div style="display:flex;gap:6px"><button class="btn" onclick="gameForm('${escapeHtml(g.id)}')">Edit</button><button class="btn" onclick="deleteGame('${escapeHtml(g.id)}')">Delete</button></div></div>`).join("")||"<p>No games added yet.</p>"}</div>`);
+ if(reportError){const note=document.createElement("p");note.style.color="var(--red)";note.style.fontSize="11px";note.textContent="Report counts could not be loaded: "+reportError.message;$("modal").append(note)}
 }
 
 async function appearanceForm(){
