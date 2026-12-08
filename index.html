@@ -118,6 +118,73 @@ body:after{display:none}
  .game-icon{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-number,.game{animation:none!important}}
+
+/* GAME VAULT visual refresh */
+:root{--accent:#8d9cff;--teal:#9baeff;--ink:#080a12;--paper:#f4f5ff;--muted:#9299b2}
+body{background:radial-gradient(ellipse at 75% -10%,#28305b55,transparent 42%),#080a12;color:var(--paper)}
+header{height:72px;border-bottom-color:#aab4ff20}
+.brand strong{font-size:12px;letter-spacing:4px}
+.logo{border-color:#9baeff;box-shadow:0 0 15px #8d9cff55}
+.header-actions:before{color:#8e96b4}
+.hero{height:500px;background:linear-gradient(115deg,#10162b 0%,#0b1020 52%,#11152b 100%);border:1px solid #8d9cff22;border-radius:0 0 18px 18px;overflow:hidden}
+.hero:before{left:12%;top:100px;width:250px;height:250px;border:1px solid #9baeff35;box-shadow:0 0 80px #6576ff18}
+.hero:after{background:radial-gradient(ellipse at 82% 45%,#687cff24,transparent 40%),linear-gradient(125deg,transparent 50%,#8d9cff0b 50.1% 70%,transparent 70.1%)}
+.hero-inner{grid-template-columns:38% 62%;padding-left:9%;padding-right:9%}
+.hero-number span{color:#aab5ff;font-size:14px;letter-spacing:5px}
+.hero-copy{padding-left:4%}
+.eyebrow,.side-kicker{color:#aab5ff}
+.hero h1{font-size:clamp(38px,5.5vw,70px);letter-spacing:.12em}
+.hero h1 span{color:#aab5ff!important}
+.hero p{font-size:10px;line-height:2;color:#b8bfd8}
+.stat{border-left-color:#aab4ff33}
+.stat b{color:#f5f6ff;font-size:19px}
+.stat span{color:#9ba4c2}
+.hero-cta{border-color:#aab5ff;color:#dfe3ff}
+.hero-bottom{color:#8e98bc}
+.library{grid-template-columns:210px minmax(0,1fr);gap:44px;padding-top:62px}
+.library-aside h2{font-size:32px;letter-spacing:0;font-weight:600}
+.library-aside p{color:#a2a9c1}
+.side-rule{background:#8999ff}
+.toolbar{grid-template-columns:minmax(180px,1fr) 165px 165px;gap:10px}
+.field{background:#101426;border:1px solid #8997d52b;border-radius:8px;padding:12px 14px;color:#f4f5ff}
+.field:focus{border-color:#8d9cff;box-shadow:0 0 0 3px #8d9cff18}
+.tabs{gap:9px;border-bottom-color:#8997d52b}
+.tab{padding:8px 13px;border:1px solid transparent;border-radius:7px;color:#9da5c0}
+.tab.active{background:#8d9cff18;border-color:#8d9cff44;color:#e6e9ff}
+.section-head{border-bottom-color:#8997d52b}
+.section-head h2{font-size:12px;letter-spacing:1.5px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:8px 12px;align-content:start;min-height:180px;padding:17px;border:1px solid #8997d52b;border-radius:12px;background:linear-gradient(145deg,#12182b,#0d1120);transition:transform .2s,border-color .2s,background .2s}
+.game:hover{transform:translateY(-3px);border-color:#8d9cff88;background:linear-gradient(145deg,#171e36,#10162a)}
+.game-top{display:contents}
+.game-icon{grid-column:1;grid-row:1;width:46px;height:46px;border-radius:10px;background:#202944;border-color:#9baeff30}
+.game h3{grid-column:2;grid-row:1;align-self:center;font-size:14px;padding-right:0;margin:0}
+.game p{grid-column:1/-1;grid-row:2;min-height:34px;color:#aab1c8;font-size:11px;line-height:1.6}
+.meta{grid-column:1/-1;grid-row:3;display:flex;justify-content:space-between;gap:8px;color:#929bb9;font-size:8px;margin:0}
+.game .status{position:absolute;top:17px;right:17px;border-radius:5px;font-size:7px;padding:4px 7px}
+.game-actions{grid-column:1/-1;grid-row:4;justify-content:flex-start;margin-top:3px}
+.game-actions .btn{border-radius:7px;padding:8px 11px;font-size:8px}
+.btn{border-radius:8px;border-color:#8997d555}
+.btn.primary{background:#aab5ff;color:#101426;border-color:#aab5ff;font-weight:700}
+.btn.primary:hover{background:#c5ccff}
+.empty{border:1px dashed #8997d555;border-radius:12px;background:#101426;color:#aab1c8}
+.modal{background:#11172a;border-color:#8997d566;border-radius:14px}
+.modal .field{border-radius:8px}
+footer{border-top-color:#8997d52b;color:#8790af}
+@media(max-width:900px){.library{grid-template-columns:1fr;gap:24px}.library-aside{max-width:560px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .hero{height:520px;border-radius:0 0 12px 12px}
+ .hero-inner{align-items:flex-start;padding:34px 22px 50px;gap:24px}
+ .hero-number{margin:0}
+ .hero-copy{padding:5px 0}
+ .hero h1{font-size:clamp(31px,9vw,43px)}
+ .library{padding-top:40px}
+ .toolbar{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr;gap:10px}
+ .game{min-height:165px}
+ .game p{min-height:0}
+}
+
 </style>
 </head>
 <body>
