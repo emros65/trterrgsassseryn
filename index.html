@@ -317,12 +317,36 @@ let games = [], currentStatus = "all", adminMode = false, adminPassword = "", ad
 
 async function adminRequest(action, data = {}) {
  if (!db) return { error: new Error("Database connection unavailable.") };
- const { data: result, error } = await db.functions.invoke("game-vault-admin", {
-  body: { password: adminPassword, action, data }
- });
- if (error) return { error };
- if (!result?.success) return { error: new Error(result?.error || "Admin request failed.") };
- return { data: result.data ?? null };
+ try {
+  const { data: result, error } = await db.functions.invoke("game-vault-admin", {
+   body: { password: adminPassword, action, data }
+  });
+  if (error) {
+   let message = error.message || "Admin request failed.";
+   const response = error.context;
+   if (response && typeof response.clone === "function") {
+    try {
+     const body = await response.clone().json();
+     const detail = body?.error || body?.message || body?.details || body?.hint;
+     if (detail) message = String(detail);
+     else message += " (HTTP " + response.status + ")";
+    } catch {
+     try {
+      const bodyText = (await response.clone().text()).trim();
+      if (bodyText) message = bodyText.slice(0, 500);
+      else message += " (HTTP " + response.status + ")";
+     } catch {
+      message += response.status ? " (HTTP " + response.status + ")" : "";
+     }
+    }
+   }
+   return { error: new Error(message) };
+  }
+  if (!result?.success) return { error: new Error(result?.error || "Admin request failed.") };
+  return { data: result.data ?? null };
+ } catch (error) {
+  return { error: new Error(error?.message || "Could not contact the admin service.") };
+ }
 }
 
 const $ = id => document.getElementById(id);
