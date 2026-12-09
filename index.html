@@ -251,6 +251,82 @@ footer{border-top-color:#8997d52b;color:#8790af}
  .admin-head-actions .btn{font-size:8px;padding:7px}
  .admin-footer{align-items:flex-start;flex-direction:column}
 }
+
+/* Simple, clean Game Vault layout */
+:root{--accent:#8fa6ff;--teal:#a9b8ff;--ink:#0d1018;--paper:#f3f5fb;--muted:#9ba4b8}
+*{box-sizing:border-box}
+body{margin:0;background:#0d1018;color:#f3f5fb;font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before,body:after{display:none!important}
+.wrap{width:min(1160px,100%);padding:0 28px}
+header{height:72px;border-bottom:1px solid #ffffff14}
+.brand{gap:12px}.logo{width:13px;height:13px;border:2px solid #9eafff;border-radius:3px;transform:rotate(45deg);box-shadow:none}
+.brand strong{font-size:13px;letter-spacing:2.5px}
+.header-actions{gap:10px}.header-actions:before{display:none}
+.btn{border:1px solid #ffffff20;background:#171c29;color:#e9edfa;padding:10px 15px;border-radius:8px;font-size:12px;letter-spacing:.2px;text-transform:none}
+.btn:hover{background:#222a3d;border-color:#7186d9}
+.btn.primary{background:#8fa6ff;color:#0c1121;border-color:#8fa6ff;font-weight:650}
+.btn.primary:hover{background:#a7b7ff}
+.hero{height:auto;min-height:0;margin:0;padding:76px 0 64px;background:transparent;border:0;border-bottom:1px solid #ffffff14;border-radius:0;overflow:visible}
+.hero:before,.hero:after{display:none}
+.hero-inner{position:relative;inset:auto;display:block;padding:0}
+.hero-number,.hero-bottom{display:none}
+.hero-copy{padding:0;text-align:left}
+.hero-copy:before,.hero-copy:after{display:none}
+.eyebrow{font-size:11px;letter-spacing:1.8px;color:#9eafff;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:750;letter-spacing:-2px;line-height:1.05;margin:14px 0}
+.hero h1 span{color:#aab8ff!important;text-shadow:none!important;animation:none!important}
+.hero p{font-size:15px;line-height:1.7;letter-spacing:0;color:#aab2c5;margin:0;max-width:510px}
+.stats{justify-content:flex-start;gap:12px;margin:28px 0 0}
+.stat{min-width:105px;padding:12px 16px;border:1px solid #ffffff14;border-radius:10px;background:#141925}
+.stat:first-child{border:1px solid #ffffff14}
+.stat b{font-size:20px;letter-spacing:0;font-weight:700}
+.stat span{font-size:10px;letter-spacing:1px;color:#9ba4b8}
+.hero-cta{display:none}
+.library{display:block;padding:42px 0 30px}
+.library-aside{margin:0 0 24px;padding:0}
+.side-kicker{font-size:10px;letter-spacing:1.5px;color:#9eafff}
+.library-aside h2{font-size:25px;font-weight:700;letter-spacing:-.6px;margin:7px 0}
+.library-aside p{max-width:620px;color:#9ba4b8;font-size:13px;line-height:1.7}
+.side-rule,.side-note{display:none}
+.library-main{width:100%}
+.toolbar{grid-template-columns:minmax(180px,1fr) 180px 170px;gap:10px;margin-bottom:15px}
+.field{background:#141a27;border:1px solid #ffffff18;border-radius:9px;padding:12px 14px;color:#f3f5fb;font-size:13px;letter-spacing:0}
+.field::placeholder{color:#78839b}
+.field:focus{border-color:#879bfa;box-shadow:0 0 0 3px #879bfa1c}
+.field option{background:#141a27}
+.search-icon{top:8px;color:#9eafff}
+.tabs{gap:7px;border:0;margin:0 0 22px;padding:0}
+.tab{padding:8px 13px;border:1px solid #ffffff14;border-radius:8px;color:#aab2c5;font-size:12px;letter-spacing:0;text-transform:none}
+.tab.active{background:#8fa6ff1b;border-color:#8fa6ff55;color:#cbd4ff}
+.section-head{border:0;margin-bottom:12px;padding:0}
+.section-head h2{font-size:15px;font-weight:650;letter-spacing:0;text-transform:none}
+.section-head span{font-size:12px;letter-spacing:0;text-transform:none;color:#929cb2}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:5px 13px;min-height:150px;padding:17px;border:1px solid #ffffff14;border-radius:12px;background:#141a27;transition:border-color .18s,transform .18s,background .18s}
+.game:hover{background:#192132;border-color:#596ba8;transform:translateY(-2px)}
+.game-top{display:contents}
+.game-icon{grid-column:1;grid-row:1/4;width:46px;height:46px;border:1px solid #ffffff18;border-radius:9px;background:#202a40;transform:none!important;box-shadow:none!important}
+.game-icon .icon-fallback{font-size:14px;color:#dce3ff}
+.game h3{grid-column:2;grid-row:1;margin:0;padding:0 82px 0 0;font-size:14px;font-weight:650;letter-spacing:0}
+.game p{grid-column:2;grid-row:2;color:#a2abc0;font-size:12px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.meta{grid-column:2;grid-row:3;margin-top:6px;color:#8792aa;font-size:10px;letter-spacing:.3px}
+.game .status{position:absolute;right:13px;top:14px;font-size:9px;letter-spacing:0;border-radius:20px;padding:4px 8px}
+.working{background:#163126;color:#8bd5ae;border-color:#28583f}
+.untested{background:#332b19;color:#e3c47d;border-color:#5b4825}
+.broken{background:#351f27;color:#e6a0ad;border-color:#63313e}
+.game-actions{grid-column:2;grid-row:4;justify-content:flex-start;gap:7px;margin-top:9px}
+.game-actions .btn{font-size:11px;padding:7px 11px}
+.empty{border:1px dashed #ffffff25;border-radius:12px;padding:34px;color:#aab2c5;background:#141a27}
+footer{margin-top:35px;border-top:1px solid #ffffff14;padding:20px 0;color:#7f899f;font-size:10px;letter-spacing:.5px;text-transform:none}
+.modal-backdrop{background:#05070ddd;backdrop-filter:blur(5px)}
+.modal{background:#141a27;border:1px solid #ffffff20;border-radius:14px;padding:24px;box-shadow:0 24px 80px #0009}
+.modal h2{font-size:19px;font-weight:700;letter-spacing:-.3px;text-transform:none}
+.modal label{font-size:11px;letter-spacing:.3px;text-transform:none;color:#b8c1d5}
+.notice{background:#17243a;border:1px solid #344c78;border-radius:8px}
+@media(max-width:760px){.wrap{padding:0 18px}.hero{padding:55px 0 42px}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){header{height:62px}.header-actions .btn{padding:8px 11px}.hero{padding:42px 0 34px}.hero h1{font-size:39px}.stats{gap:7px}.stat{min-width:0;flex:1;padding:10px}.stat b{font-size:17px}.stat span{font-size:9px}.library{padding-top:30px}.toolbar{grid-template-columns:1fr 1fr}.tabs{gap:5px;flex-wrap:wrap}.tab{padding:7px 9px;font-size:11px}.game{grid-template-columns:40px minmax(0,1fr);padding:14px;gap:5px 10px}.game-icon{width:38px;height:38px}.game h3{font-size:13px}.game p{font-size:11px}.game-actions .btn{font-size:10px;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
