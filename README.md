@@ -1,4 +1,4 @@
-# Game Vault — Spiral Gallery
+﻿# Game Vault — Spiral Gallery
 
 Game Vault is a responsive game collection presented as a light, interactive 3D spiral gallery. The new gallery uses the reference palette: Yale Blue (`#133C55`), Pacific Cyan (`#5291A6`), Golden Chestnut (`#DD7E31`), and Frosted Blue (`#91E5F6`). Game frames use generated abstract artwork so the collection does not depend on game logos or remote cover images.
 
