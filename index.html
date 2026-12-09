@@ -842,6 +842,153 @@ footer{border-top:1px solid #a5b2ff24;margin-top:40px;padding:22px 0;color:#8793
  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 
+
+/* GAME VAULT / MIDNIGHT LAGOON DESIGN SYSTEM */
+:root{
+  color-scheme:dark;
+  --ink:#0b1719;
+  --paper:#edf6f2;
+  --muted:#b0c4be;
+  --accent:#8be0c1;
+  --accent-deep:#4fc49d;
+  --teal:#8be0c1;
+  --surface:#102326;
+  --surface-2:#163238;
+  --surface-3:#1c3a3e;
+  --line:#345157;
+  --warm:#f1b98b;
+  --green:#8be0c1;
+  --gold:#f2cc82;
+  --red:#f19a9a;
+}
+html{background:var(--ink)}
+body{
+ color:var(--paper);
+ background:
+  radial-gradient(ellipse at 12% -8%,#2e746333,transparent 38%),
+  radial-gradient(ellipse at 92% 20%,#b8794c12,transparent 30%),
+  linear-gradient(180deg,#0b1719 0%,#0c191c 55%,#0a1518 100%);
+}
+header{border-bottom:1px solid #8be0c126}
+.brand strong{color:#edf6f2;letter-spacing:3.2px}
+.logo{border-color:var(--accent);box-shadow:0 0 0 4px #8be0c10d,0 0 20px #8be0c128}
+.header-actions:before{color:#9bb8b0}
+.btn{
+ color:var(--paper);background:#ffffff06;border:1px solid #8be0c13b;
+ border-radius:9px;box-shadow:none;
+}
+.btn:hover{background:#8be0c116;border-color:#8be0c1a6}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#09221b;box-shadow:0 5px 18px #55c89e20}
+.btn.primary:hover{background:#a5f0d4;border-color:#a5f0d4;color:#09221b}
+.btn:focus-visible,.field:focus-visible,.tab:focus-visible{outline:2px solid #b4f5dc;outline-offset:3px}
+.hero{
+ background:
+  radial-gradient(ellipse at 78% 42%,#4fbf9b24,transparent 33%),
+  radial-gradient(ellipse at 12% 100%,#c28a5a14,transparent 36%),
+  linear-gradient(116deg,#13292b 0%,#0e2023 54%,#142b2c 100%);
+ border-color:#8be0c126;
+}
+.hero:before{
+ border-color:#9ce8cc4a;
+ box-shadow:0 0 0 18px #8be0c109,0 0 75px #65d5b51a;
+}
+.hero:after{
+ background:
+  radial-gradient(circle at 78% 45%,#8be0c112,transparent 25%),
+  linear-gradient(130deg,transparent 60%,#8be0c10b 60.1% 75%,transparent 75.1%),
+  linear-gradient(35deg,transparent 0 82%,#f1b98b0b 82.1% 91%,transparent 91.1%);
+}
+.hero-number{border-color:#8be0c17a;box-shadow:0 0 0 12px #8be0c10b,0 0 55px #8be0c11c}
+.hero-number:before{border-color:#8be0c15a}
+.hero-number span{color:#b9f2dc}
+.eyebrow,.side-kicker{color:#9be8ca}
+.hero h1 span{color:#9be8ca!important;text-shadow:0 8px 35px #8be0c133}
+.hero p{color:#c0d2cc}
+.stat{border-left-color:#8be0c13b}
+.stat b{color:#f1f8f4}
+.stat span,.hero-bottom{color:#a1b9b1}
+.hero-cta{border-color:#8be0c16b;background:#8be0c112;color:#e4f7ee}
+.hero-cta:hover{background:#8be0c121;color:#fff}
+.library-aside h2{color:#edf6f2}
+.library-aside p{color:#b0c4be}
+.side-rule{background:linear-gradient(90deg,var(--accent),var(--warm));height:3px}
+.side-note{color:#9ab0a9}
+.field{
+ color:var(--paper);background:#11272a;border:1px solid #8be0c13d;
+ border-radius:9px;
+}
+.field::placeholder{color:#9ab2aa;opacity:1}
+.field:focus{border-color:#8be0c1;box-shadow:0 0 0 3px #8be0c122}
+.field option{background:#102326;color:var(--paper)}
+.search-icon{color:#9be8ca}
+.tabs{border-color:#8be0c12c}
+.tab{color:#b0c4be;background:#ffffff04;border-color:transparent}
+.tab:hover{color:#f0faf5;background:#8be0c112}
+.tab.active{color:#eafff5;background:#8be0c11c;border-color:#8be0c16b}
+.section-head h2{color:#edf6f2}
+.section-head span{color:#a9c0b8}
+.grid{gap:15px}
+.game{
+ border-color:#4562699c;
+ background:linear-gradient(150deg,#173236 0%,#11272a 72%,#102326 100%);
+ box-shadow:0 10px 26px #020b0b45;
+}
+.game:hover{
+ border-color:#8be0c1a6;
+ background:linear-gradient(150deg,#1c4141 0%,#153033 72%,#12292c 100%);
+ box-shadow:0 16px 34px #020b0b70,0 0 24px #8be0c112;
+}
+.game-icon{
+ background:
+  radial-gradient(circle at 75% 25%,#8be0c13a,transparent 37%),
+  linear-gradient(135deg,#28504e,#173236);
+ border-bottom-color:#8be0c132;color:#e9fff5;
+}
+.game-icon .icon-fallback{color:#e3fff2;text-shadow:0 4px 20px #00110c99}
+.game h3{color:#f0f8f4}
+.game p{color:#b3c9c1}
+.game .status{background:#0b1c1edb;border:1px solid #ffffff20;color:#c5d8d0}
+.game .working{color:#9ce8c5;border-color:#5da98788;background:#102b25}
+.game .untested{color:#f2d49b;border-color:#b48b4c88;background:#302718}
+.game .broken{color:#ffb0ac;border-color:#b66a6688;background:#321d1d}
+.meta{color:#a2b9b0}
+.meta span:first-child{color:#c8f0df;background:#8be0c114;border-color:#8be0c13a}
+.game-actions{background:#0e2225;border-top-color:#4562698a}
+.game-actions .btn{background:#173236;border-color:#47676a;color:#d8e9e2}
+.game-actions .btn:hover{background:#204448;border-color:#8be0c18a}
+.game-actions .btn.primary{background:var(--accent);border-color:var(--accent);color:#09221b}
+.empty{border-color:#8be0c15a;background:#11272a;color:#c0d2cc}
+footer{border-top-color:#8be0c12b;color:#9ab1a8}
+.modal-backdrop{background:#041112e8}
+.modal{background:#11272a;border-color:#6e9b8b80;box-shadow:0 28px 90px #000c}
+.modal h2{color:#f0f8f4}
+.modal label{color:#c0d2cc}
+.modal .field{background:#0c1e21}
+.notice{background:#173b35;border-color:#5da98788;color:#d9f8e9}
+.admin-row,.report{background:#0e2225;border-color:#456269}
+.admin-row small,.report small{color:#b0c4be}
+.admin-shell,.admin-body,.admin-head{color:var(--paper)}
+.admin-subtitle,.admin-section-head p,.admin-setting-note{color:#b0c4be!important}
+.admin-game-row,.admin-report-card,.admin-stat,.admin-setting{
+ border-color:#456269!important;border-radius:11px!important;background:#132b2e!important;
+}
+.admin-nav{border-color:#456269!important}
+.admin-nav button{color:#b0c4be!important}
+.admin-nav button.active{color:#eafff5!important;border-color:#8be0c1!important;background:#8be0c114!important}
+.admin-pill.working{color:#9ce8c5!important;background:#102b25!important}
+.admin-pill.untested{color:#f2d49b!important;background:#302718!important}
+.admin-pill.broken{color:#ffb0ac!important;background:#321d1d!important}
+.admin-error{background:#321d1d!important;border-color:#b66a6688!important;color:#ffc2bd!important}
+.admin-empty{color:#b0c4be!important;background:#102326!important;border-color:#456269!important}
+@media(max-width:760px){
+ .hero{background:
+  radial-gradient(ellipse at 85% 25%,#4fbf9b24,transparent 35%),
+  linear-gradient(145deg,#13292b,#0e2023 70%,#142b2c)}
+}
+@media(prefers-reduced-motion:reduce){
+ .game,.btn,.game-icon img{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1062,7 +1209,7 @@ function renderAdminGames(reportCounts=adminReportCounts){
 }
 
 async function appearanceForm(){
- const a={accent:"#a9c5cb",background:"#090a0d",density:"comfortable"};
+ const a={accent:"#8be0c1",background:"#0b1719",density:"comfortable"};
  modal(`<div class="admin-shell"><div class="admin-head"><div><div class="admin-eyebrow">GAME VAULT / CUSTOMISATION</div><h2>Appearance</h2><div class="admin-subtitle">Adjust the visual style of your public library.</div></div><div class="admin-head-actions"><button class="btn" onclick="showAdmin()">Back to dashboard</button></div></div>
  <div class="admin-body"><div class="admin-appearance-grid">
   <div class="admin-setting"><label for="aAccent">Accent colour</label><input class="field" id="aAccent" type="color" value="${a.accent}"><p class="admin-setting-note">Used for highlights, active filters and small interface details.</p></div>
