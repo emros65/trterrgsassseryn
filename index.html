@@ -1555,6 +1555,34 @@ body{
 .library{background:linear-gradient(115deg,rgba(247,217,198,.2),rgba(235,225,206,.2),rgba(213,231,207,.22))!important}
 @media(prefers-reduced-motion:reduce){.gv-botanical-backdrop:after{animation:none!important}}
 
+
+/* Botanical holographic artwork: CC0 Met engraving with cursor-reactive foil */
+.hero{position:relative;isolation:isolate}
+.gv-botanical-art{
+ position:absolute;z-index:0;pointer-events:none;
+ right:5%;top:5%;width:min(47%,560px);height:90%;
+ background-image:url("https://upload.wikimedia.org/wikipedia/commons/8/8c/Botanical_illustration-_Virgilia_MET_DP875313.jpg");
+ background-position:center;background-repeat:no-repeat;background-size:contain;
+ opacity:.56;filter:grayscale(1) contrast(1.48) brightness(1.12);
+ mix-blend-mode:multiply;
+}
+.gv-botanical-art:after{
+ content:"";position:absolute;inset:0;
+ background:conic-gradient(from 10deg at var(--art-x,50%) var(--art-y,50%),
+ rgba(255,126,177,.72),rgba(255,224,155,.66),rgba(151,244,213,.68),
+ rgba(137,184,255,.72),rgba(207,153,255,.72),rgba(255,126,177,.72));
+ mix-blend-mode:color;opacity:.72;
+ -webkit-mask-image:radial-gradient(ellipse 43% 43% at var(--art-x,50%) var(--art-y,50%),#000 0%,transparent 100%);
+ mask-image:radial-gradient(ellipse 43% 43% at var(--art-x,50%) var(--art-y,50%),#000 0%,transparent 100%);
+ transition:opacity .2s;
+}
+.hero-inner{z-index:1}
+@media(max-width:620px){
+ .gv-botanical-art{right:-10%;top:5%;width:78%;height:58%;opacity:.28}
+ .gv-botanical-art:after{opacity:.58}
+}
+@media(prefers-reduced-motion:reduce){.gv-botanical-art:after{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1573,6 +1601,7 @@ body{
  <div class="header-actions"><button class="btn ghost" id="adminBtn">Admin / Access</button></div>
 </header>
 <section class="hero">
+ <div class="gv-botanical-art" aria-hidden="true"></div>
  <div class="hero-inner">
   <div class="hero-number"><span>01</span></div>
   <div class="hero-copy">
@@ -1827,7 +1856,25 @@ async function saveGame(id){
  const payload={name,url,description:$("gDesc").value.trim(),category:cleanCategory($("gCategory").value),status:$("gStatus").value,icon_url:$("gIcon").value.trim()||null};
  const result=id?await adminRequest("update_game",{id,...payload}):await adminRequest("add_game",payload);
  if(result.error){$("gameError").textContent=result.error.message;return}
- await loadGames();showAdmin();
+ await 
+/* Keep the iridescent foil localized to the botanical artwork and under the pointer. */
+const botanicalArt=document.querySelector(".gv-botanical-art");
+const botanicalHero=document.querySelector(".hero");
+if(botanicalArt&&botanicalHero){
+ botanicalHero.addEventListener("pointermove",e=>{
+  const r=botanicalArt.getBoundingClientRect();
+  const x=Math.max(0,Math.min(100,((e.clientX-r.left)/r.width)*100));
+  const y=Math.max(0,Math.min(100,((e.clientY-r.top)/r.height)*100));
+  botanicalArt.style.setProperty("--art-x",x+"%");
+  botanicalArt.style.setProperty("--art-y",y+"%");
+ },{passive:true});
+ botanicalHero.addEventListener("pointerleave",()=>{
+  botanicalArt.style.setProperty("--art-x","50%");
+  botanicalArt.style.setProperty("--art-y","50%");
+ },{passive:true});
+}
+
+loadGames();showAdmin();
 }
 async function deleteGame(id){
  if(!confirm("Delete this game?"))return;
