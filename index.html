@@ -1,41 +1,132 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game Vault</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0c">
+<meta name="description" content="Game Vault is a curated library of browser games. Find a game and jump straight in.">
+<title>Game Vault | Play something good</title>
 <style>
-:root{color-scheme:dark;--bg:#090909;--card:#17191b;--line:#292d30;--muted:#a4adb2;--green:#75e2b2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7f7;font:15px system-ui,Arial,sans-serif}
-header{border-bottom:1px solid var(--line);padding:22px max(20px,calc((100% - 1080px)/2))}
-.brand{font-weight:850;font-size:22px;letter-spacing:1px}.brand span{color:var(--green)}
-main{max-width:1080px;margin:auto;padding:38px 20px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px}
-h1{font-size:clamp(32px,5vw,48px);margin:8px 0}.intro{color:var(--muted);margin:0 0 25px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}input,select{background:#151719;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;font:inherit;min-height:44px}
-input{flex:1;min-width:190px}select{min-width:150px}.count{color:var(--muted);font-size:13px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;flex-direction:column;min-height:185px}
-.top{display:flex;justify-content:space-between;gap:8px}.tag{color:var(--green);font-size:11px;background:#18352a;padding:5px 9px;border-radius:30px}.status{color:var(--muted);font-size:11px}
-h2{font-size:18px;margin:15px 0 5px}.desc{color:var(--muted);font-size:13px;flex:1;margin:0 0 17px}
-.actions{display:flex;gap:8px}.play,.report{padding:10px 12px;border-radius:9px;text-decoration:none;text-align:center;font-size:13px}
-.play{background:var(--green);color:#06130d;font-weight:800;flex:1}.report{border:1px solid var(--line);color:var(--muted)}
-.empty{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
-footer{max-width:1080px;margin:40px auto 0;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-@media(max-width:560px){main{padding:28px 14px}.controls>*{width:100%}.grid{grid-template-columns:1fr}}
-</style></head>
+:root{color-scheme:dark;--bg:#080a0c;--panel:#101418;--card:#12181d;--line:#222c33;--text:#f4f7f8;--muted:#8e9ba4;--accent:#8bffc8;--accent2:#55dca7;--glow:rgba(87,232,171,.13)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -25%,rgba(50,133,104,.19),transparent 55%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit}
+header{height:72px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(8,10,12,.78);backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.nav{max-width:1180px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.8px;font-size:16px}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#06130d;background:linear-gradient(145deg,#b7ffdc,#4bd99c);box-shadow:0 0 28px rgba(91,235,174,.22)}
+.logo svg{width:19px;height:19px}
+.brand span{color:var(--accent)}
+.nav-note{font-size:12px;color:var(--muted);letter-spacing:.5px}
+main{max-width:1180px;margin:auto;padding:54px 24px 70px}
+.hero{position:relative;overflow:hidden;padding:50px 46px 42px;border:1px solid rgba(139,255,200,.16);border-radius:25px;background:linear-gradient(115deg,rgba(17,34,29,.96),rgba(13,20,23,.94) 58%,rgba(17,28,30,.96));box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.hero:before{content:"";position:absolute;width:370px;height:370px;right:-85px;top:-220px;border-radius:50%;background:rgba(112,255,192,.13);filter:blur(8px)}
+.hero:after{content:"";position:absolute;width:190px;height:190px;right:150px;bottom:-155px;border:1px solid rgba(139,255,200,.14);border-radius:50%;box-shadow:0 0 0 28px rgba(139,255,200,.025),0 0 0 58px rgba(139,255,200,.02)}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:11px;font-weight:850;letter-spacing:2.2px;text-transform:uppercase}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+h1{font-size:clamp(39px,6vw,66px);line-height:1.02;letter-spacing:-2.8px;margin:18px 0 15px;font-weight:850}
+h1 span{color:var(--accent)}
+.hero p{color:#aab8b5;font-size:16px;max-width:510px;margin:0}
+.hero-foot{display:flex;align-items:center;gap:18px;margin-top:29px;color:#c2d0ca;font-size:12px}
+.hero-foot span{display:flex;align-items:center;gap:7px}
+.hero-foot b{color:var(--accent);font-size:14px}
+.library-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:43px 0 17px}
+.section-kicker{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+h2{font-size:23px;letter-spacing:-.7px;margin:3px 0 0}
+.library-hint{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:16px;background:rgba(16,20,24,.88);box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.search-wrap{position:relative;flex:1;min-width:180px}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#77858d;pointer-events:none}
+input,select{font:inherit;color:var(--text);background:#0b0f12;border:1px solid #263139;border-radius:11px;min-height:46px;outline:none;transition:border .18s,box-shadow .18s}
+input{width:100%;padding:0 14px 0 43px}
+select{padding:0 38px 0 14px;min-width:165px;cursor:pointer}
+input:focus,select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px var(--glow)}
+input::placeholder{color:#66747c}
+.results-line{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 14px;color:var(--muted);font-size:12px}
+#count{color:#d5e2dc;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{position:relative;overflow:hidden;min-height:190px;padding:19px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#141b20,#101519 72%);display:flex;flex-direction:column;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(139,255,200,.18),transparent);opacity:0;transition:opacity .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(139,255,200,.35);background:linear-gradient(145deg,#17221f,#11181b 75%);box-shadow:0 13px 35px rgba(0,0,0,.2)}
+.card:hover:before{opacity:1}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.65px;text-transform:uppercase;background:rgba(93,230,168,.09);border:1px solid rgba(93,230,168,.13);padding:5px 9px;border-radius:7px}
+.status{color:#78858d;font-size:9px;font-weight:750;letter-spacing:1px}
+.card h3{font-size:17px;line-height:1.3;letter-spacing:-.25px;margin:17px 0 6px;overflow-wrap:anywhere}
+.desc{color:#89969e;font-size:12px;line-height:1.55;margin:0 0 18px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.actions{display:flex;gap:8px}
+.play,.report{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:0 12px;border-radius:9px;text-decoration:none;font-size:11px;font-weight:800;transition:filter .18s,background .18s,border-color .18s}
+.play{flex:1;background:var(--accent);color:#07150e}
+.play:hover{filter:brightness(1.08)}
+.report{border:1px solid #2b363d;color:#9aa7ad;background:#151c20}
+.report:hover{border-color:#64727a;color:white}
+.empty{grid-column:1/-1;text-align:center;padding:55px 20px;border:1px dashed #354149;border-radius:16px;color:var(--muted);background:rgba(16,20,24,.5)}
+.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
+footer{border-top:1px solid rgba(255,255,255,.07);max-width:1180px;margin:0 auto;padding:22px 24px 34px;display:flex;justify-content:space-between;gap:12px;color:#697780;font-size:11px}
+footer strong{color:#a7b5ad;letter-spacing:1px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:40px 32px}}
+@media(max-width:560px){header{height:62px}.nav{padding:0 16px}.nav-note{font-size:10px}main{padding:27px 14px 48px}.hero{padding:33px 23px 29px;border-radius:19px}h1{letter-spacing:-1.8px}.hero p{font-size:14px}.hero-foot{gap:12px;flex-wrap:wrap}.library-head{margin-top:34px}.library-hint{display:none}.toolbar{flex-direction:column;padding:9px}.search-wrap{width:100%}select{width:100%}.grid{grid-template-columns:1fr}.card{min-height:174px}footer{padding:19px 14px 28px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
 <body>
-<header><div class="brand">GAME <span>VAULT</span></div></header>
-<main><div class="eyebrow">YOUR GAME LIBRARY</div><h1>Find your next game.</h1>
-<p class="intro">Browse the collection, search for a title or choose a category.</p>
-<div class="controls"><input id="search" type="search" placeholder="Search games..." aria-label="Search games"><select id="category" aria-label="Category"><option value="">All categories</option></select></div>
-<div class="count" id="count">Loading games…</div><section class="grid" id="games"></section></main>
-<footer>GAME VAULT · Report a broken link using the button on its game card.</footer>
+<header><div class="nav">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 3.8 5l-1 3.2a2.5 2.5 0 0 1-4.1 1.1L14 15h-4l-2.7 2.3a2.5 2.5 0 0 1-4.1-1.1l-1-3.2A4 4 0 0 1 6 8Z"/><path d="M7 11v4m-2-2h4M16 12h.01M19 14h.01"/></svg></div>GAME <span>VAULT</span></div>
+  <div class="nav-note">THE BROWSER ARCADE</div>
+</div></header>
+<main>
+  <section class="hero"><div class="hero-content">
+    <div class="eyebrow"><span class="live-dot"></span> THE ARCADE IS OPEN</div>
+    <h1>Less searching.<br><span>More playing.</span></h1>
+    <p>A growing vault of games, all in one place. Find something that looks good and get straight into it.</p>
+    <div class="hero-foot"><span><b>✳</b> One growing collection</span><span><b>↗</b> Play in a new tab</span></div>
+  </div></section>
+  <div class="library-head"><div><div class="section-kicker">THE COLLECTION</div><h2>Find a game</h2></div><div class="library-hint">Pick a title. Press play. That's it.</div></div>
+  <div class="toolbar">
+    <div class="search-wrap"><svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Search games, genres, anything..." aria-label="Search games"></div>
+    <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+  </div>
+  <div class="results-line"><span id="count">Loading the collection…</span><span>GAME VAULT / 001</span></div>
+  <section class="grid" id="games" aria-live="polite"></section>
+</main>
+<footer><span><strong>GAME VAULT</strong> · A library for finding your next game.</span><span>Found a broken link? Let us know on its game card.</span></footer>
 <script>
 const OWNER="emros65",REPO="trterrgsassseryn";
 const $=id=>document.getElementById(id);let games=[];
 function validUrl(s){try{let u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
 function reportLink(g){let title="Broken game link: "+g.name,body="Game: "+g.name+"\nLink: "+g.url+"\n\nWhat happened?";return "https://github.com/"+OWNER+"/"+REPO+"/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body)+"&labels=broken-link"}
-function render(){let q=$("search").value.toLowerCase().trim(),cat=$("category").value;let shown=games.filter(g=>(!q||(g.name+" "+(g.description||"")+" "+(g.category||"")).toLowerCase().includes(q))&&(!cat||(g.category||"Other")===cat));$("count").textContent=shown.length+" game"+(shown.length===1?"":"s");let grid=$("games");grid.replaceChildren();if(!shown.length){let e=document.createElement("div");e.className="empty";e.textContent=games.length?"No games match your search.":"No games have been added yet.";grid.append(e);return}
-for(let g of shown){let card=document.createElement("article");card.className="card";let top=document.createElement("div");top.className="top";let tag=document.createElement("span");tag.className="tag";tag.textContent=g.category||"Other";let status=document.createElement("span");status.className="status";status.textContent=(g.status||"untested").toUpperCase();top.append(tag,status);let h=document.createElement("h2");h.textContent=g.name;let d=document.createElement("p");d.className="desc";d.textContent=g.description||"";let actions=document.createElement("div");actions.className="actions";let a=document.createElement("a");a.className="play";a.textContent="Play game";a.href=validUrl(g.url)||"#";a.target="_blank";a.rel="noopener noreferrer";if(!validUrl(g.url)){a.textContent="Link unavailable";a.removeAttribute("href")}let r=document.createElement("a");r.className="report";r.textContent="Report link";r.href=reportLink(g);r.target="_blank";r.rel="noopener noreferrer";actions.append(a,r);card.append(top,h,d,actions);grid.append(card)}}
-async function load(){try{const files=["./games.json","./games-stash-1.json","./games-stash-2.json"];const results=await Promise.all(files.map(async file=>{const res=await fetch(file+"?refresh="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error(file+" HTTP "+res.status);return res.json()}));games=results.flatMap(data=>Array.isArray(data)?data:(data.games||[]));[...new Set(games.map(g=>g.category||"Other"))].sort().forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("category").append(o)});render()}catch(e){$("count").textContent="Could not load the game list";let x=document.createElement("div");x.className="empty";x.textContent="The game list could not be loaded. Please try again later."; $("games").append(x);console.error(e)}}
+function render(){
+ const q=$("search").value.toLowerCase().trim(),cat=$("category").value;
+ const shown=games.filter(g=>(!q||(g.name+" "+(g.description||"")+" "+(g.category||"")).toLowerCase().includes(q))&&(!cat||(g.category||"Other")===cat));
+ $("count").textContent=shown.length.toLocaleString()+" game"+(shown.length===1?"":"s")+" found";
+ const grid=$("games");grid.replaceChildren();
+ if(!shown.length){let e=document.createElement("div");e.className="empty";let strong=document.createElement("strong");strong.textContent=games.length?"No matches in the vault":"The vault is empty";let p=document.createElement("span");p.textContent=games.length?"Try another search or switch to a different category.":"The game collection couldn't be found.";e.append(strong,p);grid.append(e);return}
+ for(const g of shown){
+  const card=document.createElement("article");card.className="card";
+  const top=document.createElement("div");top.className="card-top";
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=g.category||"Other";
+  const status=document.createElement("span");status.className="status";status.textContent=(g.status||"untested").toUpperCase();
+  top.append(tag,status);
+  const h=document.createElement("h3");h.textContent=g.name||"Untitled game";
+  const d=document.createElement("p");d.className="desc";d.textContent=g.description||"Ready when you are.";
+  const actions=document.createElement("div");actions.className="actions";
+  const a=document.createElement("a");a.className="play";a.textContent="Play game ↗";const url=validUrl(g.url);if(url){a.href=url;a.target="_blank";a.rel="noopener noreferrer"}else{a.textContent="Link unavailable";a.setAttribute("aria-disabled","true");a.style.opacity=".5";a.style.pointerEvents="none"}
+  const r=document.createElement("a");r.className="report";r.textContent="Report link";r.href=reportLink(g);r.target="_blank";r.rel="noopener noreferrer";
+  actions.append(a,r);card.append(top,h,d,actions);grid.append(card);
+ }
+}
+async function load(){
+ try{
+  const files=["./games.json","./games-stash-1.json","./games-stash-2.json"];
+  const results=await Promise.all(files.map(async file=>{const res=await fetch(file+"?refresh="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error(file+" HTTP "+res.status);return res.json()}));
+  games=results.flatMap(data=>Array.isArray(data)?data:(data.games||[]));
+  [...new Set(games.map(g=>g.category||"Other"))].sort().forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("category").append(o)});
+  render();
+ }catch(e){$("count").textContent="The collection couldn't load";let x=document.createElement("div");x.className="empty";let strong=document.createElement("strong");strong.textContent="Having trouble opening the vault";let p=document.createElement("span");p.textContent="Please refresh the page and try again.";x.append(strong,p);$("games").append(x);console.error(e)}
+}
 $("search").addEventListener("input",render);$("category").addEventListener("change",render);load();
-</script></body></html>
+</script>
+</body>
+</html>
