@@ -2,144 +2,548 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#b8d8d9">
-<meta name="description" content="Game Vault, a collection of games on a beautiful Greek island.">
-<title>Game Vault · Aegean</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>GAME VAULT</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
-:root{--ink:#17343a;--muted:#648087;--glass:rgba(246,252,249,.72);--line:rgba(255,255,255,.68);--blue:#167e91;--deep:#075366;--pink:#f35c9b;--sand:#f2e6d1;--shadow:0 18px 60px rgba(9,49,58,.2)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:'DM Sans',sans-serif;color:var(--ink);background:#a8d0d2}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}#scene{position:fixed;inset:0;z-index:0}#scene canvas{display:block;width:100%;height:100%}.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,37,45,.25),transparent 42%),linear-gradient(180deg,rgba(4,37,45,.19),transparent 25%,transparent 70%,rgba(4,37,45,.22))}
-#ui{position:fixed;inset:0;z-index:2;pointer-events:none}.top-left{position:absolute;top:22px;left:24px;width:min(390px,calc(100vw - 48px));pointer-events:auto}.brand{display:flex;align-items:center;gap:11px;margin:0 0 13px 4px;color:white;text-shadow:0 2px 18px #123b46a6}.brand-mark{width:37px;height:37px;border:1px solid #ffffffa8;border-radius:12px;background:#ffffff26;backdrop-filter:blur(12px);display:grid;place-items:center;font-size:19px}.brand-title{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:-.04em;line-height:1}.brand-sub{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:4px}.search{height:50px;display:flex;align-items:center;gap:11px;padding:0 16px;border:1px solid var(--line);border-radius:15px;background:rgba(244,251,249,.68);backdrop-filter:blur(22px);box-shadow:0 12px 35px #103e482b;transition:.25s}.search:focus-within{background:rgba(255,255,255,.9);border-color:#fff;box-shadow:0 0 0 4px #ffffff3b,0 15px 40px #103e4838}.search svg{width:18px;height:18px;flex:none;color:#3a7883}.search input{width:100%;border:0;outline:0;background:transparent;color:#173c43;font-size:13px}.search input::placeholder{color:#66868a}.search-count{font-size:9px;color:#52777d;white-space:nowrap}
-.top-right{position:absolute;top:24px;right:24px;display:flex;gap:7px;pointer-events:auto}.nav-btn{border:1px solid #ffffffa3;background:rgba(246,252,249,.64);backdrop-filter:blur(18px);padding:11px 14px;border-radius:12px;font-size:11px;font-weight:600;color:#17434b;box-shadow:0 8px 25px #103e481c;transition:transform .2s,background .2s}.nav-btn:hover{transform:translateY(-2px);background:#fff}.nav-btn.primary{background:#0e6475;color:white;border-color:#ffffff70}.nav-btn.primary:hover{background:#084e5d}
-.rail{position:absolute;left:22px;top:50%;transform:translateY(-50%);width:64px;max-height:min(68vh,720px);padding:10px 8px;border:1px solid #ffffffa3;border-radius:20px;background:rgba(242,250,247,.58);backdrop-filter:blur(20px);box-shadow:0 15px 42px #103e4829;pointer-events:auto;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#6c9da0 transparent;transition:width .28s ease}.rail:hover,.rail:focus-within{width:310px}.rail-head{font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#5a8084;padding:5px 9px 10px;white-space:nowrap;opacity:0;transition:opacity .2s}.rail:hover .rail-head,.rail:focus-within .rail-head{opacity:1}.game-item-wrap{display:flex;align-items:center;gap:4px;min-width:0}.game-item{flex:1;min-width:0;width:100%;min-height:34px;display:flex;align-items:center;gap:12px;padding:6px 9px;border:0;border-radius:10px;background:transparent;text-align:left;white-space:nowrap;transition:background .2s,transform .2s}.game-item:hover,.game-item.active{background:#ffffffc9;transform:translateX(2px)}.dash{width:22px;height:4px;border-radius:9px;background:#4b8990;flex:none;transition:width .25s,height .25s,background .25s}.game-item:hover .dash,.game-item.active .dash{width:26px;height:5px;background:var(--pink)}.game-info{min-width:0;display:flex;flex:1;align-items:center;gap:10px;opacity:0;transition:opacity .18s}.rail:hover .game-info,.rail:focus-within .game-info{opacity:1}.game-name{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.game-meta{margin-left:auto;font-size:9px;color:#64858a;white-space:nowrap}.mini-report{border:1px solid #d0e0d8;background:#ffffffa8;color:#58777b;border-radius:7px;padding:4px 6px;font-size:8px;opacity:0;pointer-events:none;transition:.18s}.rail:hover .mini-report,.rail:focus-within .mini-report{opacity:1;pointer-events:auto}.mini-report:hover{background:#fff;color:#c34c83;border-color:#eaa6c4}.game-status-label{font-size:8px;color:#64858a;white-space:nowrap}.game-state{width:6px;height:6px;border-radius:50%;background:#9cae9d;flex:none}.game-state.working{background:#56a77b}.game-state.broken{background:#e56c7f}.rail-empty{font-size:11px;color:#52777d;padding:12px;white-space:normal}.rail-foot{font-size:8px;color:#5d8386;padding:10px 8px 4px;opacity:0;white-space:nowrap}.rail:hover .rail-foot{opacity:1}
-.hud{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 15px;border:1px solid #ffffffa3;border-radius:999px;background:rgba(245,251,248,.65);backdrop-filter:blur(18px);box-shadow:0 10px 35px #103e4824;color:#27565e;font-size:9px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.hud-dot{width:5px;height:5px;border-radius:50%;background:var(--pink)}.zoom-controls{position:absolute;right:25px;bottom:23px;display:flex;gap:7px;pointer-events:auto}.zoom-controls button{width:39px;height:39px;border:1px solid #ffffffa6;border-radius:50%;background:#f5fbf0a8;backdrop-filter:blur(15px);font-size:19px;color:#24565e;box-shadow:0 7px 20px #103e4820}.zoom-controls button:hover{background:#fff}
-.detail{position:absolute;right:25px;top:50%;transform:translateY(-50%) translateX(18px);width:min(340px,calc(100vw - 40px));padding:21px;border:1px solid #ffffffc9;border-radius:20px;background:rgba(246,252,248,.86);backdrop-filter:blur(24px);box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:.25s}.detail.open{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}.detail-top{display:flex;align-items:center;justify-content:space-between}.eyebrow{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4b8790}.close{border:0;width:29px;height:29px;border-radius:50%;background:#dcebe5;font-size:18px;color:#456c70}.detail h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;line-height:1.08;margin:14px 0 8px}.detail-desc{font-size:12px;line-height:1.65;color:#5c7b7e;margin:0 0 16px}.stats{display:flex;gap:8px;margin-bottom:16px}.stat{flex:1;padding:10px;border:1px solid #d6e5de;border-radius:11px;background:#ffffff7d}.stat b{display:block;font-size:15px;color:#1c5962}.stat span{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#6a8989}.status{display:flex;align-items:center;gap:7px;font-size:10px;color:#648184;margin-bottom:15px}.status i{width:7px;height:7px;border-radius:50%;background:#9eae9f}.status i.working{background:#58a779}.status i.broken{background:#df6a7c}.detail-actions{display:flex;gap:8px}.action{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 12px;border:1px solid #c9ddd4;border-radius:10px;text-decoration:none;font-size:11px;font-weight:700;background:#fff;color:#315e63}.action.play{background:#126c7b;border-color:#126c7b;color:#fff}.action:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.panel-backdrop{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:18px;background:#082e37a1;backdrop-filter:blur(8px);pointer-events:auto}.panel-backdrop.open{display:grid}.panel{width:min(500px,100%);max-height:min(82vh,760px);overflow:auto;padding:24px;border:1px solid #ffffffc9;border-radius:22px;background:#f2f8f3;box-shadow:0 25px 90px #082b35a1}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.panel h2{font-family:'Playfair Display',serif;font-size:27px;font-weight:500;margin:0}.panel-close{width:32px;height:32px;border:0;border-radius:50%;background:#dcebe5;font-size:19px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#53787c}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #cbded6;border-radius:10px;outline:0;background:#fff;color:#1d454b;font-size:12px}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#4b9aa1;box-shadow:0 0 0 3px #4b9aa122}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.form-btn{padding:11px 15px;border:1px solid #c8dbd3;border-radius:10px;background:#fff;font-size:11px;font-weight:700}.form-btn.primary{background:#126c7b;color:#fff;border-color:#126c7b}.notice{font-size:11px;line-height:1.6;color:#5f7c7d;background:#e4f0e9;border-radius:10px;padding:12px;margin:10px 0}.setting-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #d9e6df;font-size:12px}.setting-row:last-child{border-bottom:0}.toggle{accent-color:#126c7b;width:17px;height:17px}.empty-note{font-size:12px;color:#698588;line-height:1.6}
-.toast{position:absolute;left:50%;top:22px;transform:translate(-50%,-15px);padding:11px 16px;border:1px solid #ffffffb5;border-radius:999px;background:#f4fbf1e8;backdrop-filter:blur(15px);box-shadow:0 8px 25px #103e4826;font-size:11px;color:#285d63;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-.loading{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(145deg,#b9d7d5,#f1dfc7);color:#17454d;font-family:'Playfair Display',serif;font-size:22px;transition:opacity .5s}.loading.hide{opacity:0;pointer-events:none}
-@media(max-width:760px){.top-left{top:13px;left:13px;width:min(340px,calc(100vw - 26px))}.brand{margin-bottom:9px}.brand-title{font-size:21px}.search{height:45px}.top-right{top:auto;bottom:75px;right:13px;left:13px;justify-content:flex-end;flex-wrap:wrap}.nav-btn{padding:9px 11px;font-size:10px}.rail{left:12px;top:auto;bottom:126px;transform:none;max-height:42vh;width:47px;padding:7px 5px;border-radius:15px}.rail:hover,.rail:focus-within{width:min(275px,calc(100vw - 24px))}.game-item{min-height:31px;padding:5px 6px}.dash{width:19px}.rail-head{font-size:7px}.hud{left:12px;bottom:15px;transform:none;font-size:8px;padding:9px 11px}.zoom-controls{right:13px;bottom:12px}.zoom-controls button{width:34px;height:34px}.detail{top:auto;bottom:70px;right:12px;transform:translateY(12px);width:min(320px,calc(100vw - 24px));padding:16px}.detail.open{transform:translateY(0)}.detail h2{font-size:24px}.panel{padding:19px}.toast{top:12px;font-size:10px;max-width:calc(100vw - 30px);white-space:nowrap}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.category-select{display:flex;align-items:center;gap:12px;margin:8px 0 0 4px;width:max-content;max-width:100%;padding:8px 12px;border:1px solid #ffffffa3;border-radius:11px;background:rgba(244,251,249,.58);backdrop-filter:blur(16px);color:#25525a;font-size:9px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 7px 22px #103e4818}.category-select select{max-width:210px;border:0;outline:0;background:transparent;color:#17434b;font-size:11px;letter-spacing:0;text-transform:none;cursor:pointer}.admin-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.admin-links a{display:inline-block;padding:10px 12px;border:1px solid #c8dbd3;border-radius:10px;background:white;color:#315e63;text-decoration:none;font-size:11px;font-weight:700}.admin-links a:hover{background:#e7f1eb}.range-field{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.range-field input{grid-column:1/-1;width:100%;accent-color:#126c7b}.setting-value{font-size:11px;color:#53787c;font-variant-numeric:tabular-nums}.settings-note{font-size:10px;line-height:1.5;color:#668285}.mobile-rail-open{width:min(275px,calc(100vw - 24px))!important}.mobile-rail-open .game-info,.mobile-rail-open .rail-head,.mobile-rail-open .mini-report{opacity:1;pointer-events:auto}@media(max-width:760px){.category-select{margin-top:6px;padding:6px 10px}}
+:root{--ink:#090811;--paper:#f0edf0;--muted:#9a94a5;--line:#c9c1d455;--teal:#9bbdc5;--warm:#a46b5c;--green:#91c7a8;--gold:#d8bf8c;--red:#d98e9a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:13px/1.6 Arial,Helvetica,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1px 1px at 12% 18%,#fff9 98%,transparent),radial-gradient(1px 1px at 76% 34%,#fff8 98%,transparent),radial-gradient(1px 1px at 45% 77%,#fff8 98%,transparent),linear-gradient(135deg,transparent 49.94%,#fff1 50%,transparent 50.06%);background-size:190px 160px,230px 190px,270px 220px,100% 100%;opacity:.55}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1360px,100%);margin:auto;padding:0 48px}
+header{height:61px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d5cbd51d;position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:17px;height:17px;border:1px solid #eee;transform:rotate(45deg);display:grid;place-items:center;font-size:0;margin:0 4px}.brand strong{font-size:10px;letter-spacing:3.5px;font-weight:600}.brand small{display:none}
+.header-actions{display:flex;align-items:center;gap:28px}.header-actions:before{content:"01  INDEX     /     02  LIBRARY";font-size:7px;letter-spacing:2px;color:#a8a0b0;white-space:pre}
+.btn{border:1px solid #bdb3c044;background:transparent;color:var(--paper);padding:9px 14px;border-radius:0;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;transition:.2s}.btn:hover{border-color:#e4dbe8;background:#ffffff0b}.btn.primary{background:#e8e1e9;color:#111016;border-color:#e8e1e9}.btn.primary:hover{background:#fff}.btn.ghost{background:transparent}
+.hero{height:570px;position:relative;isolation:isolate;overflow:hidden;margin:0 -48px 0;padding:0;background:#090811;border-bottom:1px solid #d2c9d333}
+.hero:before{content:"";position:absolute;z-index:-1;left:8%;top:105px;width:260px;height:260px;border:1px solid #eee9f2;transform:rotate(45deg);box-shadow:0 0 0 18px #ffffff08,0 0 0 37px #ffffff05}
+.hero:after{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(34deg,transparent 0 14%,#a45f4d75 14.1%,#7c554e50 24%,transparent 24.2%),linear-gradient(34deg,transparent 0 24%,#507e8978 24.1%,#345d6c55 39%,transparent 39.2%),linear-gradient(34deg,transparent 0 60%,#6e9ba522 60.1%,transparent 77%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.hero-inner{position:absolute;inset:0;display:grid;grid-template-columns:42% 58%;align-items:center;padding:30px 8% 52px}
+.hero-number{width:210px;height:210px;border:1px solid #f1edf3;transform:rotate(45deg);display:grid;place-items:center;margin-left:12%;position:relative}
+.hero-number:before,.hero-number:after{content:"";position:absolute;inset:-18px;border:1px solid #ffffff50}.hero-number:after{inset:-36px;border-color:#ffffff20}
+.hero-number span{transform:rotate(-45deg);font-size:52px;font-weight:300;letter-spacing:2px}
+.hero-copy{position:relative;padding:50px 5% 45px 2%;text-align:center}
+.hero-copy:before{content:"";position:absolute;inset:0;border:1px solid #f1edf3;transform:skewX(0deg) rotate(0deg);clip-path:polygon(17% 0,83% 0,100% 50%,83% 100%,17% 100%,0 50%)}
+.hero-copy:after{content:"";position:absolute;inset:14px 5%;border:1px solid #ffffff25;clip-path:polygon(17% 0,83% 0,100% 50%,83% 100%,17% 100%,0 50%);pointer-events:none}
+.eyebrow{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:#b9b1c0}.hero h1{font-size:clamp(34px,5vw,68px);font-weight:300;letter-spacing:.25em;line-height:1.1;margin:20px 0 13px;text-transform:uppercase;white-space:nowrap}.hero h1 span{color:var(--teal)!important}
+.hero p{font-size:9px;line-height:1.9;letter-spacing:1px;color:#b8b0bf;max-width:330px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:25px;margin:22px auto 0}.stat{padding:0 13px;border:0;border-left:1px solid #ffffff35;background:none;min-width:70px}.stat:first-child{border:0}.stat b{display:block;font-size:16px;font-weight:400;letter-spacing:2px}.stat span{font-size:7px;text-transform:uppercase;letter-spacing:2px;color:#aaa1b1}
+.hero-bottom{position:absolute;bottom:19px;left:7%;right:7%;display:flex;justify-content:space-between;color:#9e96a7;font-size:7px;letter-spacing:2.5px;text-transform:uppercase}
+.library{display:grid;grid-template-columns:230px minmax(0,1fr);gap:65px;padding:76px 0 30px}
+.library-aside{padding-top:7px}.side-kicker{font-size:8px;letter-spacing:3px;color:var(--teal);text-transform:uppercase}.library-aside h2{font-size:30px;line-height:1.1;font-weight:300;letter-spacing:2px;margin:15px 0}.library-aside p{color:#aaa2b1;font-size:11px;line-height:1.9;margin:0}.side-rule{width:40px;height:1px;background:#a5c4ca;margin:25px 0}.side-note{font-size:8px;color:#aaa2b1;letter-spacing:1.8px;line-height:2;text-transform:uppercase}
+.library-main{min-width:0}.toolbar{display:grid;grid-template-columns:minmax(160px,1fr) 170px 170px;gap:8px;margin:0 0 15px}.field{width:100%;background:#0d0c14;border:1px solid #aaa1b344;border-radius:0;padding:11px 12px;color:var(--paper);outline:none;font-size:10px;letter-spacing:.5px}.field:focus{border-color:#9bbdc5;box-shadow:0 0 0 1px #9bbdc533}.field option{background:#0d0c14}.search-wrap{position:relative}.search-wrap input{padding-left:34px}.search-icon{position:absolute;left:12px;top:7px;color:#b8cbd0;font-size:19px}
+.tabs{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid #ffffff28;padding:0 0 12px;margin:0 0 26px}.tab{border:0;border-bottom:1px solid transparent;background:none;color:#9e96a7;padding:7px 0;font-size:8px;letter-spacing:1.7px;text-transform:uppercase}.tab:hover,.tab.active{color:#f3eef5;border-color:#a9c7ce}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 9px;border-bottom:1px solid #ffffff30;padding:0 0 10px}.section-head h2{font-size:10px;margin:0;font-weight:500;letter-spacing:3px;text-transform:uppercase}.section-head span{font-size:8px;color:#a9a0b0;letter-spacing:1.5px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr;gap:0}.game{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 160px;grid-template-rows:auto auto auto;column-gap:17px;align-items:center;padding:17px 5px;border:0;border-bottom:1px solid #ffffff24;background:transparent;min-width:0;transition:background .2s}
+.game:hover{background:#ffffff08}.game-top{display:contents}.game-icon{grid-column:1;grid-row:1/4;width:46px;height:46px;border:1px solid #3c4148;display:grid;place-items:center;font-size:15px;color:#d9e3e5;background:#171a20;overflow:hidden;position:relative;flex-shrink:0}.game-icon img{width:100%;height:100%;object-fit:cover;display:block}.game-icon .icon-fallback{font-size:15px;font-weight:700;letter-spacing:1px;color:#dce7e9}
+.game .status{grid-column:3;grid-row:1;justify-self:end;font-size:7px;letter-spacing:1.4px;padding:3px 6px;border:1px solid transparent}.working{color:#9bd0b5;border-color:#578d6a55}.untested{color:#dec995;border-color:#88704455}.broken{color:#e6a3ac;border-color:#8d435255}
+.game h3{grid-column:2;grid-row:1;margin:0 0 3px;font-size:14px;font-weight:500;letter-spacing:1px}.game p{grid-column:2;grid-row:2;color:#a9a1af;font-size:10px;line-height:1.5;margin:0;min-height:0;overflow-wrap:anywhere}.meta{grid-column:2;grid-row:3;color:#8f8798;font-size:7px;letter-spacing:1.3px;text-transform:uppercase;margin-top:5px}.game-actions{grid-column:3;grid-row:2/4;display:flex;justify-content:flex-end;gap:6px}.game-actions .btn{font-size:7px;padding:8px 10px;white-space:nowrap}
+.empty{grid-column:1/-1;border:1px solid #ffffff30;padding:32px;text-align:center;color:#aaa2b1;background:transparent;font-size:11px}
+footer{border-top:1px solid #ffffff25;margin-top:50px;padding:20px 0;color:#928a9b;font-size:7px;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;background:#030207e8;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#11101a;border:1px solid #aaa1b366;border-radius:0;padding:22px;box-shadow:0 25px 90px #000b}.modal h2{margin:0 0 15px;font-size:18px;font-weight:400;letter-spacing:2px;text-transform:uppercase}.modal label{display:block;font-size:9px;color:#bcb3c1;margin:13px 0 6px;letter-spacing:1px;text-transform:uppercase}.modal textarea{min-height:88px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{padding:12px 14px;background:#17252b;border:1px solid #63848b55;color:#c9e0e2;font-size:12px;margin:13px 0}.hidden{display:none!important}.admin-list{display:grid;gap:8px;margin-top:14px}.admin-row,.report{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0d0c13;border:1px solid #aaa1b32b;padding:10px}.admin-row small,.report small{display:block;color:var(--muted)}.admin-row .btn{padding:7px 9px;font-size:9px}.report{display:block}.report p{margin:5px 0;color:var(--muted);font-size:13px}
+@media(max-width:850px){.wrap{padding:0 22px}.hero{margin:0 -22px}.hero-inner{padding-left:4%;padding-right:4%;grid-template-columns:35% 65%}.hero-number{width:160px;height:160px;margin-left:8%}.hero-number span{font-size:42px}.library{grid-template-columns:180px minmax(0,1fr);gap:30px}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}}
+@media(max-width:620px){.wrap{padding:0 15px}header{height:54px}.header-actions{gap:10px}.header-actions:before{content:"01 / INDEX";font-size:6px;letter-spacing:1px}.hero{height:540px;margin:0 -15px}.hero-inner{display:flex;flex-direction:column;justify-content:center;gap:42px;padding:30px 18px 50px}.hero-number{width:115px;height:115px;margin:0}.hero-number span{font-size:31px}.hero-number:before{inset:-10px}.hero-number:after{inset:-20px}.hero-copy{width:100%;padding:38px 10px}.hero h1{font-size:clamp(26px,8vw,42px);letter-spacing:.16em;white-space:normal;margin:13px 0}.hero p{font-size:8px}.stats{gap:8px;margin-top:13px}.stat{padding-left:9px;min-width:60px}.stat b{font-size:13px}.hero-bottom{left:5%;right:5%;font-size:6px;letter-spacing:1px}.library{display:block;padding:48px 0 20px}.library-aside{margin-bottom:28px}.library-aside h2{font-size:25px;margin:8px 0}.library-aside p{max-width:400px}.side-rule,.side-note{display:none}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}.tabs{gap:13px}.game{grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding:15px 0}.game-icon{grid-column:1;grid-row:1/4;width:29px;height:29px}.game h3{grid-column:2;grid-row:1;font-size:13px;padding-right:82px}.game p{grid-column:2;grid-row:2}.meta{grid-column:2;grid-row:3}.game .status{position:absolute;right:0;top:14px}.game-actions{grid-column:2;grid-row:4;justify-content:flex-start;margin-top:10px}.game-actions .btn{flex:0 0 auto}.footer{margin-top:35px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Interactive motion layer */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background:radial-gradient(420px circle at var(--mx,50%) var(--my,35%),#8fc5d8,transparent 70%);transition:opacity .25s}
+.wrap{position:relative;z-index:1}
+.hero:before{animation:diamondDrift 18s ease-in-out infinite alternate,diamondGlow 5s ease-in-out infinite}
+.hero-number{animation:numberFloat 6s ease-in-out infinite}
+.hero-number:before{animation:orbitPulse 5s ease-in-out infinite}
+.hero-number:after{animation:orbitPulse 7s ease-in-out infinite reverse}
+.hero:after{animation:lightShift 16s ease-in-out infinite alternate}
+.hero-copy:before{animation:frameBreathe 7s ease-in-out infinite}
+.hero-copy h1 span{display:inline-block;text-shadow:0 0 24px #9bbdc544;animation:titleGlow 4s ease-in-out infinite}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;margin-top:22px;text-decoration:none;color:#f2edf4;font-size:8px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #a9c7ce;padding:8px 0;transition:gap .25s,color .25s}
+.hero-cta:hover{gap:20px;color:var(--teal)}
+.hero-cta i{font-style:normal;font-size:16px}
+.game{animation:rowAppear .55s both;animation-delay:calc(var(--row,0)*45ms)}
+.game:after{content:"";position:absolute;inset:0 auto 0 -120%;width:45%;background:linear-gradient(100deg,transparent,#ffffff0b,transparent);transform:skewX(-20deg);transition:left .65s;pointer-events:none}
+.game:hover:after{left:150%}
+.game-icon{transition:transform .35s,border-color .35s,box-shadow .35s}
+.game:hover .game-icon{transform:rotate(45deg) scale(1.08);border-color:#a9c7ce;box-shadow:0 0 18px #9bbdc533}
+.game h3{transition:letter-spacing .25s,color .25s}.game:hover h3{letter-spacing:1.8px;color:#d9eef0}
+.game-actions .btn{transition:transform .2s,background .2s,border-color .2s}.game-actions .btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.field:focus{transition:box-shadow .2s,border-color .2s}
+.tab{position:relative;transition:color .2s,border-color .2s}
+.section-head span{transition:color .2s}
+@keyframes diamondDrift{from{transform:rotate(45deg) translate(-7px,-4px)}to{transform:rotate(45deg) translate(12px,10px)}}
+@keyframes diamondGlow{0%,100%{box-shadow:0 0 0 18px #ffffff08,0 0 0 37px #ffffff05}50%{box-shadow:0 0 0 25px #9bbdc511,0 0 0 48px #ffffff04}}
+@keyframes numberFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes orbitPulse{0%,100%{opacity:.22;scale:1}50%{opacity:.7;scale:1.04}}
+@keyframes lightShift{0%{filter:hue-rotate(0deg);transform:translateX(-1%)}100%{filter:hue-rotate(16deg);transform:translateX(1%)}}
+@keyframes frameBreathe{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes titleGlow{0%,100%{text-shadow:0 0 12px #9bbdc522}50%{text-shadow:0 0 28px #9bbdc577}}
+@keyframes rowAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:none){body:after{display:none}.game:after{display:none}}
+@media(prefers-reduced-motion:reduce){body:after,.hero:before,.hero-number,.hero-number:before,.hero-number:after,.hero:after,.hero-copy:before,.hero-copy h1 span,.game{animation:none!important}}
+body[data-density="compact"] .game{padding-top:10px;padding-bottom:10px}.game:hover .game-icon{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 5px 18px #0008}
+/* Editorial finish: quieter, more intentional, less template-like */
+body:before{background-image:none;opacity:0}
+body:after{display:none}
+.hero{background:linear-gradient(112deg,#101319 0%,#0b0d12 56%,#12191c 100%)}
+.hero:before{left:10%;top:115px;width:210px;height:210px;border-color:#a9c5cb33;box-shadow:none;animation:none}
+.hero:after{background:linear-gradient(112deg,transparent 0 58%,#a9c5cb0b 58.1% 72%,transparent 72.1%),linear-gradient(112deg,transparent 0 76%,#a46b5c12 76.1% 88%,transparent 88.1%);animation:none;filter:none}
+.hero-number{width:auto;height:auto;border:0;transform:none;margin-left:12%;animation:none}
+.hero-number:before,.hero-number:after{display:none}
+.hero-number span{transform:none;font-size:12px;letter-spacing:4px;color:#a9c5cb}
+.hero-copy{padding:42px 5% 42px 2%;text-align:left}
+.hero-copy:before,.hero-copy:after{display:none}
+.hero h1{font-size:clamp(34px,5vw,62px);letter-spacing:.13em;font-weight:500;margin:18px 0}
+.hero h1 span{animation:none;text-shadow:none}
+.hero p{margin:0;max-width:380px;letter-spacing:.5px;font-size:10px}
+.stats{justify-content:flex-start;margin-left:0}
+.hero-cta{margin-top:24px}
+.game{animation:none;grid-template-columns:58px minmax(0,1fr) 160px;padding:18px 10px}
+.game:after{display:none}
+.game-icon{width:52px;height:52px;border-radius:4px;background:#171a20;border-color:#343b42;transform:none!important;box-shadow:none!important}
+.game h3{font-size:14px;font-weight:600;letter-spacing:.2px}
+.game:hover h3{letter-spacing:.2px}
+.game:hover{background:#ffffff06}
+.game .status{font-size:8px;letter-spacing:.7px}
+.game-actions .btn{letter-spacing:.8px}
+.section-head h2{font-size:11px;letter-spacing:1.8px}
+.tabs{gap:17px}
+.tab{letter-spacing:1px}
+.btn,.field{border-radius:3px}
+@media(max-width:620px){
+ .hero{height:510px}
+ .hero-inner{gap:28px;align-items:flex-start;padding:34px 22px 50px}
+ .hero-number{margin:0}
+ .hero-copy{padding:8px 0;text-align:left}
+ .hero h1{font-size:clamp(30px,9vw,42px)}
+ .stats{justify-content:flex-start}
+ .game{grid-template-columns:42px minmax(0,1fr);padding:14px 0}
+ .game-icon{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-number,.game{animation:none!important}}
+
+/* GAME VAULT visual refresh */
+:root{--accent:#8d9cff;--teal:#9baeff;--ink:#080a12;--paper:#f4f5ff;--muted:#9299b2}
+body{background:radial-gradient(ellipse at 75% -10%,#28305b55,transparent 42%),#080a12;color:var(--paper)}
+header{height:72px;border-bottom-color:#aab4ff20}
+.brand strong{font-size:12px;letter-spacing:4px}
+.logo{border-color:#9baeff;box-shadow:0 0 15px #8d9cff55}
+.header-actions:before{color:#8e96b4}
+.hero{height:500px;background:linear-gradient(115deg,#10162b 0%,#0b1020 52%,#11152b 100%);border:1px solid #8d9cff22;border-radius:0 0 18px 18px;overflow:hidden}
+.hero:before{left:12%;top:100px;width:250px;height:250px;border:1px solid #9baeff35;box-shadow:0 0 80px #6576ff18}
+.hero:after{background:radial-gradient(ellipse at 82% 45%,#687cff24,transparent 40%),linear-gradient(125deg,transparent 50%,#8d9cff0b 50.1% 70%,transparent 70.1%)}
+.hero-inner{grid-template-columns:38% 62%;padding-left:9%;padding-right:9%}
+.hero-number span{color:#aab5ff;font-size:14px;letter-spacing:5px}
+.hero-copy{padding-left:4%}
+.eyebrow,.side-kicker{color:#aab5ff}
+.hero h1{font-size:clamp(38px,5.5vw,70px);letter-spacing:.12em}
+.hero h1 span{color:#aab5ff!important}
+.hero p{font-size:10px;line-height:2;color:#b8bfd8}
+.stat{border-left-color:#aab4ff33}
+.stat b{color:#f5f6ff;font-size:19px}
+.stat span{color:#9ba4c2}
+.hero-cta{border-color:#aab5ff;color:#dfe3ff}
+.hero-bottom{color:#8e98bc}
+.library{grid-template-columns:210px minmax(0,1fr);gap:44px;padding-top:62px}
+.library-aside h2{font-size:32px;letter-spacing:0;font-weight:600}
+.library-aside p{color:#a2a9c1}
+.side-rule{background:#8999ff}
+.toolbar{grid-template-columns:minmax(180px,1fr) 165px 165px;gap:10px}
+.field{background:#101426;border:1px solid #8997d52b;border-radius:8px;padding:12px 14px;color:#f4f5ff}
+.field:focus{border-color:#8d9cff;box-shadow:0 0 0 3px #8d9cff18}
+.tabs{gap:9px;border-bottom-color:#8997d52b}
+.tab{padding:8px 13px;border:1px solid transparent;border-radius:7px;color:#9da5c0}
+.tab.active{background:#8d9cff18;border-color:#8d9cff44;color:#e6e9ff}
+.section-head{border-bottom-color:#8997d52b}
+.section-head h2{font-size:12px;letter-spacing:1.5px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:8px 12px;align-content:start;min-height:180px;padding:17px;border:1px solid #8997d52b;border-radius:12px;background:linear-gradient(145deg,#12182b,#0d1120);transition:transform .2s,border-color .2s,background .2s}
+.game:hover{transform:translateY(-3px);border-color:#8d9cff88;background:linear-gradient(145deg,#171e36,#10162a)}
+.game-top{display:contents}
+.game-icon{grid-column:1;grid-row:1;width:46px;height:46px;border-radius:10px;background:#202944;border-color:#9baeff30}
+.game h3{grid-column:2;grid-row:1;align-self:center;font-size:14px;padding-right:0;margin:0}
+.game p{grid-column:1/-1;grid-row:2;min-height:34px;color:#aab1c8;font-size:11px;line-height:1.6}
+.meta{grid-column:1/-1;grid-row:3;display:flex;justify-content:space-between;gap:8px;color:#929bb9;font-size:8px;margin:0}
+.game .status{position:absolute;top:17px;right:17px;border-radius:5px;font-size:7px;padding:4px 7px}
+.game-actions{grid-column:1/-1;grid-row:4;justify-content:flex-start;margin-top:3px}
+.game-actions .btn{border-radius:7px;padding:8px 11px;font-size:8px}
+.btn{border-radius:8px;border-color:#8997d555}
+.btn.primary{background:#aab5ff;color:#101426;border-color:#aab5ff;font-weight:700}
+.btn.primary:hover{background:#c5ccff}
+.empty{border:1px dashed #8997d555;border-radius:12px;background:#101426;color:#aab1c8}
+.modal{background:#11172a;border-color:#8997d566;border-radius:14px}
+.modal .field{border-radius:8px}
+footer{border-top-color:#8997d52b;color:#8790af}
+@media(max-width:900px){.library{grid-template-columns:1fr;gap:24px}.library-aside{max-width:560px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .hero{height:520px;border-radius:0 0 12px 12px}
+ .hero-inner{align-items:flex-start;padding:34px 22px 50px;gap:24px}
+ .hero-number{margin:0}
+ .hero-copy{padding:5px 0}
+ .hero h1{font-size:clamp(31px,9vw,43px)}
+ .library{padding-top:40px}
+ .toolbar{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr;gap:10px}
+ .game{min-height:165px}
+ .game p{min-height:0}
+}
+
+
+/* GAME VAULT admin control room */
+.modal:has(.admin-shell){width:min(1040px,100%);padding:0;background:#0d0c14;border-color:#aaa1b344}
+.admin-shell{color:var(--paper)}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;border-bottom:1px solid #ffffff20;background:linear-gradient(110deg,#181722,#101018)}
+.admin-eyebrow{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+.admin-head h2{font-size:22px;letter-spacing:2px;margin:5px 0 2px}
+.admin-subtitle{color:var(--muted);font-size:11px}
+.admin-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-body{padding:22px 28px 28px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.admin-stat{padding:15px 16px;background:#15141e;border:1px solid #ffffff18;min-width:0}
+.admin-stat span{display:block;color:var(--muted);font-size:8px;letter-spacing:1.6px;text-transform:uppercase}
+.admin-stat strong{display:block;font-size:25px;font-weight:400;letter-spacing:1px;margin-top:5px}
+.admin-stat small{display:block;color:#9e96a7;font-size:9px;margin-top:2px}
+.admin-nav{display:flex;align-items:center;gap:6px;border-bottom:1px solid #ffffff22;margin:0 0 17px;overflow-x:auto}
+.admin-nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:11px 13px;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap}
+.admin-nav button.active{color:var(--paper);border-color:var(--teal)}
+.admin-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}
+.admin-section-head h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin:0}
+.admin-section-head p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.admin-tools{display:grid;grid-template-columns:minmax(180px,1fr) 170px auto;gap:8px;margin-bottom:12px}
+.admin-game-list{display:grid;gap:7px}
+.admin-game-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;background:#13121b;border:1px solid #ffffff16;min-width:0}
+.admin-game-row .game-icon{width:40px;height:40px;grid-row:auto;grid-column:auto}
+.admin-game-main{min-width:0}
+.admin-game-main b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-game-main small{display:block;color:var(--muted);font-size:9px;margin-top:3px;overflow-wrap:anywhere}
+.admin-game-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.admin-pill{display:inline-flex;align-items:center;border:1px solid #ffffff25;padding:2px 6px;color:#c7c0cd;font-size:8px;letter-spacing:.7px;text-transform:uppercase}
+.admin-pill.working{color:#a7d8b8;border-color:#91c7a855}
+.admin-pill.broken{color:#e6a3ac;border-color:#d98e9a66}
+.admin-pill.untested{color:#e2c99a;border-color:#d8bf8c66}
+.admin-game-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.admin-game-actions .btn{padding:7px 9px}
+.admin-empty{padding:30px 15px;text-align:center;border:1px dashed #ffffff2c;color:var(--muted);font-size:11px}
+.admin-report-list{display:grid;gap:9px}
+.admin-report-card{padding:14px 16px;background:#13121b;border:1px solid #ffffff18}
+.admin-report-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.admin-report-card b{font-size:12px}
+.admin-report-card p{color:#c4bdc9;font-size:11px;margin:8px 0}
+.admin-report-card small{color:var(--muted);font-size:9px}
+.admin-appearance-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-setting{padding:15px;background:#13121b;border:1px solid #ffffff18}
+.admin-setting label{margin-top:0}
+.admin-setting input[type=color]{height:42px;padding:4px}
+.admin-setting-note{color:var(--muted);font-size:10px;line-height:1.6;margin:6px 0 0}
+.admin-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff1b;color:var(--muted);font-size:9px}
+.admin-error{padding:10px 12px;margin:0 0 12px;background:#3a2028;border:1px solid #d98e9a55;color:#f0c5cb;font-size:10px}
+@media(max-width:650px){
+ .modal:has(.admin-shell){max-height:94vh}
+ .admin-head{padding:18px 16px;align-items:flex-start}
+ .admin-head h2{font-size:18px}
+ .admin-body{padding:16px}
+ .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .admin-stat{padding:11px}
+ .admin-stat strong{font-size:21px}
+ .admin-tools{grid-template-columns:1fr 1fr}
+ .admin-tools .field:first-child{grid-column:1/-1}
+ .admin-game-row{grid-template-columns:34px minmax(0,1fr);gap:9px}
+ .admin-game-row .game-icon{width:34px;height:34px}
+ .admin-game-actions{grid-column:2;justify-content:flex-start}
+ .admin-appearance-grid{grid-template-columns:1fr}
+ .admin-head-actions .btn{font-size:8px;padding:7px}
+ .admin-footer{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 <body>
-<div id="scene"></div><div class="shade"></div><div class="loading" id="loading">Finding the Aegean…</div>
-<div id="ui">
- <div class="top-left">
-  <div class="brand"><div class="brand-mark">⌂</div><div><div class="brand-title">Game Vault</div><div class="brand-sub">A little island of play</div></div></div>
- <label class="search"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" placeholder="Search the island for a game…" autocomplete="off"><span class="search-count" id="search-count">…</span></label>
-  <label class="category-select"><span>Browse</span><select id="category-filter" aria-label="Filter games by category"><option value="">All categories</option></select></label>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo"></div><div><strong>GAME VAULT</strong></div></div>
+ <div class="header-actions"><button class="btn ghost" id="adminBtn">Admin / Access</button></div>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="hero-number"><span>01</span></div>
+  <div class="hero-copy">
+   <div class="eyebrow">The browser game collection</div>
+   <h1>GAME <span>VAULT</span></h1>
+   <p>DISCOVER A NEW WORLD OF PLAY. EXPLORE THE COLLECTION, FIND YOUR NEXT GAME, AND HELP KEEP THE ARCHIVE ALIVE.</p>
+   <div class="stats">
+    <div class="stat"><b id="totalGames">0</b><span>Games</span></div>
+    <div class="stat"><b id="totalPlays">0</b><span>Launches</span></div>
+    <div class="stat"><b id="workingGames">0</b><span>Working</span></div>
+   </div>
+   <a class="hero-cta" href="#library">EXPLORE THE COLLECTION <i>↘</i></a>
+  </div>
  </div>
- <nav class="top-right">
-  <button class="nav-btn" data-panel="admin">Admin panel</button><button class="nav-btn primary" data-panel="add">＋ Add game</button><button class="nav-btn" data-panel="report">Report</button><button class="nav-btn" data-panel="settings">Settings</button>
- </nav>
- <aside class="rail" id="rail"><div class="rail-head">THE COLLECTION · <span id="rail-count">0</span></div><div id="game-list"></div><div class="rail-foot">HOVER A GAME TO SEE ITS DETAILS</div></aside>
- <div class="hud" id="hud"><span>✦</span> <span id="hud-count">Explore the island</span><span class="hud-dot"></span><span id="camera-hint">Drag to look around · scroll to zoom</span></div>
- <div class="zoom-controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-camera" aria-label="Reset camera">⌖</button></div>
- <aside class="detail" id="detail"><div class="detail-top"><span class="eyebrow" id="detail-category">GAME</span><button class="close" id="detail-close" aria-label="Close game details">×</button></div><h2 id="detail-name">Game title</h2><p class="detail-desc" id="detail-desc"></p><div class="stats"><div class="stat"><b id="detail-plays">0</b><span>Plays on this device</span></div><div class="stat"><b id="detail-health">Unknown</b><span>Link status</span></div></div><div class="status"><i id="status-dot"></i><span id="status-text">Not checked</span></div><div class="detail-actions"><a class="action play" id="play-link" href="#" target="_blank" rel="noopener">Play game ↗</a><button class="action" id="report-game">Report link</button></div></aside>
- <div class="toast" id="toast"></div>
+ <div class="hero-bottom"><span>GV / DIGITAL GAME INDEX</span><span>EXPLORE · PLAY · REPORT</span><span>EST. 2026</span></div>
+</section>
+<section class="library" id="library">
+ <aside class="library-aside">
+  <div class="side-kicker">02 / The collection</div>
+  <h2>Find your next game.</h2>
+  <p>A growing, community-maintained index of browser games. Browse the archive, launch a game, and flag links that need attention.</p>
+  <div class="side-rule"></div>
+  <div class="side-note">OPEN TO EVERYONE<br>CURATED BY THE COMMUNITY<br>UPDATED REGULARLY</div>
+ </aside>
+ <div class="library-main">
+  <div class="toolbar">
+   <div class="search-wrap"><span class="search-icon">⌕</span><input class="field" id="search" placeholder="Search the collection..." autocomplete="off"></div>
+   <select class="field" id="category"><option value="">All categories</option><option>Action</option><option>FPS</option><option>Horror</option><option>Multiplayer</option><option>Racing</option><option>Strategy</option><option>Other</option></select>
+   <select class="field" id="sort"><option value="popular">Most used</option><option value="newest">Recently added</option><option value="az">A to Z</option></select>
+  </div>
+  <div class="tabs" id="statusTabs">
+   <button class="tab active" data-status="all">All games</button>
+   <button class="tab" data-status="working">Working</button>
+   <button class="tab" data-status="untested">Not tried</button>
+   <button class="tab" data-status="broken">Not working</button>
+  </div>
+  <div class="section-head"><h2 id="listTitle">Most played</h2><span id="resultCount">0 games</span></div>
+  <div class="grid" id="gamesGrid"><div class="empty">Loading the vault...</div></div>
+ </div>
+</section>
+<footer><span>GAME VAULT · DIGITAL GAME INDEX</span><span>Found a broken link? Flag it for review.</span></footer>
 </div>
-<div class="panel-backdrop" id="panel-backdrop"><section class="panel"><div class="panel-head"><h2 id="panel-title">Panel</h2><button class="panel-close" id="panel-close">×</button></div><div id="panel-content"></div></section></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
-const $=id=>document.getElementById(id);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9dc8d8);scene.fog=new THREE.Fog(0x9dc8d8,115,260);
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,650);camera.position.set(0,25,-59);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16;renderer.outputColorSpace=THREE.SRGBColorSpace;$('scene').appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,7,0);controls.enableDamping=true;controls.dampingFactor=.045;controls.minDistance=23;controls.maxDistance=105;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.12;controls.enablePan=true;controls.panSpeed=.55;
-scene.add(new THREE.HemisphereLight(0xe8f7ff,0x705a48,1.8));const sun=new THREE.DirectionalLight(0xffe2bd,3.1);sun.position.set(-38,58,28);sun.castShadow=true;sun.shadow.mapSize.set(3072,3072);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=65;sun.shadow.camera.bottom=-65;sun.shadow.bias=-.0002;sun.shadow.normalBias=.03;scene.add(sun);const fill=new THREE.DirectionalLight(0x9bc9e2,.8);fill.position.set(35,20,-35);scene.add(fill);
-const mat=(c,r=.82,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-function texture(draw){const c=document.createElement('canvas');c.width=c.height=512;const q=c.getContext('2d');draw(q,512);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
-const plasterTex=texture((q,s)=>{q.fillStyle='#eeeae0';q.fillRect(0,0,s,s);for(let i=0;i<24000;i++){q.fillStyle=Math.random()>.48?'rgba(255,255,255,.20)':'rgba(116,106,92,.09)';q.fillRect(Math.random()*s,Math.random()*s,1+Math.random()*4,1+Math.random()*4)}for(let i=0;i<100;i++){q.strokeStyle='rgba(125,112,94,.08)';q.lineWidth=1;q.beginPath();q.moveTo(Math.random()*s,Math.random()*s);q.lineTo(Math.random()*s,Math.random()*s);q.stroke()}});
-const rockTex=texture((q,s)=>{q.fillStyle='#92785e';q.fillRect(0,0,s,s);for(let i=0;i<11000;i++){const y=Math.random()*s;q.fillStyle=Math.random()>.5?'rgba(220,192,153,.25)':'rgba(38,32,25,.22)';q.fillRect(Math.random()*s,y,2+Math.random()*28,.7+Math.random()*4)}for(let i=0;i<280;i++){q.strokeStyle='rgba(42,35,29,.2)';q.lineWidth=1+Math.random()*3;q.beginPath();const x=Math.random()*s,y=Math.random()*s;q.moveTo(x,y);q.lineTo(x+(Math.random()-.5)*35,y+10+Math.random()*55);q.stroke()}});
-const plaster= new THREE.MeshStandardMaterial({color:0xf5f2e9,map:plasterTex,roughness:.88}),white= new THREE.MeshStandardMaterial({color:0xfffdf6,map:plasterTex,roughness:.8}),rock= new THREE.MeshStandardMaterial({color:0xb39a7c,map:rockTex,roughness:1}),darkRock=new THREE.MeshStandardMaterial({color:0x74604e,map:rockTex,roughness:1}),blue=mat(0x3e9eb2,.52),doorBlue=mat(0x2693aa,.55),wood=mat(0x81533a),shadowMat=mat(0x393b36,1),sand=mat(0xc6a77e,1);
-const seaGeo=new THREE.PlaneGeometry(800,800,160,160);
-const seaMat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},vertexShader:'uniform float uTime;varying vec3 vP;varying vec3 vN;void main(){vec3 p=position;p.z+=sin(p.x*.055+uTime*.5)*.12+sin(p.y*.09-uTime*.35)*.09+sin((p.x+p.y)*.025+uTime*.22)*.15;vec4 w=modelMatrix*vec4(p,1.);vP=w.xyz;vN=normalize(mat3(modelMatrix)*vec3(-cos(p.x*.055+uTime*.5)*.007,-cos(p.y*.09-uTime*.35)*.008,1.));gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:'uniform float uTime;varying vec3 vP;varying vec3 vN;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}void main(){float depth=smoothstep(-5.,18.,vP.z);float noise=n(vP.xz*.035+uTime*.012)*.55+n(vP.xz*.11-uTime*.02)*.25;vec3 deep=vec3(.025,.17,.28),blue=vec3(.035,.31,.43),turquoise=vec3(.015,.55,.53);vec3 col=mix(deep,blue,depth);col=mix(col,turquoise,(1.-depth)*smoothstep(.2,.85,noise+.28));float glint=pow(max(0.,sin(vP.x*1.8+uTime)*sin(vP.z*2.1-uTime*.7)),20.)*.15;col+=vec3(.45,.68,.68)*glint;gl_FragColor=vec4(col,1.);}',side:THREE.DoubleSide});
-const sea=new THREE.Mesh(seaGeo,seaMat);sea.rotation.x=-Math.PI/2;sea.position.y=-1.2;sea.receiveShadow=true;scene.add(sea);
-const land=new THREE.Group();scene.add(land);
-function box(parent,x,y,z,w,h,d,material,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y+h/2,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
-function cylinder(parent,x,y,z,rt,rb,h,material,n=16){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),material);m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function rockChunk(x,y,z,sx,sy,sz,material=rock){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(Math.random()*.25,Math.random()*2,Math.random()*.2);m.castShadow=true;m.receiveShadow=true;land.add(m);return m}
-// Irregular low headland, exposed layered limestone and a sheltered fishing cove.
-const headlandShape=new THREE.Shape();headlandShape.moveTo(-29,-11);headlandShape.lineTo(-26,-4);headlandShape.lineTo(-22,1);headlandShape.lineTo(-18,5);headlandShape.lineTo(-12,7);headlandShape.lineTo(-7,6);headlandShape.lineTo(-1,8);headlandShape.lineTo(6,7);headlandShape.lineTo(12,5);headlandShape.lineTo(19,7);headlandShape.lineTo(27,5);headlandShape.lineTo(31,-1);headlandShape.lineTo(28,-13);headlandShape.lineTo(18,-15);headlandShape.lineTo(8,-14);headlandShape.lineTo(-3,-15);headlandShape.lineTo(-15,-14);headlandShape.lineTo(-25,-15);headlandShape.closePath();
-const platform=new THREE.Mesh(new THREE.ShapeGeometry(headlandShape,24),new THREE.MeshStandardMaterial({color:0xd3b28c,map:rockTex,roughness:1,side:THREE.DoubleSide}));platform.rotation.x=-Math.PI/2;platform.position.y=5.3;platform.receiveShadow=true;land.add(platform);
-// Rock strata under the plateau.
-for(let i=0;i<65;i++){const a=i/65*Math.PI*2,r=28+Math.sin(i*2.3)*2.3,x=Math.cos(a)*r,z=Math.sin(a)*r*.48;rockChunk(x,1.7+Math.sin(i*1.7)*1.2,z,2.4+Math.random()*2,2.4+Math.random()*2,2.5+Math.random()*2,i%4===0?darkRock:rock)}
-for(let row=0;row<3;row++)for(let i=0;i<18;i++){const x=-27+i*3.1+(row%2)*.8,z=9+row*1.6;rockChunk(x,2.3+row*.8,z,2.3,1.2,2.3,row%2?rock:darkRock)}
-// Stepped shelves, rocky arms and pale shallow-water beach.
-for(let i=0;i<18;i++){const x=-29+i*3.4;rockChunk(x,1.2+Math.sin(i*.8)*.45,-9+Math.sin(i*.55)*2,2.2,1.05,2.3,rock)}
-const coveFloor=new THREE.Mesh(new THREE.CircleGeometry(17,64),sand);coveFloor.rotation.x=-Math.PI/2;coveFloor.scale.set(1.35,.75,1);coveFloor.position.set(0,-.35,3);land.add(coveFloor);
-// Small harbor-side cave garages and storage doors carved into the cliff.
-for(let i=0;i<9;i++){const x=-22+i*5.4,z=8.9+(i%2)*.25;const w=2.6+(i%3)*.3,h=2.3+(i%2)*.35;box(land,x,1.05,z,w,h,.28,darkRock);box(land,x,1.08,z+.19,w*.78,h*.84,.12,shadowMat);const door=box(land,x,1.08,z+.28,w*.62,h*.76,.1,i%3===0?doorBlue:i%3===1?wood:blue);door.position.y+=.03;box(land,x,1.04,z+.35,w*.68,.1,.15,sand)}
-// Flat-roofed white houses and the little seaside chapel at the back of the cove.
-function house(x,z,w=4.2,h=3.2,d=3.4,variant=0){const g=new THREE.Group();g.position.set(x,5.35,z);g.rotation.y=Math.PI;land.add(g);box(g,0,0,0,w,h,d,plaster);box(g,0,h,0,w+.15,.13,d+.15,white);const front=d/2+.08;box(g,-w*.23,.08,front,.85,2,.12,variant%2?wood:doorBlue);box(g,-w*.23,1.9,front+.08,.08,.08,.04,white,false);box(g,w*.2,1.15,front,.8,1.15,.13,blue);box(g,w*.2,1.15,front+.09,.11,1.2,.12,white);box(g,w*.2,1.15,front+.1,.8,.09,.12,white);if(variant%3===0){box(g,0,2.05,front+.28,w*.75,.12,.65,white);for(let k=0;k<5;k++)cylinder(g,-w*.31+k*w*.155,2.17,front+.55,.035,.035,.42,white,8)}if(variant%4===1){box(g,w*.2,2.3,front+.32,1.15,.13,.75,blue)}return g}
-house(-20,5,5.5,3.3,4,0);house(-12,7,4.5,3.1,3.7,1);house(-3,7,5.3,3.5,4,2);house(7,6,5,3.2,3.8,1);house(17,6,5.6,3.4,4,0);house(25,3,4.4,3.1,3.5,2);house(23,-3,4.8,3.1,3.5,1);
-function chapel(x,z){const g=new THREE.Group();g.position.set(x,5.45,z);g.rotation.y=Math.PI;land.add(g);box(g,0,0,0,4.8,4,4,white);box(g,0,3.9,0,4.95,.14,4.15,white);box(g,0,4,-2.05,1.15,1.8,.25,white);const bell=new THREE.Group();bell.position.set(0,4,-2.12);g.add(bell);box(bell,0,0,0,1.4,2.2,.38,white);box(bell,0,.45,.23,.65,.95,.12,shadowMat);const arch=new THREE.Mesh(new THREE.TorusGeometry(.36,.12,10,28,Math.PI),white);arch.position.set(0,1.3,.25);arch.rotation.z=Math.PI;bell.add(arch);const dome=new THREE.Mesh(new THREE.SphereGeometry(.7,32,18,0,Math.PI*2,0,Math.PI/2),white);dome.position.set(0,2.1,0);dome.scale.y=.9;bell.add(dome);box(g,-.9,1.4,-2.12,.8,1.55,.16,doorBlue);return g}
-chapel(8,4);
-function stair(x,z,steps=10,dir=1){for(let i=0;i<steps;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(1.45,.16,.7),white);m.position.set(x+i*.2*dir,5.35-i*.12,z+i*.68);m.rotation.y=-.12*dir;m.castShadow=true;m.receiveShadow=true;land.add(m)}}
-stair(-16,-1,12,1);stair(12,-2,10,-1);
-// Dry-stone paths and low retaining walls.
-const pathMat=mat(0xe0d2bb,1);for(let i=0;i<22;i++){const x=-24+i*2.2;const p=new THREE.Mesh(new THREE.BoxGeometry(1.8,.13,1.25),pathMat);p.position.set(x,5.42,0+Math.sin(i*.7)*1.2);p.rotation.y=Math.sin(i)*.14;land.add(p)}
-// Olive trees and hardy coastal shrubs.
-const leaf=mat(0x657b52,1),leaf2=mat(0x8b9566,1),trunk=mat(0x705039,1);
-function olive(x,z,s=1){const g=new THREE.Group();g.position.set(x,5.4,z);land.add(g);const t=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.22*s,2.5*s,9),trunk);t.position.y=1.25*s;t.rotation.z=.1;g.add(t);for(let i=0;i<11;i++){const a=i/11*Math.PI*2,m=new THREE.Mesh(new THREE.IcosahedronGeometry(.7*s,1),i%2?leaf:leaf2);m.position.set(Math.cos(a)*.8*s,2.2*s+Math.sin(i*2)*.2,Math.sin(a)*.6*s);m.scale.set(1.3,.55,.8);m.castShadow=true;g.add(m)}}
-olive(-24,4,1.1);olive(19,4,1.25);olive(27,-1,.85);
-const pink=mat(0xc65a80,.9);for(let i=0;i<35;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.16+Math.random()*.16,1),pink);m.position.set(-23+Math.random()*8,5.8+Math.random()*2,2+Math.random()*5);land.add(m)}
-// Mooring quay, stone ramps and individual fishing boats.
-const quayMat=mat(0xbca58a,1);for(let i=0;i<5;i++){const x=13+i*3.4;const q=box(land,x,-.15,3.5,3.6,.7,4.4,quayMat);q.rotation.y=-.08}
-function boat(x,z,scale=1,paint=0xe8e3d6,rot=0){const g=new THREE.Group();g.position.set(x,.08,z);g.rotation.y=rot;g.scale.setScalar(scale);scene.add(g);const hullMat=mat(paint,.58);const shape=new THREE.Shape();shape.moveTo(-1.65,0);shape.lineTo(-1.2,-.38);shape.lineTo(1.15,-.38);shape.lineTo(1.7,0);shape.lineTo(1.25,.38);shape.lineTo(-1.2,.38);shape.closePath();const hull=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.32,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.08,bevelThickness:.08}),hullMat);hull.rotation.x=-Math.PI/2;hull.position.y=.15;hull.castShadow=true;g.add(hull);const inside=box(g,0,.25,0,1.9,.08,.48,white,false);box(g,0,.33,-.05,.55,.5,.48,paint===0xe8e3d6?wood:mat(0xf1eee4),false);const rim=new THREE.Mesh(new THREE.TorusGeometry(.95,.045,8,32,Math.PI),white);rim.rotation.x=Math.PI/2;rim.position.y=.42;g.add(rim);const rope= new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,1.1,6),wood);rope.position.set(0,1.15,0);g.add(rope);return g}
-const boats=[];[[-19,-4,.85,0xe7e5df],[-14,-6,.95,0xf3eee5],[-9,-5,.8,0xd16c4f],[-4,-7,1.02,0xe8e7df],[2,-5,.78,0xe6e0d1],[8,-7,.9,0xf0eee7],[14,-4,.85,0xd1e0df],[20,-2,.72,0xe8e2d6],[5,-14,1.35,0xe8e8e4],[18,-12,.7,0xe6e4da]].forEach((b,i)=>boats.push(boat(b[0],b[1],b[2],b[3],(i%3-1)*.16)));
-// Distant low rock on the horizon, thin coastal utility poles and sea horizon.
-for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,2),rock);m.position.set(-66+i*43,1,-90-(i%2)*14);m.scale.set(8,2.2,4);scene.add(m)}
-for(const x of [-26,1,29]){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,11,8),wood);pole.position.set(x,10,9);pole.castShadow=true;land.add(pole);const wire=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,18,5),darkRock);wire.rotation.z=Math.PI/2;wire.position.set(x+8,14,9);land.add(wire)}
-const sky=new THREE.Mesh(new THREE.SphereGeometry(500,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float h=normalize(p).y;vec3 a=vec3(.78,.87,.9),b=vec3(.38,.65,.78);gl_FragColor=vec4(mix(a,b,smoothstep(-.1,.8,h)),1.);}'}));scene.add(sky);
-const cloudMat=mat(0xffffff,1);const clouds=[];for(let i=0;i<9;i++){const g=new THREE.Group();g.position.set(-125+i*31,45+(i%3)*5,-115);for(let j=0;j<4;j++){const m=new THREE.Mesh(new THREE.SphereGeometry(3.2,16,12),cloudMat);m.position.set(j*3,Math.sin(j)*.5,0);m.scale.set(1.5,.42,.8);g.add(m)}clouds.push(g);scene.add(g)}
-let games=[],filtered=[],selected=null,currentPanel='',audioContext=null;
-const readStored=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
-const localAdds=readStored('gv-local-games',[]),playCounts=readStored('gv-play-counts',{}),preferences=readStored('gv-preferences',{});
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*
+  SETUP: Paste your Supabase Project URL and anon/public key below.
+  Never put a service_role key in this public website.
+*/
+const SUPABASE_URL = "https://agbhdxbbdxvzxqufdnhw.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_0r1tcIN6waR0GDShE65rgw_FRLi5oe9";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const db = configured && window.supabase && typeof window.supabase.createClient === "function" ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let games = [], currentStatus = "all", adminMode = false, adminPassword = "", adminReportCounts = {};
 
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeGameUrl=value=>{try{const u=new URL(String(value||''));return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}};
-function statusOf(g){const raw=String(g.status||g.working||'unknown').toLowerCase();return raw==='working'||raw==='broken'?raw:'untested'}
-function playsOf(g){return Number(g.plays||g.playCount||playCounts[String(g.id||g.name)]||0)}
-function persist(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{toast('Could not save this preference in your browser.');return false}}
-function categories(){return [...new Set(games.map(g=>String(g.category||'Other').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
-function syncCategories(){const select=$('category-filter'),current=select.value,opts=categories();select.innerHTML='<option value="">All categories</option>'+opts.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');if(opts.includes(current))select.value=current}
-function renderList(){const q=$('search').value.trim().toLowerCase(),category=$('category-filter').value;filtered=games.filter(g=>(!category||String(g.category||'Other')===category)&&((g.name||'').toLowerCase().includes(q)||(g.category||'').toLowerCase().includes(q)));$('rail-count').textContent=filtered.length;$('search-count').textContent=filtered.length.toLocaleString()+' found';$('hud-count').textContent=games.length.toLocaleString()+' games · '+filtered.length.toLocaleString()+' in view';$('game-list').innerHTML=filtered.map((g,i)=>{const id=String(g.id||g.name||i),st=statusOf(g);return '<div class="game-item-wrap"><button class="game-item" type="button" data-game="'+esc(id)+'" aria-label="Show '+esc(g.name||'game')+' details"><span class="dash"></span><span class="game-info"><span class="game-name">'+esc(g.name||'Untitled')+'</span><span class="game-meta">'+playsOf(g).toLocaleString()+' plays</span><span class="game-status-label">'+(st==='working'?'Working':st==='broken'?'Broken':'Unverified')+'</span><i class="game-state '+st+'"></i></span></button><button class="mini-report" type="button" data-report="'+esc(id)+'">Report</button></div>'}).join('')||'<div class="rail-empty">No games found. Try another search or category.</div>'}
-function getGame(id){return games.find((g,i)=>String(g.id||g.name||i)===String(id))}
-function showDetail(g){if(!g)return;selected=g;$('detail-category').textContent=g.category||'Game';$('detail-name').textContent=g.name||'Untitled game';$('detail-desc').textContent=g.description||'A game in the Game Vault collection. Ready when you are.';$('detail-plays').textContent=playsOf(g).toLocaleString();const st=statusOf(g),url=safeGameUrl(g.url);$('detail-health').textContent=st==='working'?'Working':st==='broken'?'Broken':'Unverified';$('status-text').textContent=st==='working'?'Marked as working':st==='broken'?'Reported as broken':'This link has not been verified';$('status-dot').className=st;$('play-link').href=url||'#';$('play-link').setAttribute('aria-disabled',String(!url));$('play-link').style.opacity=url?1:.45;$('play-link').style.pointerEvents=url?'auto':'none';$('detail').classList.add('open');document.querySelectorAll('.game-item').forEach(b=>b.classList.toggle('active',b.dataset.game===String(g.id||g.name||'')))}
-function closeDetail(){$('detail').classList.remove('open');selected=null;document.querySelectorAll('.game-item').forEach(b=>b.classList.remove('active'))}
-let toastTimer;function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3600)}
-function sound(){if(!preferences.sound)return;try{audioContext??=new AudioContext();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=620;gain.gain.setValueAtTime(.035,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.12);osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.13)}catch{}}
-function applyPreferences(){const reduced=preferences.reducedMotion??matchMedia('(prefers-reduced-motion: reduce)').matches;controls.enableDamping=!reduced;controls.rotateSpeed=Number(preferences.sensitivity??.8);renderer.shadowMap.enabled=preferences.quality!=='low';renderer.setPixelRatio(Math.min(devicePixelRatio,preferences.quality==='high'?1.8:1.25));$('hud').style.display=preferences.hints===false?'none':'flex';document.documentElement.classList.toggle('reduce-motion',reduced)}
-async function loadGames(){const files=['games.json','games-stash-1.json','games-stash-2.json'];let all=[];for(const f of files){try{const r=await fetch(f,{cache:'no-store'});if(!r.ok)throw Error(f+' returned '+r.status);const d=await r.json();all.push(...(Array.isArray(d)?d:Array.isArray(d.games)?d.games:[]))}catch(e){console.warn('Could not load '+f,e)}}const seen=new Set();games=[...all,...(Array.isArray(localAdds)?localAdds:[])].filter((g,i)=>{const k=String(g.id||g.url||g.name||i);if(seen.has(k))return false;seen.add(k);return true}).map((g,i)=>({...g,_index:i}));syncCategories();renderList();$('loading').classList.add('hide');setTimeout(()=>$('loading').remove(),650);if(!games.length)toast('The game files did not load. Check the library JSON files.')}
-function reportUrl(game,reason,details){const title=game?'Broken game link: '+game.name:'Game Vault feedback';const lines=[game?'Game: '+game.name:'General site feedback',game?'URL: '+game.url:'',reason?'Reason: '+reason:'',details?'Details: '+details:''].filter(Boolean);return 'https://github.com/emros65/trterrgsassseryn/issues/new?labels=broken-link&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(lines.join('\n'))}
-function openReport(game){openPanel('report');if(game){$('report-game-select').value=String(game.id||game.name);$('report-game-select').dispatchEvent(new Event('change'))}}
-function openPanel(which,editId=''){currentPanel=which;$('panel-backdrop').classList.add('open');const title={admin:'Island office',add:editId?'Edit local game':'Add a game',report:'Report a problem',settings:'Settings'}[which];$('panel-title').textContent=title;const content=$('panel-content');
-if(which==='admin'){content.innerHTML='<div class="notice"><b>Static site mode</b><br>This site has no server or identity provider configured. A secure shared admin cannot run here; this panel never asks for or stores a password. Changes made through Add Game live only in this browser. Shared catalogue edits use repository review, and submitted reports are GitHub Issues.</div><div class="setting-row"><span>Games in the library</span><b>'+games.length.toLocaleString()+'</b></div><div class="setting-row"><span>Local additions</span><b>'+localAdds.length+'</b></div><div class="setting-row"><span>Play count on this device</span><b>'+Object.values(playCounts).reduce((a,b)=>a+Number(b||0),0).toLocaleString()+'</b></div><div class="admin-links"><a href="https://github.com/emros65/trterrgsassseryn" target="_blank" rel="noopener">Open repository</a><a href="https://github.com/emros65/trterrgsassseryn/issues?q=is%3Aissue+is%3Aopen+label%3Abroken-link" target="_blank" rel="noopener">Review reports</a><button class="form-btn" id="export-games">Export library</button><button class="form-btn primary" id="open-add">＋ Add game</button></div>'+(localAdds.length?'<h3 class="eyebrow" style="margin:20px 0 8px">LOCAL ADDITIONS</h3>'+localAdds.map(g=>'<div class="setting-row"><span>'+esc(g.name)+'</span><span><button class="form-btn" data-edit-local="'+esc(g.id)+'">Edit</button> <button class="form-btn" data-delete-local="'+esc(g.id)+'">Remove</button></span></div>').join(''):'<p class="settings-note">No games have been added on this device yet.</p>')}
-else if(which==='add'){const current=localAdds.find(g=>String(g.id)===String(editId))||{};content.innerHTML='<div class="notice">These additions are saved on this device only. To publish to everyone, edit the repository game files using the documented format.</div><form id="add-form" data-edit-id="'+esc(editId)+'"><div class="field"><label>Game name</label><input name="name" required maxlength="90" value="'+esc(current.name||'')+'" placeholder="Name of the game"></div><div class="field"><label>Game link</label><input name="url" type="url" required value="'+esc(current.url||'')+'" placeholder="https://example.com"></div><div class="field"><label>Category</label><input name="category" maxlength="45" value="'+esc(current.category||'')+'" placeholder="Action, puzzle, racing…"></div><div class="field"><label>Description</label><textarea name="description" maxlength="500" placeholder="A short description">'+esc(current.description||'')+'</textarea></div><div class="form-actions"><button type="button" class="form-btn" id="cancel-panel">Cancel</button><button class="form-btn primary" type="submit">'+(editId?'Save changes':'Add to this device')+'</button></div></form>'}
-else if(which==='report'){content.innerHTML='<p class="empty-note">Reports open a pre-filled GitHub Issue. You can review it before submitting; GitHub sign-in is required to post it.</p><form id="report-form"><div class="field"><label>Game</label><select id="report-game-select" name="game"><option value="">General site feedback</option>'+games.map(g=>'<option value="'+esc(g.id||g.name)+'">'+esc(g.name)+'</option>').join('')+'</select></div><div class="field"><label>Reason</label><select name="reason" required><option value="">Choose a reason</option><option>Game link is broken</option><option>Game does not load</option><option>Incorrect game information</option><option>Other</option></select></div><div class="field"><label>Additional information (optional)</label><textarea name="message" maxlength="1200" placeholder="What happened when you opened it?"></textarea></div><div class="form-actions"><button type="button" class="form-btn" id="cancel-panel">Cancel</button><button class="form-btn primary" type="submit">Continue to GitHub</button></div></form>'}
-else{const reduced=preferences.reducedMotion??matchMedia('(prefers-reduced-motion: reduce)').matches;content.innerHTML='<div class="setting-row"><span>Sound effects</span><input class="toggle" type="checkbox" id="sound-toggle" '+(preferences.sound?'checked':'')+'></div><div class="setting-row"><span>Show camera hints</span><input class="toggle" type="checkbox" id="hints-toggle" '+(preferences.hints===false?'':'checked')+'></div><div class="setting-row"><span>Reduce motion</span><input class="toggle" type="checkbox" id="motion-toggle" '+(reduced?'checked':'')+'></div><div class="field"><label>Camera sensitivity <span class="setting-value" id="sensitivity-value">'+Number(preferences.sensitivity??.8).toFixed(1)+'</span></label><div class="range-field"><input type="range" min="0.3" max="1.8" step="0.1" id="sensitivity-control" value="'+Number(preferences.sensitivity??.8)+'"></div></div><div class="field"><label>Graphics quality</label><select id="quality-control"><option value="low">Low · smoother on older devices</option><option value="balanced">Balanced</option><option value="high">High · detailed shadows</option></select></div><p class="settings-note">Your preferences are stored in this browser. Game counts are local until a backend is connected.</p><div class="form-actions"><button class="form-btn primary" id="settings-done">Done</button></div>';if($('quality-control'))$('quality-control').value=preferences.quality||'balanced'}
+async function adminRequest(action, data = {}) {
+ if (!db) return { error: new Error("Database connection unavailable.") };
+ try {
+  const { data: result, error } = await db.functions.invoke("game-vault-admin", {
+   body: { password: adminPassword, action, data }
+  });
+  if (error) {
+   let message = error.message || "Admin request failed.";
+   const response = error.context;
+   if (response && typeof response.clone === "function") {
+    try {
+     const body = await response.clone().json();
+     const detail = body?.error || body?.message || body?.details || body?.hint;
+     if (detail) message = String(detail);
+     else message += " (HTTP " + response.status + ")";
+    } catch {
+     try {
+      const bodyText = (await response.clone().text()).trim();
+      if (bodyText) message = bodyText.slice(0, 500);
+      else message += " (HTTP " + response.status + ")";
+     } catch {
+      message += response.status ? " (HTTP " + response.status + ")" : "";
+     }
+    }
+   }
+   return { error: new Error(message) };
+  }
+  if (!result?.success) return { error: new Error(result?.error || "Admin request failed.") };
+  return { data: result.data ?? null };
+ } catch (error) {
+  return { error: new Error(error?.message || "Could not contact the admin service.") };
+ }
 }
-$('game-list').addEventListener('click',e=>{const report=e.target.closest('[data-report]');if(report){e.stopPropagation();const game=getGame(report.dataset.report);if(game)openReport(game);return}const b=e.target.closest('[data-game]');if(b){const rail=$('rail');if(matchMedia('(max-width: 760px)').matches){rail.classList.toggle('mobile-rail-open',!rail.classList.contains('mobile-rail-open'))}showDetail(getGame(b.dataset.game));sound()}});
-$('game-list').addEventListener('mouseover',e=>{if(matchMedia('(hover: hover)').matches){const b=e.target.closest('[data-game]');if(b&&!b.contains(e.relatedTarget))showDetail(getGame(b.dataset.game))}});
-$('search').addEventListener('input',()=>{renderList();closeDetail()});$('category-filter').addEventListener('change',()=>{renderList();closeDetail()});$('detail-close').addEventListener('click',closeDetail);
-$('play-link').addEventListener('click',()=>{if(!selected||!safeGameUrl(selected.url))return;const k=String(selected.id||selected.name);playCounts[k]=(playCounts[k]||0)+1;persist('gv-play-counts',playCounts);$('detail-plays').textContent=playsOf(selected).toLocaleString();renderList();sound()});
-document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
-$('panel-close').addEventListener('click',()=>$('panel-backdrop').classList.remove('open'));$('panel-backdrop').addEventListener('click',e=>{if(e.target===$('panel-backdrop'))$('panel-backdrop').classList.remove('open')});
-$('panel-content').addEventListener('click',e=>{const target=e.target;if(target.id==='open-add')openPanel('add');if(target.id==='cancel-panel'||target.id==='settings-done')$('panel-backdrop').classList.remove('open');if(target.id==='export-games'){const blob=new Blob([JSON.stringify({games},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='game-vault-library.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}if(target.dataset.editLocal)openPanel('add',target.dataset.editLocal);if(target.dataset.deleteLocal){const index=localAdds.findIndex(g=>String(g.id)===target.dataset.deleteLocal);if(index>=0){localAdds.splice(index,1);persist('gv-local-games',localAdds);games=games.filter(g=>String(g.id)!==target.dataset.deleteLocal);syncCategories();renderList();openPanel('admin');toast('Local game removed.')}}});
-$('panel-content').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);if(e.target.id==='add-form'){const editId=e.target.dataset.editId;const g={id:editId||'local-'+Date.now(),name:String(fd.get('name')).trim(),url:safeGameUrl(fd.get('url')),category:String(fd.get('category')).trim()||'Other',description:String(fd.get('description')).trim(),status:'untested'};if(!g.url){toast('Enter a valid http or https game link.');return}if(editId){const i=localAdds.findIndex(x=>String(x.id)===editId);if(i>=0)localAdds[i]=g}else localAdds.push(g);persist('gv-local-games',localAdds);games=games.filter(x=>String(x.id)!==String(g.id));games.push(g);syncCategories();renderList();$('panel-backdrop').classList.remove('open');toast(editId?'Local game updated.':'Game added on this device.')}else if(e.target.id==='report-form'){const gameId=fd.get('game'),game=games.find(g=>String(g.id||g.name)===String(gameId)),url=reportUrl(game,fd.get('reason'),String(fd.get('message')||'').trim()),win=window.open(url,'_blank','noopener');if(!win)window.location.href=url;else{$('panel-backdrop').classList.remove('open');toast('GitHub opened. Sign in there to submit the report.')}}});
-$('report-game').addEventListener('click',()=>{if(selected)openReport(selected)});
-$('zoom-in').addEventListener('click',()=>{camera.position.sub(controls.target).multiplyScalar(.86).add(controls.target);sound()});$('zoom-out').addEventListener('click',()=>{camera.position.sub(controls.target).multiplyScalar(1.16).add(controls.target);sound()});$('reset-camera').addEventListener('click',()=>{camera.position.set(0,25,-59);controls.target.set(0,7,0);controls.update();sound()});
-$('panel-content').addEventListener('input',e=>{if(e.target.id==='sensitivity-control'){$('sensitivity-value').textContent=Number(e.target.value).toFixed(1);preferences.sensitivity=Number(e.target.value);persist('gv-preferences',preferences);applyPreferences()}});
-$('panel-content').addEventListener('change',e=>{const t=e.target;if(t.id==='sound-toggle')preferences.sound=t.checked;if(t.id==='hints-toggle')preferences.hints=t.checked;if(t.id==='motion-toggle')preferences.reducedMotion=t.checked;if(t.id==='quality-control')preferences.quality=t.value;if(['sound-toggle','hints-toggle','motion-toggle','quality-control'].includes(t.id)){persist('gv-preferences',preferences);applyPreferences();if(t.id==='sound-toggle'&&t.checked)sound()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('panel-backdrop').classList.remove('open');closeDetail()}});document.addEventListener('click',e=>{if(matchMedia('(max-width: 760px)').matches&&!$('rail').contains(e.target))$('rail').classList.remove('mobile-rail-open')});
-$('zoom-in').setAttribute('aria-label','Zoom in');$('zoom-out').setAttribute('aria-label','Zoom out');applyPreferences();
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,preferences.quality==='high'?1.8:1.25))});
-function animate(t){requestAnimationFrame(animate);controls.update();seaMat.uniforms.uTime.value=preferences.reducedMotion?0:t*.001;clouds.forEach((c,i)=>{c.position.x=-125+i*31+Math.sin(t*.00005+i)*.6});renderer.render(scene,camera)}animate(0);
+
+const $ = id => document.getElementById(id);
+const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const statusLabel = s => s==="working"?"Working":s==="broken"?"Not working":"Not tried";
+const cleanCategory = value => String(value || "Other").trim().replace(/\s+/g," ") || "Other";
+const categoryKey = value => cleanCategory(value).toLocaleLowerCase();
+function updateCategoryOptions(){
+ const select=$("category"), previous=select.value;
+ const categories=[...new Map(games.map(g=>[categoryKey(g.category),cleanCategory(g.category)])).values()].sort((a,b)=>a.localeCompare(b));
+ select.innerHTML=`<option value="">All categories</option>`+categories.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+ const match=categories.find(c=>categoryKey(c)===categoryKey(previous));select.value=match||"";
+}
+const statusClass = s => s==="working"?"working":s==="broken"?"broken":"untested";
+function modal(content){$("modal").innerHTML=content;$("modalBackdrop").classList.add("show")}
+function closeModal(){$("modalBackdrop").classList.remove("show")}
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
+function demoGames(){return [
+{id:"demo1",name:"Neon Drift",description:"A fast arcade racing game. Replace this sample with a real game link.",category:"Racing",url:"https://example.com",status:"working",play_count:1240},
+{id:"demo2",name:"Pixel Ops",description:"A quick-action browser shooter. Replace this sample with a real game link.",category:"FPS",url:"https://example.com",status:"untested",play_count:320},
+{id:"demo3",name:"The Backrooms",description:"Explore a strange maze and see how far you get.",category:"Horror",url:"https://example.com",status:"untested",play_count:185}
+]}
+async function loadGames(){
+ if(!db){games=demoGames();render();const note=document.createElement("div");note.className="notice";note.textContent="Demo mode: the database connection could not start, so live games and admin features are unavailable. Check that the Supabase library can load."; $("gamesGrid").prepend(note);return}
+ const {data,error}=await db.from("games").select("*").order("play_count",{ascending:false});
+ if(error){$("gamesGrid").innerHTML=`<div class="empty">Couldn't load games. Check your Supabase setup and database policies.<br><small>${escapeHtml(error.message)}</small></div>`;return}
+ games=data||[];updateCategoryOptions();render();
+}
+function gameIcon(g){const initials=escapeHtml((g.name||"?").trim().slice(0,2).toUpperCase());return g.icon_url?`<div class="game-icon"><img src="${escapeHtml(g.icon_url)}" alt="${initials}" loading="lazy"></div>`:`<div class="game-icon"><span class="icon-fallback">${initials}</span></div>`}
+function render(){
+ const q=$("search").value.trim().toLowerCase(),cat=$("category").value,sort=$("sort").value;
+ let list=games.filter(g=>(currentStatus==="all"||g.status===currentStatus)&&(!cat||categoryKey(g.category)===categoryKey(cat))&&(!q||(g.name+" "+g.description+" "+g.category).toLowerCase().includes(q)));
+ if(sort==="popular")list.sort((a,b)=>(b.play_count||0)-(a.play_count||0));
+ if(sort==="newest")list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+ $("totalGames").textContent=games.length;$("totalPlays").textContent=games.reduce((n,g)=>n+(g.play_count||0),0).toLocaleString();$("workingGames").textContent=games.filter(g=>g.status==="working").length;
+ $("resultCount").textContent=`${list.length} ${list.length===1?"game":"games"}`;$("listTitle").textContent=sort==="popular"?"Most played":sort==="newest"?"Recently added":"Games";
+ $("gamesGrid").innerHTML=list.length?list.map((g,index)=>`<article class="game" style="--row:${index}">
+  <div class="game-top">${gameIcon(g)}<span class="status ${statusClass(g.status)}">${statusLabel(g.status)}</span></div>
+  <h3>${escapeHtml(g.name)}</h3><p>${escapeHtml(g.description||"No description yet.")}</p>
+  <div class="meta"><span>${escapeHtml(g.category||"Other")}</span><span>▶ ${(g.play_count||0).toLocaleString()} plays</span></div>
+  <div class="game-actions"><button class="btn primary" onclick="playGame('${escapeHtml(g.id)}')">Play now ↗</button><button class="btn" onclick="reportGame('${escapeHtml(g.id)}')">Flag link</button></div>
+ </article>`).join(""):`<div class="empty">No games found. Try another search or filter.</div>`;
+}
+async function playGame(id){
+ const g=games.find(x=>String(x.id)===String(id));if(!g)return;
+ if(!/^https?:\/\//i.test(g.url)){alert("This game link is invalid.");return}
+ // Open immediately so the browser does not treat the new tab as a popup.
+ window.open(g.url,"_blank","noopener,noreferrer");
+ const previous=g.play_count||0;
+ g.play_count=previous+1;render();
+ if(db){
+  const {error}=await db.rpc("record_game_play",{game_id:id});
+  if(error){g.play_count=previous;render();console.error("Could not record this play:",error.message)}
+ }
+}
+function reportGame(id){
+ const g=games.find(x=>String(x.id)===String(id));if(!g)return;
+ modal(`<h2>Flag a game link</h2><p style="color:var(--muted);font-size:13px">Report <b>${escapeHtml(g.name)}</b> so the site owner can check it.</p>
+ <label>What's wrong? (optional)</label><textarea class="field" id="reportMessage" placeholder="e.g. The page won't load..."></textarea>
+ <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitReport('${escapeHtml(id)}')">Send report</button></div>`);
+}
+async function submitReport(id){
+ const message=$("reportMessage").value.trim();
+ if(!db){alert("Reports will work once the website is connected to Supabase.");return}
+ const {error}=await db.from("reports").insert({game_id:id,message});
+ if(error){alert("Couldn't send report: "+error.message);return}
+ closeModal();alert("Thanks! Your report has been sent.");
+}
+$("adminBtn").onclick=()=>openAdmin();
+async function openAdmin(){
+ if(!db){modal(`<h2>Admin unavailable</h2><p>Supabase could not connect. Please try again later.</p><div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button></div>`);return}
+ if(adminPassword){adminMode=true;await showAdmin();return}
+ modal(`<h2>Admin access</h2><label>Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminLogin()"><div id="loginError" style="color:var(--red);font-size:12px;margin-top:8px"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="adminLogin()">Continue</button></div>`);
+}
+async function adminLogin(){
+ const password=$("adminPassword").value;
+ if(!password){$("loginError").textContent="Enter your password.";return}
+ const {error}=await db.functions.invoke("game-vault-admin",{body:{password,action:"login",data:{}}});
+ if(error){$("loginError").textContent="Login failed. Check your password and try again.";return}
+ adminPassword=password;adminMode=true;closeModal();await showAdmin();
+}
+async function showAdmin(){
+ const {data:reportRows,error:reportError}=await adminRequest("get_reports");
+ const reports=reportRows||[];
+ const reportCounts={};
+ reports.forEach(r=>{reportCounts[r.game_id]=(reportCounts[r.game_id]||0)+1});
+ adminReportCounts=reportCounts;
+ const plays=games.reduce((n,g)=>n+(Number(g.play_count)||0),0);
+ const working=games.filter(g=>g.status==="working").length;
+ const needsCheck=games.filter(g=>g.status!=="working").length;
+ modal(`<div class="admin-shell">
+  <div class="admin-head"><div><div class="admin-eyebrow">GAME VAULT / CONTROL ROOM</div><h2>Admin dashboard</h2><div class="admin-subtitle">Manage your library, links and visitor feedback.</div></div><div class="admin-head-actions"><button class="btn" onclick="adminLogout()">Sign out</button></div></div>
+  <div class="admin-body">
+   ${reportError?'<div class="admin-error">Reports could not be loaded: '+escapeHtml(reportError.message)+'</div>':''}
+   <div class="admin-stats">
+    <div class="admin-stat"><span>Total games</span><strong>${games.length.toLocaleString()}</strong><small>In your library</small></div>
+    <div class="admin-stat"><span>Working links</span><strong>${working.toLocaleString()}</strong><small>Marked as working</small></div>
+    <div class="admin-stat"><span>Needs checking</span><strong>${needsCheck.toLocaleString()}</strong><small>Untested or broken</small></div>
+    <div class="admin-stat"><span>Total plays</span><strong>${plays.toLocaleString()}</strong><small>${reports.length.toLocaleString()} open reports</small></div>
+   </div>
+   <nav class="admin-nav"><button class="active" onclick="showAdmin()">Games library</button><button onclick="showReports()">Visitor reports ${reports.length?'<span>('+reports.length+')</span>':''}</button><button onclick="appearanceForm()">Appearance</button></nav>
+   <div class="admin-section-head"><div><h3>Game library</h3><p>Search, update or remove games in your directory.</p></div><button class="btn primary" onclick="gameForm()">＋ Add game</button></div>
+   <div class="admin-tools"><input class="field" id="adminGameSearch" placeholder="Search games by name or category..." oninput="renderAdminGames()"><select class="field" id="adminStatusFilter" onchange="renderAdminGames()"><option value="all">All statuses</option><option value="working">Working</option><option value="untested">Not tried</option><option value="broken">Not working</option></select><button class="btn" onclick="loadGames().then(showAdmin)">Refresh</button></div>
+   <div id="adminGamesList" class="admin-game-list"></div>
+   <div class="admin-footer"><span>Changes are saved to your live GAME VAULT database.</span><span>${games.length.toLocaleString()} games shown in library</span></div>
+  </div>
+ </div>`);
+ renderAdminGames(reportCounts);
+}
+function renderAdminGames(reportCounts=adminReportCounts){
+ const host=$("adminGamesList");if(!host)return;
+ const q=($("adminGameSearch")?.value||"").trim().toLowerCase();
+ const status=$("adminStatusFilter")?.value||"all";
+ const filtered=games.filter(g=>(status==="all"||g.status===status)&&(!q||[g.name,g.category,g.description].some(v=>String(v||"").toLowerCase().includes(q))));
+ if(!filtered.length){host.innerHTML='<div class="admin-empty">No games match that search. Try another name or status filter.</div>';return}
+ host.innerHTML=filtered.map(g=>`<div class="admin-game-row">
+  ${gameIcon(g)}
+  <div class="admin-game-main"><b>${escapeHtml(g.name)}</b><small>${escapeHtml(g.category||"Other")} · ${(Number(g.play_count)||0).toLocaleString()} plays · ${reportCounts[g.id]||0} reports</small><div class="admin-game-meta"><span class="admin-pill ${statusClass(g.status)}">${statusLabel(g.status)}</span></div></div>
+  <div class="admin-game-actions"><button class="btn" onclick="gameForm('${escapeHtml(g.id)}')">Edit</button><button class="btn" onclick="deleteGame('${escapeHtml(g.id)}')">Delete</button></div>
+ </div>`).join("");
+}
+
+async function appearanceForm(){
+ const a={accent:"#a9c5cb",background:"#090a0d",density:"comfortable"};
+ modal(`<div class="admin-shell"><div class="admin-head"><div><div class="admin-eyebrow">GAME VAULT / CUSTOMISATION</div><h2>Appearance</h2><div class="admin-subtitle">Adjust the visual style of your public library.</div></div><div class="admin-head-actions"><button class="btn" onclick="showAdmin()">Back to dashboard</button></div></div>
+ <div class="admin-body"><div class="admin-appearance-grid">
+  <div class="admin-setting"><label for="aAccent">Accent colour</label><input class="field" id="aAccent" type="color" value="${a.accent}"><p class="admin-setting-note">Used for highlights, active filters and small interface details.</p></div>
+  <div class="admin-setting"><label for="aBackground">Background colour</label><input class="field" id="aBackground" type="color" value="${a.background}"><p class="admin-setting-note">Sets the main background behind the library.</p></div>
+  <div class="admin-setting"><label for="aDensity">Directory spacing</label><select class="field" id="aDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select><p class="admin-setting-note">Choose roomier rows or a denser game list.</p></div>
+ </div><div id="appearanceError" class="admin-error" style="display:none;margin-top:14px"></div><div class="admin-footer"><span>Changes apply to the public site.</span><div class="admin-head-actions"><button class="btn" onclick="showAdmin()">Cancel</button><button class="btn primary" onclick="saveAppearance()">Save appearance</button></div></div></div></div>`);
+ $("aDensity").value=a.density||"comfortable";
+}
+async function saveAppearance(){
+ const settings={accent:$("aAccent").value,background:$("aBackground").value,density:$("aDensity").value};
+ const {error}=await adminRequest("save_settings",{settings});
+ if(error){$("appearanceError").style.display="block";$("appearanceError").textContent=error.message;return}
+ document.documentElement.style.setProperty("--accent",settings.accent);
+ document.documentElement.style.setProperty("--teal",settings.accent);
+ document.body.style.background=settings.background;
+ document.body.dataset.density=settings.density;
+ showAdmin();
+}
+
+function gameForm(id){
+ const g=games.find(x=>String(x.id)===String(id))||{name:"",description:"",category:"Other",url:"",status:"untested"};
+ modal(`<h2>${id?"Edit game":"Add a game"}</h2>
+ <label>Game name</label><input class="field" id="gName" value="${escapeHtml(g.name)}">
+ <label>Game link</label><input class="field" id="gUrl" type="url" placeholder="https://..." value="${escapeHtml(g.url)}">
+ <label>Description</label><textarea class="field" id="gDesc">${escapeHtml(g.description)}</textarea>\n <label>Game icon image URL (optional)</label><input class="field" id="gIcon" type="url" placeholder="https://.../cover.jpg" value="${escapeHtml(g.icon_url||"")}">
+ <label>Category</label><input class="field" id="gCategory" list="categoryChoices" value="${escapeHtml(cleanCategory(g.category))}" placeholder="e.g. Action"><datalist id="categoryChoices">${[...new Set([...games.map(x=>cleanCategory(x.category)),"Action","FPS","Horror","Multiplayer","Racing","Strategy","Other"])].sort().map(c=>`<option value="${escapeHtml(c)}"></option>`).join("")}</datalist>
+ <label>Link status</label><select class="field" id="gStatus"><option value="working" ${g.status==="working"?"selected":""}>Working</option><option value="untested" ${g.status==="untested"?"selected":""}>Not tried</option><option value="broken" ${g.status==="broken"?"selected":""}>Not working</option></select>
+ <div id="gameError" style="color:var(--red);font-size:12px;margin-top:8px"></div><div class="modal-actions"><button class="btn" onclick="showAdmin()">Back</button><button class="btn primary" onclick="saveGame('${id||""}')">Save game</button></div>`);
+}
+async function saveGame(id){
+ const name=$("gName").value.trim(),url=$("gUrl").value.trim();
+ if(!name||!/^https?:\/\//i.test(url)){$("gameError").textContent="Enter a game name and a valid http(s) link.";return}
+ const payload={name,url,description:$("gDesc").value.trim(),category:cleanCategory($("gCategory").value),status:$("gStatus").value,icon_url:$("gIcon").value.trim()||null};
+ const result=id?await adminRequest("update_game",{id,...payload}):await adminRequest("add_game",payload);
+ if(result.error){$("gameError").textContent=result.error.message;return}
+ await loadGames();showAdmin();
+}
+async function deleteGame(id){
+ if(!confirm("Delete this game?"))return;
+ const {error}=await adminRequest("delete_game",{id});if(error){alert(error.message);return}
+ await loadGames();showAdmin();
+}
+async function showReports(){
+ const {data,error}=await adminRequest("get_reports");
+ if(error){alert("Couldn't load reports: "+error.message);return}
+ const rows=data||[];
+ modal(`<div class="admin-shell"><div class="admin-head"><div><div class="admin-eyebrow">GAME VAULT / MODERATION</div><h2>Visitor reports</h2><div class="admin-subtitle">Review links that visitors have flagged.</div></div><div class="admin-head-actions"><button class="btn" onclick="showAdmin()">Back to dashboard</button></div></div>
+ <div class="admin-body"><div class="admin-section-head"><div><h3>Open reports</h3><p>${rows.length.toLocaleString()} waiting for review.</p></div><button class="btn" onclick="showReports()">Refresh</button></div>
+ <div class="admin-report-list">${rows.map(r=>`<div class="admin-report-card"><div class="admin-report-top"><div><b>${escapeHtml(r.games?.name||"Game")}</b><div><small>${new Date(r.created_at).toLocaleString()}</small></div></div><span class="admin-pill broken">Flagged</span></div><p>${escapeHtml(r.message||"No details supplied by visitor.")}</p><button class="btn" onclick="resolveReport('${escapeHtml(r.id)}')">Mark reviewed</button></div>`).join("")||'<div class="admin-empty">No open reports. Your moderation queue is clear.</div>'}</div>
+ </div></div>`);
+}
+async function resolveReport(id){const {error}=await adminRequest("resolve_report",{id});if(error){alert(error.message);return}showReports()}
+async function adminLogout(){adminPassword="";adminMode=false;closeModal()}
+$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);
+$("statusTabs").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;currentStatus=b.dataset.status;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+
+/* Small interactive details */
+const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(motionOK){
+ let moveTick=false;
+ document.addEventListener("pointermove",e=>{
+  if(moveTick)return;moveTick=true;
+  requestAnimationFrame(()=>{
+   document.documentElement.style.setProperty("--mx",(e.clientX/window.innerWidth*100)+"%");
+   document.documentElement.style.setProperty("--my",(e.clientY/window.innerHeight*100)+"%");
+   moveTick=false;
+  });
+ },{passive:true});
+}
+document.querySelector(".hero-cta")?.addEventListener("click",e=>{
+ e.preventDefault();$("library").scrollIntoView({behavior:motionOK?"smooth":"auto",block:"start"});
+});
 loadGames();
 </script>
 </body>
