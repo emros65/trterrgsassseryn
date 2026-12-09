@@ -1,0 +1,26 @@
+name: Report a broken game link
+description: Tell us when a game link is not working.
+title: "Broken game link: "
+labels: ["broken-link"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game name
+      placeholder: Enter the game's name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Game link
+      placeholder: Paste the link here
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      placeholder: Briefly describe what happened when you opened it.
+    validations:
+      required: false

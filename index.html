@@ -1,135 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080a0f">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game Vault</title>
 <style>
-:root{color-scheme:dark;--bg:#080a0f;--panel:#10141d;--panel2:#151b26;--line:#252d3b;--muted:#929cad;--text:#f3f6fb;--accent:#8df0d0;--red:#ff7f8c;--yellow:#f5cb76}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#173c3b55,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{width:min(1240px,calc(100% - 40px));margin:auto}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:2px;font-size:15px}.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#07100f;display:grid;place-items:center;font-size:19px}.brand span:last-child{color:var(--accent)}.nav{display:flex;gap:10px;align-items:center}.nav a,.nav button{padding:9px 13px;border:1px solid transparent;border-radius:9px;color:#bdc6d4;background:transparent;font-size:12px}.nav a:hover,.nav button:hover{border-color:var(--line);color:white}.btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#171e29;color:var(--text);font-weight:650;font-size:12px;transition:.18s}.btn:hover{transform:translateY(-1px);border-color:#526174}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07100f}.btn.danger{color:#ffabb2;border-color:#63343d;background:#28151a}.hero{padding:74px 0 52px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}.eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:17px 0}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{color:var(--muted);max-width:540px;line-height:1.8;margin:0 0 24px}.hero-art{height:260px;border:1px solid #29413f;border-radius:22px;background:linear-gradient(140deg,#132b2b,#111925 55%,#172131);position:relative;overflow:hidden;display:grid;place-items:center}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #8df0d044;transform:rotate(45deg);width:180px;height:180px}.hero-art:after{width:250px;height:250px;border-color:#8df0d022}.vault-icon{z-index:1;font-size:90px;filter:drop-shadow(0 15px 25px #0008)}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{border:1px solid var(--line);background:#0e131c;border-radius:12px;padding:13px 17px;min-width:115px}.stat b{font-size:22px;display:block}.stat small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}
-.library{padding:30px 0 70px}.section-top{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.section-top h2{font-size:24px;margin:5px 0 0;letter-spacing:-.5px}.section-top p{color:var(--muted);margin:5px 0 0;font-size:12px}.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 180px 170px;gap:10px;margin-bottom:15px}.field{width:100%;background:#0e131c;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px 13px;outline:none}.field:focus{border-color:#6dc9b1;box-shadow:0 0 0 3px #8df0d015}.field::placeholder{color:#6f7b8e}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;border-radius:8px;font-size:11px}.tab.active,.tab:hover{background:#17302d;color:var(--accent);border-color:#315a52}.result-line{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:0 0 10px}.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.game{min-width:0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#121823,#0d1119);padding:16px;display:flex;flex-direction:column;gap:12px;transition:.2s}.game:hover{border-color:#45635f;transform:translateY(-2px)}.game-head{display:flex;align-items:center;gap:12px}.game-icon{width:46px;height:46px;flex:0 0 46px;border-radius:11px;background:#1d2935;border:1px solid #344251;display:grid;place-items:center;font-weight:800;color:var(--accent);overflow:hidden}.game-icon img{width:100%;height:100%;object-fit:cover}.game-title{min-width:0;flex:1}.game h3{font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game-category{font-size:10px;color:var(--muted);margin-top:3px}.status{font-size:9px;border-radius:20px;padding:4px 8px;white-space:nowrap;border:1px solid}.working{color:var(--accent);background:#14302a;border-color:#28594c}.untested{color:var(--yellow);background:#302719;border-color:#5a4829}.broken{color:#ff9da6;background:#30191f;border-color:#63333c}.game p{color:#a7b1c0;font-size:12px;line-height:1.6;margin:0;min-height:38px;overflow-wrap:anywhere}.game-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.plays{font-size:10px;color:var(--muted)}.actions{display:flex;gap:7px}.actions .btn{padding:8px 10px;font-size:10px}.empty{grid-column:1/-1;border:1px dashed #344050;border-radius:14px;padding:38px;text-align:center;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:24px 0;color:#788496;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.backdrop{display:none;position:fixed;inset:0;background:#03060bd9;z-index:20;align-items:center;justify-content:center;padding:16px}.backdrop.show{display:flex}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#111722;border:1px solid #354252;border-radius:16px;padding:22px;box-shadow:0 30px 90px #000b}.modal h2{margin:0 0 15px;font-size:20px}.modal label{display:block;color:#aab5c5;font-size:11px;margin:12px 0 6px}.modal textarea{min-height:80px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{padding:11px 13px;border:1px solid #66532d;background:#2b2417;color:#f5d99c;border-radius:9px;margin:12px 0;font-size:12px}.admin-list{display:grid;gap:8px;margin-top:12px}.admin-row,.report-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#0c1119;border:1px solid var(--line);border-radius:10px}.admin-row small,.report-row small{display:block;color:var(--muted);font-size:10px}.report-row{display:block}.report-row p{margin:6px 0;color:#c4ccda}.hidden{display:none!important}
-@media(max-width:900px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}}
-@media(max-width:620px){.shell{width:min(100% - 28px,1240px)}header{height:64px}.nav a{display:none}.hero{display:block;padding:52px 0 30px}.hero-art{height:170px;margin-top:28px}.vault-icon{font-size:65px}.hero h1{letter-spacing:-2px}.stats{gap:7px}.stat{min-width:0;flex:1;padding:10px}.stat b{font-size:18px}.section-top{align-items:start;display:block}.section-top .btn{margin-top:12px}.toolbar{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}.games{grid-template-columns:1fr}.game{padding:14px}.game p{min-height:0}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#090909;--card:#17191b;--line:#292d30;--muted:#a4adb2;--green:#75e2b2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7f7;font:15px system-ui,Arial,sans-serif}
+header{border-bottom:1px solid var(--line);padding:22px max(20px,calc((100% - 1080px)/2))}
+.brand{font-weight:850;font-size:22px;letter-spacing:1px}.brand span{color:var(--green)}
+main{max-width:1080px;margin:auto;padding:38px 20px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(32px,5vw,48px);margin:8px 0}.intro{color:var(--muted);margin:0 0 25px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}input,select{background:#151719;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;font:inherit;min-height:44px}
+input{flex:1;min-width:190px}select{min-width:150px}.count{color:var(--muted);font-size:13px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;flex-direction:column;min-height:185px}
+.top{display:flex;justify-content:space-between;gap:8px}.tag{color:var(--green);font-size:11px;background:#18352a;padding:5px 9px;border-radius:30px}.status{color:var(--muted);font-size:11px}
+h2{font-size:18px;margin:15px 0 5px}.desc{color:var(--muted);font-size:13px;flex:1;margin:0 0 17px}
+.actions{display:flex;gap:8px}.play,.report{padding:10px 12px;border-radius:9px;text-decoration:none;text-align:center;font-size:13px}
+.play{background:var(--green);color:#06130d;font-weight:800;flex:1}.report{border:1px solid var(--line);color:var(--muted)}
+.empty{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+footer{max-width:1080px;margin:40px auto 0;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:560px){main{padding:28px 14px}.controls>*{width:100%}.grid{grid-template-columns:1fr}}
+</style></head>
 <body>
-<div class="shell">
-<header>
- <a class="brand" href="#"><span class="brand-mark">✦</span><span>GAME <span>VAULT</span></span></a>
- <nav class="nav"><a href="#library">Browse games</a><a href="#about">About</a><button onclick="openAdmin()">Admin ↗</button></nav>
-</header>
-<main>
-<section class="hero" id="about">
- <div><div class="eyebrow">Your browser-game archive</div><h1>FIND YOUR<br>NEXT <em>GAME.</em></h1><p>A community-built vault of browser games. Search the collection, discover something new, and flag links that need fixing.</p>
- <div class="stats"><div class="stat"><b id="totalGames">0</b><small>Games listed</small></div><div class="stat"><b id="workingGames">0</b><small>Working links</small></div><div class="stat"><b id="totalPlays">0</b><small>Total launches</small></div></div></div>
- <div class="hero-art"><div class="vault-icon">🎮</div></div>
-</section>
-<section class="library" id="library">
- <div class="section-top"><div><div class="eyebrow">The collection</div><h2>Explore the vault</h2><p>Find a game. Open it. Let us know if a link is broken.</p></div><button class="btn primary" onclick="openSuggest()">＋ Suggest a game</button></div>
- <div class="toolbar"><input class="field search" id="search" placeholder="Search games..." autocomplete="off"><select class="field" id="category"><option value="">All categories</option></select><select class="field" id="sort"><option value="popular">Most played</option><option value="newest">Recently added</option><option value="az">A to Z</option></select></div>
- <div class="tabs" id="statusTabs"><button class="tab active" data-status="all">All games</button><button class="tab" data-status="working">Working</button><button class="tab" data-status="untested">Not tried</button><button class="tab" data-status="broken">Not working</button></div>
- <div class="result-line"><span id="listTitle">All games</span><span id="resultCount">Loading...</span></div>
- <div class="games" id="gamesGrid"><div class="empty">Loading the vault...</div></div>
-</section>
-</main>
-<footer><span>GAME VAULT · COMMUNITY GAME INDEX</span><span>Found a broken link? Flag it so it can be checked.</span></footer>
-</div>
-<div class="backdrop" id="backdrop" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<header><div class="brand">GAME <span>VAULT</span></div></header>
+<main><div class="eyebrow">YOUR GAME LIBRARY</div><h1>Find your next game.</h1>
+<p class="intro">Browse the collection, search for a title or choose a category.</p>
+<div class="controls"><input id="search" type="search" placeholder="Search games..." aria-label="Search games"><select id="category" aria-label="Category"><option value="">All categories</option></select></div>
+<div class="count" id="count">Loading games…</div><section class="grid" id="games"></section></main>
+<footer>GAME VAULT · Report a broken link using the button on its game card.</footer>
 <script>
-const SUPABASE_URL="https://agbhdxbbdxvzxqufdnhw.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_0r1tcIN6waR0GDShE65rgw_FRLi5oe9";
-const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let games=[],currentStatus="all",adminPassword="",adminMode=false;
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const statusLabel=s=>s==="working"?"Working":s==="broken"?"Not working":"Not tried";
-const statusClass=s=>s==="working"?"working":s==="broken"?"broken":"untested";
-function modal(html){$("modal").innerHTML=html;$("backdrop").classList.add("show")}
-function closeModal(){$("backdrop").classList.remove("show")}
-function updateCategories(){const el=$("category"),old=el.value,cats=[...new Set(games.map(g=>g.category||"Other"))].sort();el.innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");el.value=cats.includes(old)?old:""}
-function render(){
- const q=$("search").value.trim().toLowerCase(),cat=$("category").value,sort=$("sort").value;
- let list=games.filter(g=>(currentStatus==="all"||g.status===currentStatus)&&(!cat||g.category===cat)&&(!q||[g.name,g.description,g.category].join(" ").toLowerCase().includes(q)));
- if(sort==="popular")list.sort((a,b)=>(b.play_count||0)-(a.play_count||0));
- if(sort==="newest")list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
- if(sort==="az")list.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
- $("totalGames").textContent=games.length;$("workingGames").textContent=games.filter(g=>g.status==="working").length;$("totalPlays").textContent=games.reduce((n,g)=>n+(Number(g.play_count)||0),0).toLocaleString();
- $("resultCount").textContent=list.length+" "+(list.length===1?"game":"games");$("listTitle").textContent=sort==="popular"?"Most played":sort==="newest"?"Recently added":"Game results";
- $("gamesGrid").innerHTML=list.length?list.map(g=>'<article class="game"><div class="game-head"><div class="game-icon">'+(g.icon_url?'<img src="'+esc(g.icon_url)+'" alt="">':esc((g.name||"?").slice(0,2).toUpperCase()))+'</div><div class="game-title"><h3>'+esc(g.name)+'</h3><div class="game-category">'+esc(g.category||"Other")+'</div></div><span class="status '+statusClass(g.status)+'">'+statusLabel(g.status)+'</span></div><p>'+esc(g.description||"No description yet.")+'</p><div class="game-foot"><span class="plays">↗ '+Number(g.play_count||0).toLocaleString()+' launches</span><div class="actions"><button class="btn" onclick="reportGame('+JSON.stringify(String(g.id))+')">Flag</button><button class="btn primary" onclick="playGame('+JSON.stringify(String(g.id))+')">Play ↗</button></div></div></article>').join(""):'<div class="empty">No games found. Try changing your search or filters.</div>';
-}
-async function loadGames(){
- if(!db){$("gamesGrid").innerHTML='<div class="empty">Could not connect to the game database. Check your internet connection and Supabase settings.</div>';return}
- const {data,error}=await db.from("games").select("*").order("play_count",{ascending:false});
- if(error){$("gamesGrid").innerHTML='<div class="empty">Games could not be loaded: '+esc(error.message)+'</div>';return}
- games=data||[];updateCategories();render();
-}
-async function playGame(id){
- const g=games.find(x=>String(x.id)===String(id));if(!g)return;
- if(!/^https?:\/\//i.test(g.url||"")){alert("This game does not have a valid web link yet.");return}
- window.open(g.url,"_blank","noopener,noreferrer");
- await db.from("games").update({play_count:(Number(g.play_count)||0)+1}).eq("id",g.id);
- g.play_count=(Number(g.play_count)||0)+1;render();
-}
-function reportGame(id){modal('<h2>Flag a broken link</h2><p style="color:var(--muted)">Tell us what happened so the link can be checked.</p><label>What went wrong? (optional)</label><textarea class="field" id="reportMessage" maxlength="1000" placeholder="The page does not load..."></textarea><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitReport('+JSON.stringify(id)+')">Send report</button></div>')}
-async function submitReport(id){
- if(!db){alert("The report service is unavailable.");return}
- const message=$("reportMessage").value.trim();const {error}=await db.from("reports").insert({game_id:id,message});
- if(error){alert("Could not send report: "+error.message);return}
- closeModal();alert("Thanks! Your report has been sent.");
-}
-function openSuggest(){modal('<h2>Suggest a game</h2><p style="color:var(--muted)">Game suggestions are currently handled by the site owner. Use the contact details provided by them if available.</p><div class="modal-actions"><button class="btn primary" onclick="closeModal()">Got it</button></div>')}
-async function adminRequest(action,data={}){
- const {data:result,error}=await db.functions.invoke("game-vault-admin",{body:{password:adminPassword,action,data}});
- if(error){let message=error.message||"Admin request failed";const response=error.context;if(response?.clone){try{const body=await response.clone().json();message=body?.error||message}catch{}}return {error:new Error(message)}}
- if(!result?.success)return {error:new Error(result?.error||"Admin request failed")};return {data:result.data??null};
-}
-function openAdmin(){
- if(!db){modal('<h2>Admin unavailable</h2><p>Database connection could not be started.</p>');return}
- if(adminPassword){showAdmin();return}
- modal('<h2>Admin access</h2><label>Admin password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password"><div id="loginError" class="notice hidden"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="adminLogin()">Sign in</button></div>');
- $("adminPassword").addEventListener("keydown",e=>{if(e.key==="Enter")adminLogin()});
-}
-async function adminLogin(){
- const password=$("adminPassword").value;if(!password){$("loginError").textContent="Enter your password";$("loginError").classList.remove("hidden");return}
- const {error}=await db.functions.invoke("game-vault-admin",{body:{password,action:"login",data:{}}});
- if(error){$("loginError").textContent="Login failed. Check the password and try again.";$("loginError").classList.remove("hidden");return}
- adminPassword=password;adminMode=true;showAdmin();
-}
-async function showAdmin(){
- const {data:reports,error}=await adminRequest("get_reports");
- modal('<h2>Vault administration</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="gameForm()">＋ Add game</button><button class="btn" onclick="showAdmin()">Refresh reports</button><button class="btn" onclick="adminLogout()">Log out</button></div><h3 style="margin:22px 0 8px">Manage games ('+games.length+')</h3><div class="admin-list">'+(games.map(g=>'<div class="admin-row"><div><strong>'+esc(g.name)+'</strong><small>'+esc(g.category||"Other")+' · '+statusLabel(g.status)+'</small></div><div style="display:flex;gap:6px"><button class="btn" onclick="gameForm('+JSON.stringify(String(g.id))+')">Edit</button><button class="btn danger" onclick="deleteGame('+JSON.stringify(String(g.id))+')">Delete</button></div></div>').join("")||'<p>No games yet.</p>')+'</div><h3 style="margin:22px 0 8px">Broken-link reports</h3>'+(error?'<div class="notice">Reports could not be loaded: '+esc(error.message)+'</div>':(reports||[]).map(r=>'<div class="report-row"><strong>'+esc(r.games?.name||"Unknown game")+'</strong><p>'+esc(r.message||"No details supplied")+'</p><small>'+esc(r.created_at?new Date(r.created_at).toLocaleString():"")+'</small><div style="text-align:right;margin-top:8px"><button class="btn danger" onclick="resolveReport('+JSON.stringify(String(r.id))+')">Resolve / delete</button></div></div>').join("")||'<p style="color:var(--muted)">No reports waiting. Nice.</p>'));
-}
-function adminLogout(){adminPassword="";adminMode=false;closeModal()}
-function gameForm(id){
- const g=games.find(x=>String(x.id)===String(id))||{};
- modal('<h2>'+(id?'Edit game':'Add a game')+'</h2><label>Game name</label><input class="field" id="gName" value="'+esc(g.name||"")+'" placeholder="Game title"><label>Game URL</label><input class="field" id="gUrl" value="'+esc(g.url||"")+'" placeholder="https://..."><label>Description</label><textarea class="field" id="gDescription" maxlength="500">'+esc(g.description||"")+'</textarea><label>Category</label><input class="field" id="gCategory" value="'+esc(g.category||"Other")+'" placeholder="Action, FPS, Racing..."><label>Icon image URL (optional)</label><input class="field" id="gIcon" value="'+esc(g.icon_url||"")+'" placeholder="https://..."><label>Status</label><select class="field" id="gStatus"><option value="untested">Not tried</option><option value="working">Working</option><option value="broken">Not working</option></select><div class="modal-actions"><button class="btn" onclick="showAdmin()">Cancel</button><button class="btn primary" onclick="saveGame('+JSON.stringify(id||"")+')">Save game</button></div>');
- $("gStatus").value=g.status||"untested";
-}
-async function saveGame(id){
- const name=$("gName").value.trim(),url=$("gUrl").value.trim();
- if(!name||!/^https?:\/\//i.test(url)){alert("Enter a game name and a valid http or https link.");return}
- const payload={name,url,description:$("gDescription").value.trim(),category:$("gCategory").value.trim()||"Other",icon_url:$("gIcon").value.trim()||null,status:$("gStatus").value};
- const result=id?await adminRequest("update_game",{id,...payload}):await adminRequest("add_game",payload);
- if(result.error){alert("Could not save game: "+result.error.message);return}
- closeModal();await loadGames();showAdmin();
-}
-async function deleteGame(id){
- if(!confirm("Delete this game from the vault?"))return;
- const {error}=await adminRequest("delete_game",{id});if(error){alert("Could not delete game: "+error.message);return}
- await loadGames();showAdmin();
-}
-async function resolveReport(id){
- const {error}=await adminRequest("resolve_report",{id});if(error){alert("Could not resolve report: "+error.message);return}
- showAdmin();
-}
-$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);
-$("statusTabs").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;currentStatus=b.dataset.status;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
-loadGames();
-</script>
-</body>
-</html>
+const OWNER="emros65",REPO="trterrgsassseryn";
+const $=id=>document.getElementById(id);let games=[];
+function validUrl(s){try{let u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
+function reportLink(g){let title="Broken game link: "+g.name,body="Game: "+g.name+"\nLink: "+g.url+"\n\nWhat happened?";return "https://github.com/"+OWNER+"/"+REPO+"/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body)+"&labels=broken-link"}
+function render(){let q=$("search").value.toLowerCase().trim(),cat=$("category").value;let shown=games.filter(g=>(!q||(g.name+" "+(g.description||"")+" "+(g.category||"")).toLowerCase().includes(q))&&(!cat||(g.category||"Other")===cat));$("count").textContent=shown.length+" game"+(shown.length===1?"":"s");let grid=$("games");grid.replaceChildren();if(!shown.length){let e=document.createElement("div");e.className="empty";e.textContent=games.length?"No games match your search.":"No games have been added yet.";grid.append(e);return}
+for(let g of shown){let card=document.createElement("article");card.className="card";let top=document.createElement("div");top.className="top";let tag=document.createElement("span");tag.className="tag";tag.textContent=g.category||"Other";let status=document.createElement("span");status.className="status";status.textContent=(g.status||"untested").toUpperCase();top.append(tag,status);let h=document.createElement("h2");h.textContent=g.name;let d=document.createElement("p");d.className="desc";d.textContent=g.description||"";let actions=document.createElement("div");actions.className="actions";let a=document.createElement("a");a.className="play";a.textContent="Play game";a.href=validUrl(g.url)||"#";a.target="_blank";a.rel="noopener noreferrer";if(!validUrl(g.url)){a.textContent="Link unavailable";a.removeAttribute("href")}let r=document.createElement("a");r.className="report";r.textContent="Report link";r.href=reportLink(g);r.target="_blank";r.rel="noopener noreferrer";actions.append(a,r);card.append(top,h,d,actions);grid.append(card)}}
+async function load(){try{let res=await fetch("./games.json?refresh="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);let data=await res.json();games=Array.isArray(data)?data:(data.games||[]);[...new Set(games.map(g=>g.category||"Other"))].sort().forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;$("category").append(o)});render()}catch(e){$("count").textContent="Could not load the game list";let x=document.createElement("div");x.className="empty";x.textContent="The game list could not be loaded. Please try again later."; $("games").append(x);console.error(e)}}
+$("search").addEventListener("input",render);$("category").addEventListener("change",render);load();
+</script></body></html>
