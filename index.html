@@ -118,7 +118,7 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const state={games:[],groups:[],activeCategory:"All games",query:"",pages:{},scale:.64,x:0,y:0,drag:false,last:null,origin:null,selected:null,worldW:2600,worldH:1900};
+const state={games:[],groups:[],activeCategory:"All games",query:"",pages:{},scale:.64,x:0,y:0,drag:false,last:null,origin:null,selected:null,worldW:2600,worldH:1900,hasLoaded:false};
 const viewport=$("viewport"),world=$("world"),bayGrid=$("bay-grid");
 const PAGE_SIZE=12;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -165,8 +165,8 @@ function renderBay(category,games,index){
   const pages=Math.max(1,Math.ceil(games.length/PAGE_SIZE));
   return '<section class="bay" style="animation-delay:'+Math.min(index*.06,.5)+'s"><header class="bay-head"><div class="bay-index">COURTYARD BAY · '+String(index+1).padStart(2,"0")+'</div><h2 class="bay-title">'+esc(category)+'</h2><div class="bay-meta">'+games.length.toLocaleString()+' GAMES · COLLECTION</div></header><div class="game-grid">'+cards+'</div><footer class="bay-foot"><small>Showing '+(start+1)+'–'+Math.min(start+PAGE_SIZE,games.length)+' of '+games.length.toLocaleString()+'</small><div class="page-controls"><button type="button" data-page="'+esc(category)+'" data-dir="-1" '+(page===0?"disabled":"")+' aria-label="Previous games">‹</button><button type="button" data-page="'+esc(category)+'" data-dir="1" '+(page>=pages-1?"disabled":"")+' aria-label="Next games">›</button></div></footer></section>';
 }
-function applyTransform(){world.style.transform='translate3d(calc(-50% + '+state.x+'px),calc(-50% + '+state.y+'px),0) scale('+state.scale+')'}
-function recenter(){state.x=0;state.y=0;state.scale=window.innerWidth<700?.39:.64;applyTransform()}
+function applyTransform(){const rect=viewport.getBoundingClientRect();world.style.transform='translate3d('+(rect.width/2+state.x)+'px,'+(rect.height/2+state.y)+'px,0) scale('+state.scale+') translate3d(-50%,-50%,0)'}
+function recenter(){const mobile=window.innerWidth<700;state.scale=mobile?.39:.64;state.x=mobile?(1300-847)*state.scale:0;state.y=(state.worldH/2-580)*state.scale;applyTransform()}
 function zoom(f,cx,cy){const old=state.scale,next=Math.max(.25,Math.min(1.35,old*f));const rect=viewport.getBoundingClientRect();const px=(cx??rect.width/2)-rect.width/2,py=(cy??rect.height/2)-rect.height/2;state.x=px-(px-state.x)*(next/old);state.y=py-(py-state.y)*(next/old);state.scale=next;applyTransform()}
 function findGame(key){return state.games.find(g=>String(g.id||g._index)===String(key))}
 function showDetail(g){
