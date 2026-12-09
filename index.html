@@ -249,7 +249,7 @@ canvas.addEventListener("pointermove",e=>{
 });
 canvas.addEventListener("pointerup",e=>{
  const p=pointerPosition(e);pointer.down=false;$("universe").classList.remove("dragging");
- if(!pointer.moved){const found=nearestParticle(p.x,p.y,22);if(found){showInfo(found)}else{let closest=null,dist=Infinity;for(const g of galaxies){const s=worldToScreen(g.cx,g.cy),d=Math.hypot(s.x-p.x,s.y-p.y);if(d<dist){dist=d;closest=g}}if(closest&&dist<30)focusGalaxy(closest);else hideInfo()}}
+ if(!pointer.moved){let closest=null,dist=Infinity;for(const g of galaxies){const s=worldToScreen(g.cx,g.cy),d=Math.hypot(s.x-p.x,s.y-p.y);if(d<dist){dist=d;closest=g}}if(closest&&dist<18){focusGalaxy(closest)}else{const found=nearestParticle(p.x,p.y,22);if(found)showInfo(found);else hideInfo()}}
 });
 canvas.addEventListener("pointercancel",()=>{pointer.down=false;$("universe").classList.remove("dragging")});
 canvas.addEventListener("pointerleave",()=>{if(!pointer.down){pointer.x=-9999;pointer.y=-9999;hovered=null;canvas.style.cursor="grab"}});
