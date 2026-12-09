@@ -1338,9 +1338,47 @@ footer{color:#89797b!important;border-top-color:rgba(153,119,108,.24)!important}
 @media(max-width:620px){.hero-copy{border-radius:15px!important}.game{backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
 
+
+/* GAME VAULT / VISIBLE FLORAL GARDEN PALETTE */
+html,body{background:#f7eadf!important}
+body{
+ background:
+  radial-gradient(ellipse at 8% 14%,rgba(246,184,160,.72),transparent 31%),
+  radial-gradient(ellipse at 87% 18%,rgba(196,177,222,.62),transparent 34%),
+  radial-gradient(ellipse at 75% 82%,rgba(164,202,181,.58),transparent 35%),
+  radial-gradient(ellipse at 24% 88%,rgba(244,211,151,.42),transparent 34%),
+  linear-gradient(135deg,#fff5e9 0%,#f4e4dc 42%,#eee7f3 72%,#e8efe4 100%)!important;
+ background-attachment:fixed!important;
+ color:#493b40!important;
+}
+.gv-botanical-backdrop{
+ position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+ opacity:.92;
+ background-image:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cg fill='none' stroke='%238b9d7d' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' opacity='.88'%3E%3Cpath d='M28 555C91 446 104 330 77 205S46 63 16 10M75 394C22 369 8 320 24 279c51 8 77 52 51 115ZM91 326c57-37 72-86 54-128-49 22-70 68-54 128ZM69 461c-50-5-81-39-82-82 49-5 82 28 82 82ZM82 236c-40-20-55-59-43-96 43 14 62 48 43 96Z'/%3E%3Cpath d='M528 560c-53-111-62-223-28-345S548 61 560 12M504 394c50-19 70-61 60-103-47 12-69 49-60 103ZM482 302c-56-39-67-87-46-127 47 23 65 68 46 127ZM521 467c48-8 75-43 73-85-48-2-77 31-73 85Z'/%3E%3C/g%3E%3Cg stroke='%23c78378' stroke-width='2' fill='%23f7c6ad' fill-opacity='.54'%3E%3Cg transform='translate(175 150)'%3E%3Cellipse cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(72)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(144)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(216)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(288)' cy='-25' rx='13' ry='25'/%3E%3Ccircle r='10' fill='%23e7b86d' stroke='%23b88955'/%3E%3C/g%3E%3Cg transform='translate(390 385) scale(1.28)' fill='%23d8c9e9' stroke='%239b83b2'%3E%3Cellipse cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(72)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(144)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(216)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(288)' cy='-25' rx='13' ry='25'/%3E%3Ccircle r='10' fill='%23e9c77e' stroke='%23b28d56'/%3E%3C/g%3E%3Cg transform='translate(285 45) scale(.72)' fill='%23f5d0bd'%3E%3Cellipse cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(72)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(144)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(216)' cy='-25' rx='13' ry='25'/%3E%3Cellipse transform='rotate(288)' cy='-25' rx='13' ry='25'/%3E%3Ccircle r='10' fill='%23e9c77e' stroke='%23b28d56'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23a5a6b7' stroke-width='1.5' opacity='.7'%3E%3Cpath d='M200 560c28-57 39-104 25-157m-5 79c-27-10-40-29-37-50 26 4 41 21 37 50Zm17-38c25-14 34-35 26-55-25 9-36 27-26 55Z'/%3E%3C/g%3E%3C/svg%3E"),
+ radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.14),transparent 65%);
+ background-size:560px 560px,100% 100%;
+ background-repeat:repeat, no-repeat;
+ animation:gvFloralFloat 80s linear infinite alternate;
+}
+@keyframes gvFloralFloat{from{background-position:0 0,center}to{background-position:120px 90px,center}}
+.wrap{position:relative!important;z-index:2!important;background:transparent!important}
+header,.hero,.hero-copy,.game,.field,.modal,.admin-stat,.admin-report-card,.admin-game-row,.admin-setting,.admin-nav{
+ color:#493b40!important;
+}
+.gv-rail{
+ background:rgba(255,247,237,.82)!important;
+ border-color:rgba(171,132,119,.25)!important;
+ box-shadow:0 10px 35px rgba(113,82,73,.10)!important;
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+.rail-link{color:#80666c!important}
+.rail-link.active,.rail-plus{background:linear-gradient(135deg,#efbca8,#c8b9dc)!important;color:#59444b!important}
+@media(prefers-reduced-motion:reduce){.gv-botanical-backdrop{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="gv-botanical-backdrop" aria-hidden="true"></div>
 <div class="wrap">
 <aside class="gv-rail" aria-label="Main navigation">
  <a class="rail-mark" href="#" aria-label="Game Vault home">GV</a>
