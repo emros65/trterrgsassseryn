@@ -1112,6 +1112,88 @@ footer{border-color:var(--line);color:#7e91ad}
 }
 @media(prefers-reduced-motion:reduce){.hero:before,.game{animation:none!important;transition:none!important}}
 
+
+/* BOTANICAL HOLOGRAPHIC GLASS BACKGROUND */
+:root{
+ --glass-line:rgba(210,235,239,.17);
+ --glass-fill:rgba(16,25,39,.54);
+ --foil-a:rgba(91,224,211,.18);
+ --foil-b:rgba(194,145,255,.16);
+ --foil-c:rgba(255,133,167,.13);
+}
+html{background:#080b17}
+body{
+ background:
+  radial-gradient(ellipse at 12% 12%,rgba(33,111,121,.24),transparent 38%),
+  radial-gradient(ellipse at 88% 32%,rgba(101,69,135,.19),transparent 40%),
+  linear-gradient(145deg,#080b17 0%,#0b1420 52%,#100d1c 100%) !important;
+ isolation:isolate;
+}
+body:before{
+ content:"";position:fixed;inset:-8%;z-index:-1;pointer-events:none;
+ opacity:.34!important;
+ background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='420' viewBox='0 0 360 420'%3E%3Cg fill='none' stroke='%2395d9d0' stroke-opacity='.62' stroke-width='1.25'%3E%3Cpath d='M35 390C92 310 91 220 55 85M55 230C12 204 9 166 17 139c35 9 53 37 38 91ZM64 190c45-32 54-69 43-98-36 17-53 49-43 98ZM88 310c-5-47 17-79 51-91 12 37-7 72-51 91ZM45 290c-40-5-62-31-66-62 39-2 65 20 66 62Z'/%3E%3Cpath d='M250 405c-7-83 24-162 80-235M294 302c-38-21-48-56-37-86 34 13 50 43 37 86ZM319 240c38-34 44-70 27-97-32 19-45 51-27 97ZM263 350c-36-2-59-25-65-55 35-7 62 13 65 55Z'/%3E%3Cpath d='M167 0c-6 68 7 116 41 154m-32-76c-29-10-43-31-41-54 29 4 45 22 41 54Zm17 35c29-13 42-35 37-58-29 7-44 27-37 58Z'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 18% 70%,rgba(62,174,165,.13),transparent 44%),
+  radial-gradient(ellipse at 83% 15%,rgba(173,111,206,.12),transparent 42%);
+ background-size:360px 420px,100% 100%,100% 100%;
+ background-position:0 0,center,center;
+ animation:botanicalDrift 72s linear infinite alternate;
+}
+body:after{
+ content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+ display:block!important;opacity:.72;
+ background:
+  radial-gradient(ellipse at 20% 25%,var(--foil-a),transparent 31%),
+  radial-gradient(ellipse at 75% 35%,var(--foil-b),transparent 34%),
+  radial-gradient(ellipse at 58% 82%,var(--foil-c),transparent 30%),
+  linear-gradient(118deg,transparent 25%,rgba(255,255,255,.035) 42%,rgba(132,232,225,.08) 47%,rgba(207,165,255,.07) 52%,transparent 68%);
+ filter:blur(34px) saturate(1.25);
+ mix-blend-mode:screen;
+ animation:foilDrift 24s ease-in-out infinite alternate;
+}
+.wrap{z-index:1}
+header{background:rgba(9,15,27,.36);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--glass-line)}
+.hero{
+ background:linear-gradient(125deg,rgba(12,24,38,.52),rgba(19,20,39,.34))!important;
+ border:1px solid var(--glass-line);border-top:0;
+ box-shadow:inset 0 1px rgba(255,255,255,.07),0 24px 90px rgba(0,0,0,.16);
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.hero:before{border-color:rgba(177,225,226,.3)!important;box-shadow:0 0 65px rgba(92,210,206,.12)!important}
+.hero:after{background:
+ radial-gradient(ellipse at 78% 35%,rgba(115,215,208,.12),transparent 42%),
+ radial-gradient(ellipse at 25% 78%,rgba(194,145,255,.09),transparent 44%),
+ linear-gradient(125deg,transparent 45%,rgba(255,255,255,.035) 60%,transparent 75%)!important}
+.hero-copy{background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.012));border:1px solid rgba(221,244,245,.12);border-radius:18px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:inset 0 1px rgba(255,255,255,.1),0 18px 60px rgba(0,0,0,.13)}
+.hero-copy:before,.hero-copy:after{display:none!important}
+.library-aside,.library-main{position:relative}
+.toolbar .field,.field{
+ background:rgba(17,28,43,.58)!important;border:1px solid rgba(192,225,229,.2)!important;
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ box-shadow:inset 0 1px rgba(255,255,255,.045);
+}
+.field:focus{border-color:rgba(126,226,218,.7)!important;box-shadow:0 0 0 3px rgba(100,213,205,.13),0 0 24px rgba(100,213,205,.1)!important}
+.tab.active{background:rgba(121,207,204,.13)!important;border-color:rgba(149,225,220,.34)!important}
+.game{
+ background:linear-gradient(140deg,rgba(23,37,54,.67),rgba(13,20,34,.48))!important;
+ border:1px solid rgba(195,224,228,.14)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.055),0 12px 35px rgba(0,0,0,.12);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.game:hover{background:linear-gradient(140deg,rgba(35,57,70,.76),rgba(20,27,44,.62))!important;border-color:rgba(143,224,218,.43)!important;box-shadow:0 12px 38px rgba(0,0,0,.2),0 0 28px rgba(91,204,196,.08)}
+.game-icon{border-color:rgba(198,230,232,.24)!important;background:rgba(255,255,255,.055)!important}
+.btn{border-color:rgba(196,224,228,.25);background:rgba(255,255,255,.035);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.primary{background:linear-gradient(110deg,#a1e5d7,#b9c6ff)!important;color:#101622!important;border-color:rgba(255,255,255,.55)!important;box-shadow:0 4px 24px rgba(112,211,205,.16)}
+.modal-backdrop{background:rgba(3,7,16,.72)!important;backdrop-filter:blur(18px)!important}
+.modal{background:rgba(15,24,39,.88)!important;border-color:rgba(201,229,232,.22)!important;backdrop-filter:blur(28px)!important;-webkit-backdrop-filter:blur(28px)!important;box-shadow:0 28px 100px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.07)!important}
+.admin-row,.report,.admin-stat,.admin-report-card,.admin-game-row,.admin-setting,.admin-nav{background:rgba(18,29,44,.68)!important;border-color:rgba(195,224,228,.15)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@keyframes botanicalDrift{0%{background-position:0 0,center,center}100%{background-position:180px 110px,center,center}}
+@keyframes foilDrift{0%{transform:translate3d(-2%,1%,0) rotate(-4deg) scale(1);filter:blur(34px) hue-rotate(0deg) saturate(1.2)}100%{transform:translate3d(2%,-1%,0) rotate(5deg) scale(1.08);filter:blur(42px) hue-rotate(35deg) saturate(1.45)}}
+@media(max-width:620px){.hero-copy{border-radius:14px;padding:22px 15px!important}.game{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+@media(hover:none){body:after{opacity:.48}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
+
 </style>
 </head>
 <body>
