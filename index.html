@@ -1583,6 +1583,91 @@ body{
 }
 @media(prefers-reduced-motion:reduce){.gv-botanical-art:after{transition:none}}
 
+
+/* Complete dark-mode palette */
+html[data-theme="dark"]{color-scheme:dark;--accent:#a5c1d9;--teal:#a5c1d9;--paper:#eee9df;--muted:#b9b0a3}
+html[data-theme="dark"] body{background:#20211f!important;color:#eee9df!important}
+html[data-theme="dark"] .gv-botanical-backdrop{
+ background-color:#20211f!important;
+ background-image:radial-gradient(ellipse at 16% 12%,rgba(164,145,121,.14),transparent 36%),radial-gradient(ellipse at 84% 24%,rgba(110,151,180,.15),transparent 34%),linear-gradient(125deg,#30312d,#20211f 52%,#292a26)!important;
+}
+html[data-theme="dark"] .gv-botanical-backdrop:after{opacity:.18!important}
+html[data-theme="dark"] .gv-rail{
+ background:rgba(31,33,30,.9)!important;border-color:rgba(235,229,216,.18)!important;
+}
+html[data-theme="dark"] .rail-link,html[data-theme="dark"] .rail-mark{color:#d4cabb!important}
+html[data-theme="dark"] .hero-copy,
+html[data-theme="dark"] .game,
+html[data-theme="dark"] .empty,
+html[data-theme="dark"] .admin-shell,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .admin-section,
+html[data-theme="dark"] .admin-report-card,
+html[data-theme="dark"] .admin-stat,
+html[data-theme="dark"] .admin-setting,
+html[data-theme="dark"] .admin-game-row{
+ background:rgba(42,44,40,.9)!important;
+ color:#eee9df!important;
+ border-color:rgba(235,229,216,.18)!important;
+ backdrop-filter:blur(18px) saturate(110%)!important;
+}
+html[data-theme="dark"] .hero-copy{box-shadow:0 18px 60px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06)!important}
+html[data-theme="dark"] .hero-copy h1,
+html[data-theme="dark"] .section-head h2,
+html[data-theme="dark"] .section-head span,
+html[data-theme="dark"] .stat b,
+html[data-theme="dark"] .game h3,
+html[data-theme="dark"] .modal h2,
+html[data-theme="dark"] .admin-head h2,
+html[data-theme="dark"] .admin-stat strong,
+html[data-theme="dark"] .admin-game-main b{color:#f0eadf!important}
+html[data-theme="dark"] .hero-copy p,
+html[data-theme="dark"] .stat span,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .game p,
+html[data-theme="dark"] .meta,
+html[data-theme="dark"] .library-aside p,
+html[data-theme="dark"] .side-note,
+html[data-theme="dark"] .admin-subtitle,
+html[data-theme="dark"] .admin-stat span,
+html[data-theme="dark"] .admin-game-main small,
+html[data-theme="dark"] .admin-report-card p,
+html[data-theme="dark"] .admin-setting-note,
+html[data-theme="dark"] footer{color:#bdb5a8!important}
+html[data-theme="dark"] .hero-shortcuts button,
+html[data-theme="dark"] .tab,
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .rail-link{
+ background:rgba(43,45,40,.88)!important;color:#e7e0d5!important;
+ border-color:rgba(235,229,216,.2)!important;
+}
+html[data-theme="dark"] .tab.active,
+html[data-theme="dark"] .hero-shortcuts button:hover,
+html[data-theme="dark"] .btn.primary{
+ background:#a5c1d9!important;color:#1d2a33!important;border-color:#8eafca!important;
+}
+html[data-theme="dark"] .field,
+html[data-theme="dark"] .toolbar .field{
+ background:#292b27!important;color:#eee9df!important;border-color:rgba(235,229,216,.2)!important;
+}
+html[data-theme="dark"] .field::placeholder{color:#a79f91!important}
+html[data-theme="dark"] .field option{background:#292b27;color:#eee9df}
+html[data-theme="dark"] .library{background:linear-gradient(115deg,rgba(55,53,47,.32),rgba(43,47,42,.28),rgba(36,46,48,.3))!important}
+html[data-theme="dark"] .gv-botanical-art{filter:grayscale(.45) contrast(1.12) brightness(.78)!important;mix-blend-mode:screen!important;opacity:.36!important}
+html[data-theme="dark"] .gv-botanical-art:after{mix-blend-mode:screen!important;opacity:.5!important}
+html[data-theme="dark"] .admin-nav button{color:#bdb5a8}
+html[data-theme="dark"] .admin-nav button.active{color:#f0eadf;border-color:#a5c1d9}
+html[data-theme="dark"] .admin-error{background:#39262a;color:#f2c5c8;border-color:#9b6268}
+html[data-theme="dark"] .notice{background:#26333a;color:#d1e4ec;border-color:#597483}
+html[data-theme="dark"] .status.working{color:#a8d8b8}
+html[data-theme="dark"] .status.untested{color:#e2c99a}
+html[data-theme="dark"] .status.broken{color:#efaaa8}
+html[data-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.68)}
+html[data-theme="dark"] .hero-copy:before{border-color:rgba(235,229,216,.18)}
+html[data-theme="dark"] .stat{border-color:rgba(235,229,216,.16)}
+html[data-theme="dark"] #themeToggle{border-color:rgba(165,193,217,.48)!important}
+@media(prefers-reduced-motion:reduce){html[data-theme="dark"] *{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1598,7 +1683,7 @@ body{
 </aside>
 <header>
  <div class="brand"><div class="logo"></div><div><strong>GAME VAULT</strong></div></div>
- <div class="header-actions"><button class="btn ghost" id="adminBtn">Admin / Access</button></div>
+ <div class="header-actions"><button class="btn ghost" id="themeToggle" type="button" aria-pressed="false">Dark mode</button><button class="btn ghost" id="adminBtn">Admin / Access</button></div>
 </header>
 <section class="hero">
  <div class="gv-botanical-art" aria-hidden="true"></div>
@@ -1719,10 +1804,55 @@ function demoGames(){return [
 {id:"demo3",name:"The Backrooms",description:"Explore a strange maze and see how far you get.",category:"Horror",url:"https://example.com",status:"untested",play_count:185}
 ]}
 async function loadGames(){
- if(!db){games=demoGames();render();const note=document.createElement("div");note.className="notice";note.textContent="Demo mode: the database connection could not start, so live games and admin features are unavailable. Check that the Supabase library can load."; $("gamesGrid").prepend(note);return}
- const {data,error}=await db.from("games").select("*").order("play_count",{ascending:false});
- if(error){$("gamesGrid").innerHTML=`<div class="empty">Couldn't load games. Check your Supabase setup and database policies.<br><small>${escapeHtml(error.message)}</small></div>`;return}
- games=data||[];updateCategoryOptions();render();
+ const pageSize=1000;
+ const databaseGames=[];
+ let databaseError=null;
+ if(db){
+  let from=0;
+  while(true){
+   const {data,error}=await db.from("games").select("*").order("play_count",{ascending:false}).range(from,from+pageSize-1);
+   if(error){databaseError=error;break}
+   const batch=data||[];
+   databaseGames.push(...batch);
+   if(batch.length<pageSize)break;
+   from+=pageSize;
+  }
+ }
+ let localGames=[];
+ try{
+  const response=await fetch("./games.json",{cache:"no-store"});
+  if(response.ok){
+   const payload=await response.json();
+   localGames=Array.isArray(payload.games)?payload.games:[];
+  }
+ }catch(error){console.warn("Could not load the local game list:",error)}
+ const normalizeUrl=value=>String(value||"").trim().replace(/\\/+$/,"").toLowerCase();
+ const seen=new Set(databaseGames.map(g=>normalizeUrl(g.url)).filter(Boolean));
+ const extraGames=localGames.filter(g=>{
+  const key=normalizeUrl(g.url);
+  if(!key||seen.has(key))return false;
+  seen.add(key);
+  return true;
+ }).map((g,index)=>({...g,id:g.id||("local-"+index),play_count:Number(g.play_count)||0}));
+ games=[...databaseGames,...extraGames];
+ if(databaseError){
+  console.error("Could not load every database game:",databaseError.message);
+  if(!games.length){
+   $("gamesGrid").innerHTML=`<div class="empty">Couldn't load games. Check your Supabase setup and database policies.<br><small>${escapeHtml(databaseError.message)}</small></div>`;
+   return;
+  }
+  const note=document.createElement("div");
+  note.className="notice";
+  note.textContent="Some live games could not be loaded. Showing the games available locally.";
+  $("gamesGrid").prepend(note);
+ }else if(!db){
+  const note=document.createElement("div");
+  note.className="notice";
+  note.textContent="Database connection unavailable. Showing the saved local games; admin and reports need the database.";
+  $("gamesGrid").prepend(note);
+ }
+ if(!games.length)games=demoGames();
+ updateCategoryOptions();render();
 }
 function gameIcon(g){const initials=escapeHtml((g.name||"?").trim().slice(0,2).toUpperCase());return g.icon_url?`<div class="game-icon"><img src="${escapeHtml(g.icon_url)}" alt="${initials}" loading="lazy"></div>`:`<div class="game-icon"><span class="icon-fallback">${initials}</span></div>`}
 function render(){
@@ -1921,6 +2051,22 @@ if(heroSearch){
  const heroTitle=document.querySelector(".hero-copy h1");
  heroTitle?.insertAdjacentElement("afterend",heroSearch);
 }
+
+function applyTheme(theme){
+ const dark=theme==="dark";
+ document.documentElement.dataset.theme=dark?"dark":"light";
+ const toggle=$("themeToggle");
+ if(toggle){
+  toggle.textContent=dark?"Light mode":"Dark mode";
+  toggle.setAttribute("aria-pressed",String(dark));
+ }
+ try{localStorage.setItem("gv-theme",dark?"dark":"light")}catch(error){}
+}
+let savedTheme="light";
+try{savedTheme=localStorage.getItem("gv-theme")||"light"}catch(error){}
+applyTheme(savedTheme==="dark"?"dark":"light");
+$("themeToggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+
 loadGames();
 </script>
 </body>
