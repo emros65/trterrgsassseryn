@@ -321,17 +321,16 @@ html.motion-scroll{scroll-behavior:smooth}
  </section>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
-const SUPABASE_URL="https://agbhdxbbdxvzxqufdnhw.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_0r1tcIN6waR0GDShE65rgw_FRLi5oe9";
-const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+// GitHub is the source of truth. Public catalogue reads come from games.json.
+const GITHUB_REPO="emros65/trterrgsassseryn";
+const GITHUB_OWNER="emros65";
 const $=selector=>document.querySelector(selector);
 const $$=selector=>[...document.querySelectorAll(selector)];
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const safeUrl=value=>{try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}};
-let games=[],databaseGames=[],saved=new Set(),favouritesOnly=false,scrollObserver=null,adminPassword="",motionSettings={animateSearch:true,scrollReveal:true,smoothScroll:true,reduceMotion:false};
+let games=[],databaseGames=[],saved=new Set(),favouritesOnly=false,scrollObserver=null,motionSettings={animateSearch:true,scrollReveal:true,smoothScroll:true,reduceMotion:false};
 const savedKey="game-vault-preview-saved-v2",settingsKey="game-vault-preview-settings-v1";
 try{saved=new Set(JSON.parse(localStorage.getItem(savedKey)||"[]"))}catch{}
 const searchInput=$("#search"),categorySelect=$("#category"),sortSelect=$("#sort"),gamesRoot=$("#games");
@@ -346,18 +345,22 @@ function updateCategoryOptions(){
  categorySelect.value=categories.includes(current)?current:"All games";
 }
 async function loadGames(){
- gamesRoot.innerHTML='<div class="empty"><strong>Opening the archive…</strong><span>Gathering the game collection.</span></div>';
- const databaseRows=[];let databaseError=null;
- if(db){let from=0;while(true){const {data,error}=await db.from("games").select("*").order("play_count",{ascending:false}).range(from,from+999);if(error){databaseError=error;break}const batch=data||[];databaseRows.push(...batch);if(batch.length<1000)break;from+=1000;}}
- databaseGames=databaseRows.map(row=>normalizeGame(row,false));
- let localRows=[];try{const response=await fetch("./games.json",{cache:"no-store"});if(response.ok){const json=await response.json();localRows=Array.isArray(json.games)?json.games:[];}}catch(error){console.warn("Local catalogue could not be loaded",error)}
- const seen=new Set(databaseGames.map(g=>String(g.url).trim().replace(/\/+$/," ").toLowerCase()));
- const extras=localRows.map(row=>normalizeGame(row,true)).filter(g=>g.url&&!seen.has(String(g.url).trim().replace(/\/+$/," ").toLowerCase()));
- games=[...databaseGames,...extras];
- if(databaseError){console.error(databaseError);$("#archiveStatus").textContent="Some games could not be loaded from the live archive."}
- if(!games.length){gamesRoot.innerHTML='<div class="empty"><strong>The archive could not load.</strong><span>Refresh the page or try again shortly.</span></div>';$("#archiveStatus").textContent="Unable to connect to the game archive.";return}
- updateCategoryOptions();render();
- $("#archiveStatus").textContent=`Connected to the live archive · ${games.length.toLocaleString()} games available.`;
+ gamesRoot.innerHTML='<div class="empty"><strong>Opening the archive…</strong><span>Loading the GitHub game catalogue.</span></div>';
+ try{
+  const response=await fetch("./games.json?updated="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("GitHub catalogue returned "+response.status);
+  const json=await response.json();
+  const rows=Array.isArray(json.games)?json.games:[];
+  databaseGames=rows.map(row=>normalizeGame(row,false));
+  games=[...databaseGames];
+  if(!games.length)throw new Error("The game catalogue is empty.");
+  updateCategoryOptions();render();
+  $("#archiveStatus").textContent="Connected to the GitHub archive · "+games.length.toLocaleString()+" games available.";
+ }catch(error){
+  console.error("Game Vault catalogue failed",error);
+  gamesRoot.innerHTML='<div class="empty"><strong>The archive could not load.</strong><span>Refresh the page or try again shortly.</span></div>';
+  $("#archiveStatus").textContent="Unable to load the GitHub game catalogue.";
+ }
 }
 function resetFilters(){searchInput.value="";categorySelect.value="All games";sortSelect.value="popular";favouritesOnly=false;render()}
 function render(){
@@ -389,55 +392,67 @@ searchInput.addEventListener("input",render);$("#clearSearch").addEventListener(
 function openPanel(id){const panel=$("#"+id);panel.hidden=false;document.body.style.overflow="hidden";panel.querySelector("input,select,button")?.focus()}
 function closePanel(id){$("#"+id).hidden=true;if(!$(".panel-backdrop:not([hidden])"))document.body.style.overflow=""}
 function resetGameForm(){$("#gameForm").reset();$("#editGameName").value="";$("#saveGame").textContent="Add game";$("#cancelEdit").hidden=true}
-async function adminRequest(action,data={}){if(!db)return {error:new Error("Database connection unavailable.")};try{const {data:result,error}=await db.functions.invoke("game-vault-admin",{body:{password:adminPassword,action,data}});if(error){let message=error.message||"Admin request failed.";const response=error.context;if(response&&typeof response.clone==="function"){try{const body=await response.clone().json();message=body?.error||body?.message||message}catch{}}return {error:new Error(message)}}if(!result?.success)return {error:new Error(result?.error||"Admin request failed.")};return {data:result.data??null}}catch(error){return {error:new Error(error?.message||"Could not contact the admin service.")}}}
-async function ensureAdmin(){if(adminPassword)return true;if(!db){alert("The database connection is unavailable.");return false}const password=prompt("Enter the Game Vault admin password:");if(!password)return false;const {error}=await db.functions.invoke("game-vault-admin",{body:{password,action:"login",data:{}}});if(error){alert("Admin login failed. Check the password and try again.");return false}adminPassword=password;return true}
-async function openAdmin(){if(!await ensureAdmin())return;openPanel("adminPanel");await renderAdminList()}
+function openAdmin(){openPanel("adminPanel");renderAdminList()}
+function sendGitHubIssue(title,payload,feedback){
+ const body="Game Vault catalogue change request.\n\nThe repository owner must be signed in to GitHub as "+GITHUB_OWNER+" for this request to be applied automatically.\n\n```json\n"+JSON.stringify(payload,null,2)+"\n```";
+ const url="https://github.com/"+GITHUB_REPO+"/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
+ if(feedback)feedback.textContent="Opening GitHub to submit this change. Sign in as "+GITHUB_OWNER+" if asked, then create the issue.";
+ window.location.href=url;
+}
 async function exportGameBackup(){
  const button=$("#exportGames"),feedback=$("#backupFeedback");
- if(!db){feedback.textContent="Database connection unavailable. No backup was created.";return}
- button.disabled=true;button.textContent="Preparing backup…";feedback.textContent="Fetching every game from the live archive.";
+ button.disabled=true;button.textContent="Preparing backup…";
  try{
-  const databaseRows=[];let from=0;
-  while(true){
-   const {data,error}=await db.from("games").select("*").range(from,from+999);
-   if(error)throw error;
-   const batch=data||[];databaseRows.push(...batch);
-   if(batch.length<1000)break;
-   from+=1000;
-  }
-  let localRows=[];
-  try{
-   const response=await fetch("./games.json",{cache:"no-store"});
-   if(response.ok){const json=await response.json();localRows=Array.isArray(json.games)?json.games:[];}
-  }catch(error){console.warn("Could not include the local catalogue in the backup",error)}
-  const backup={
-   format:"game-vault-backup",
-   version:1,
-   exported_at:new Date().toISOString(),
-   counts:{database_games:databaseRows.length,local_catalogue_entries:localRows.length},
-   database_games:databaseRows,
-   local_catalogue_games:localRows
-  };
+  const response=await fetch("./games.json?updated="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("Could not read games.json ("+response.status+").");
+  const catalogue=await response.json();
+  const rows=Array.isArray(catalogue.games)?catalogue.games:[];
+  const backup={format:"game-vault-backup",version:2,exported_at:new Date().toISOString(),source:"GitHub games.json",counts:{games:rows.length},games:rows};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
   const objectUrl=URL.createObjectURL(blob),anchor=document.createElement("a");
-  const date=new Date().toISOString().slice(0,10);
-  anchor.href=objectUrl;anchor.download="game-vault-backup-"+date+".json";
-  document.body.append(anchor);anchor.click();anchor.remove();
-  setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
-  feedback.textContent="Backup downloaded: "+databaseRows.length.toLocaleString()+" database games and "+localRows.length.toLocaleString()+" local catalogue entries.";
- }catch(error){
-  console.error("Game Vault backup failed",error);
-  feedback.textContent="Backup failed: "+(error?.message||"Unknown error")+". No file was downloaded.";
- }finally{
-  button.disabled=false;button.textContent="↓ Download game backup (.json)";
+  anchor.href=objectUrl;anchor.download="game-vault-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);
+  feedback.textContent="Backup downloaded: "+rows.length.toLocaleString()+" games from GitHub.";
+ }catch(error){feedback.textContent="Backup failed: "+(error?.message||"Unknown error");}
+ finally{button.disabled=false;button.textContent="↓ Download game backup (.json)";}
+}
+async function renderAdminList(){
+ const list=$("#adminGameList");list.replaceChildren();
+ $("#adminGameCount").textContent=games.length.toLocaleString()+" games in GitHub archive · showing first 100";
+ const shown=[...databaseGames].sort((a,b)=>a.name.localeCompare(b.name)).slice(0,100);
+ for(const game of shown){
+  const row=document.createElement("div");row.className="admin-game-row";
+  const info=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("small");
+  name.textContent=game.name;meta.textContent=game.category+" · "+game.url;info.append(name,meta);
+  const actions=document.createElement("div");actions.className="row-actions";
+  const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";
+  edit.addEventListener("click",()=>{
+   $("#editGameName").value=game.id;$("#gameName").value=game.name;$("#gameCategory").value=game.category;
+   $("#gameUrl").value=game.url;$("#gameDesc").value=game.desc;$("#gameTags").value=(game.tags||[]).join(", ");
+   $("#saveGame").textContent="Save changes";$("#cancelEdit").hidden=false;
+   $("#adminFeedback").textContent="Editing "+game.name;$("#gameName").focus();
+  });
+  const del=document.createElement("button");del.type="button";del.className="delete-game";del.textContent="Delete";
+  del.addEventListener("click",()=>{
+   if(!confirm("Request deletion of "+game.name+" from the GitHub catalogue?"))return;
+   sendGitHubIssue("[Game Vault] DELETE "+game.name,{action:"delete",id:game.id},$("#adminFeedback"));
+  });
+  actions.append(edit,del);row.append(info,actions);list.append(row);
  }
 }
-async function renderAdminList(){const list=$("#adminGameList");list.replaceChildren();$("#adminGameCount").textContent=`${games.length.toLocaleString()} games in archive · showing first 100`;const shown=[...databaseGames].sort((a,b)=>a.name.localeCompare(b.name)).slice(0,100);for(const game of shown){const row=document.createElement("div");row.className="admin-game-row";const info=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("small");name.textContent=game.name;meta.textContent=`${game.category} · ${game.url}`;info.append(name,meta);const actions=document.createElement("div");actions.className="row-actions";const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.addEventListener("click",()=>{$("#editGameName").value=game.id;$("#gameName").value=game.name;$("#gameCategory").value=game.category;$("#gameUrl").value=game.url;$("#gameDesc").value=game.desc;$("#gameTags").value=(game.tags||[]).join(", ");$("#saveGame").textContent="Save changes";$("#cancelEdit").hidden=false;$("#adminFeedback").textContent=`Editing ${game.name}`;$("#gameName").focus()});const del=document.createElement("button");del.type="button";del.className="delete-game";del.textContent="Delete";del.addEventListener("click",async()=>{if(!confirm(`Permanently delete ${game.name}?`))return;const result=await adminRequest("delete_game",{id:game.id});if(result.error){$("#adminFeedback").textContent=result.error.message;return}await loadGames();await renderAdminList();$("#adminFeedback").textContent=`Deleted ${game.name}.`});actions.append(edit,del);row.append(info,actions);list.append(row)}}
 $("#exportGames").addEventListener("click",exportGameBackup);
 $("#admin").addEventListener("click",openAdmin);$("#settings").addEventListener("click",()=>openPanel("settingsPanel"));$("#settingsRail").addEventListener("click",()=>openPanel("settingsPanel"));$("#suggest").addEventListener("click",()=>{const name=prompt("Which game would you like to suggest?");if(name&&name.trim())alert(`Thanks! “${name.trim()}” has been noted.`)});
-$("#gameForm").addEventListener("submit",async event=>{event.preventDefault();if(!await ensureAdmin())return;const name=$("#gameName").value.trim(),url=$("#gameUrl").value.trim(),description=$("#gameDesc").value.trim();let parsed;try{parsed=new URL(url)}catch{$("#adminFeedback").textContent="Enter a valid game URL starting with https:// or http://.";return}if(!["https:","http:"].includes(parsed.protocol)){$("#adminFeedback").textContent="Only http and https game links are allowed.";return}const editing=$("#editGameName").value;const payload={name,url:parsed.href,description,category:$("#gameCategory").value,status:"untested"};const result=editing?await adminRequest("update_game",{id:editing,...payload}):await adminRequest("add_game",payload);if(result.error){$("#adminFeedback").textContent=result.error.message;return}await loadGames();await renderAdminList();resetGameForm();$("#adminFeedback").textContent=`${name} ${editing?"updated":"added"}.`});
+$("#gameForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const name=$("#gameName").value.trim(),url=$("#gameUrl").value.trim(),description=$("#gameDesc").value.trim();
+ let parsed;try{parsed=new URL(url)}catch{$("#adminFeedback").textContent="Enter a valid game URL starting with https:// or http://.";return}
+ if(!["https:","http:"].includes(parsed.protocol)){$("#adminFeedback").textContent="Only http and https game links are allowed.";return}
+ const editing=$("#editGameName").value;
+ const payload={action:editing?"update":"add",id:editing||undefined,game:{name,url:parsed.href,description,category:$("#gameCategory").value,status:"untested",tags:$("#gameTags").value.split(",").map(tag=>tag.trim()).filter(Boolean)}};
+ sendGitHubIssue("[Game Vault] "+(editing?"UPDATE ":"ADD ")+name,payload,$("#adminFeedback"));
+});
 $("#cancelEdit").addEventListener("click",resetGameForm);$$('[data-close]').forEach(button=>button.addEventListener("click",()=>closePanel(button.dataset.close)));$$(".panel-backdrop").forEach(backdrop=>backdrop.addEventListener("click",event=>{if(event.target===backdrop)closePanel(backdrop.id)}));document.addEventListener("keydown",event=>{if(event.key==="Escape")$$(".panel-backdrop:not([hidden])").forEach(panel=>closePanel(panel.id))});
-async function reportGame(game){if(!db){alert("Reporting is unavailable while the database is disconnected.");return}const message=prompt(`What is wrong with the link for ${game.name}?`);if(!message||!message.trim())return;const {error}=await db.from("reports").insert({game_id:game.dbId,message:message.trim()});if(error){alert("Couldn't send report: "+error.message);return}alert("Thanks! Your report has been sent.")}
+async function reportGame(game){const message=prompt("What is wrong with the link for "+game.name+"?");if(!message||!message.trim())return;const body="Game Vault broken-link report.\\n\\nGame: "+game.name+"\\nURL: "+game.url+"\\n\\n"+message.trim();const url="https://github.com/"+GITHUB_REPO+"/issues/new?title="+encodeURIComponent("[Game Vault] Broken link: "+game.name)+"&body="+encodeURIComponent(body);window.open(url,"_blank","noopener");}
 const currentSettings=loadSettings();
 function loadSettings(){let value={accent:"#A5C1D9",compact:false,animateSearch:true,scrollReveal:true,smoothScroll:true,reduceMotion:false,darkMode:false};try{value={...value,...JSON.parse(localStorage.getItem(settingsKey)||"{}")}}catch{}return value}
 function applySettings(value){motionSettings={animateSearch:value.animateSearch!==false,scrollReveal:value.scrollReveal!==false,smoothScroll:value.smoothScroll!==false,reduceMotion:!!value.reduceMotion};document.documentElement.style.setProperty("--highlight",value.accent);document.documentElement.style.setProperty("--blue",value.accent);document.documentElement.dataset.theme=value.darkMode?"dark":"light";document.body.classList.toggle("compact-cards",!!value.compact);document.body.classList.toggle("reduce-motion",!!value.reduceMotion);document.documentElement.classList.toggle("motion-search",motionSettings.animateSearch&&!motionSettings.reduceMotion);document.documentElement.classList.toggle("motion-scroll",motionSettings.smoothScroll&&!motionSettings.reduceMotion);render()}
