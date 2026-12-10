@@ -363,28 +363,80 @@ async function loadGames(){
  }
 }
 function resetFilters(){searchInput.value="";categorySelect.value="All games";sortSelect.value="popular";favouritesOnly=false;render()}
+function normalizeSearchText(value){
+ return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/&/g," and ").replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function editDistanceWithin(a,b,limit){
+ if(Math.abs(a.length-b.length)>limit)return limit+1;
+ let previous=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const current=[i];let rowMin=i;
+  for(let j=1;j<=b.length;j++){
+   const value=Math.min(current[j-1]+1,previous[j]+1,previous[j-1]+(a[i-1]===b[j-1]?0:1));
+   current[j]=value;if(value<rowMin)rowMin=value;
+  }
+  if(rowMin>limit)return limit+1;
+  previous=current;
+ }
+ return previous[b.length];
+}
+function scoreGameSearch(game,terms,fullQuery){
+ const fields=[
+  {value:game.name,weight:12},
+  {value:game.category,weight:7},
+  {value:game.desc,weight:5},
+  {value:(game.tags||[]).join(" "),weight:8},
+  {value:game.status||"",weight:2}
+ ].map(field=>({...field,text:normalizeSearchText(field.value)}));
+ const nameWords=fields[0].text.split(" ").filter(Boolean);
+ const acronym=nameWords.map(word=>word[0]).join("");
+ let total=0;
+ for(const term of terms){
+  let best=acronym===term?18:0;
+  for(const field of fields){
+   if(!field.text)continue;
+   const words=field.text.split(" ");
+   if(field.text===term)best=Math.max(best,field.weight+8);
+   if(field.text.includes(fullQuery)&&fullQuery.length>1)best=Math.max(best,field.weight+10);
+   for(const word of words){
+    if(word===term)best=Math.max(best,field.weight+7);
+    else if(word.startsWith(term))best=Math.max(best,field.weight+5);
+    else if(word.includes(term))best=Math.max(best,field.weight+3);
+    else if(term.length>=4){
+     const limit=term.length>=8?2:1;
+     if(editDistanceWithin(term,word,limit)<=limit)best=Math.max(best,field.weight+1);
+    }
+   }
+  }
+  if(best===0)return 0;
+  total+=best;
+ }
+ if(fullQuery.length>2&&fields[0].text.includes(fullQuery))total+=20;
+ return total;
+}
 function render(){
- const query=searchInput.value.trim().toLocaleLowerCase(),terms=query.split(/\s+/).filter(Boolean),category=categorySelect.value;
- let list=games.map(game=>{const fields=[game.name,game.category,game.desc,...game.tags].map(value=>String(value||"").toLocaleLowerCase());const score=terms.reduce((total,term)=>total+Math.max(0,...fields.map((field,index)=>field===term?(index===0?10:6):field.startsWith(term)?(index===0?7:4):field.includes(term)?(index===0?5:2):0)),0);return {...game,score}})
+ const fullQuery=normalizeSearchText(searchInput.value),terms=fullQuery.split(" ").filter(Boolean),category=categorySelect.value;
+ let list=games.map(game=>({...game,score:terms.length?scoreGameSearch(game,terms,fullQuery):0}))
  .filter(game=>(category==="All games"||game.category===category)&&(!favouritesOnly||saved.has(game.name))&&(!terms.length||game.score>0));
- if(sortSelect.value==="popular")list.sort((a,b)=>b.uses-a.uses);
- if(sortSelect.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
- if(sortSelect.value==="new")list.sort((a,b)=>b.added.localeCompare(a.added));
- if(sortSelect.value==="relevance")list.sort((a,b)=>b.score-a.score||b.uses-a.uses);
- $("#count").textContent=String(list.length).padStart(2,"0");$("#countLabel").textContent=list.length===1?"GAME IN VIEW":"GAMES IN VIEW";$("#clearSearch").hidden=!query;$("#savedCount").textContent=String(saved.size);$("#favouritesOnly").setAttribute("aria-pressed",String(favouritesOnly));
- $("#archiveStatus").textContent=`Showing ${list.length.toLocaleString()} of ${games.length.toLocaleString()} games${query?` for “${query}”`:""}.`;gamesRoot.replaceChildren();
- if(!list.length){const empty=document.createElement("div");empty.className="empty";const heading=document.createElement("strong");heading.textContent=favouritesOnly&&saved.size===0?"No saved games yet":"No games found";const message=document.createElement("span");message.textContent=favouritesOnly&&saved.size===0?"Use the heart on a game card to save it here.":"Try a different search or reset your filters.";const reset=document.createElement("button");reset.type="button";reset.textContent="Reset search and filters";reset.addEventListener("click",resetFilters);empty.append(heading,message,document.createElement("br"),reset);gamesRoot.append(empty);return;}
+ if(terms.length)list.sort((a,b)=>b.score-a.score||b.uses-a.uses||a.name.localeCompare(b.name));
+ else if(sortSelect.value==="popular")list.sort((a,b)=>b.uses-a.uses);
+ else if(sortSelect.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+ else if(sortSelect.value==="new")list.sort((a,b)=>b.added.localeCompare(a.added));
+ else if(sortSelect.value==="relevance")list.sort((a,b)=>b.uses-a.uses);
+ $("#count").textContent=String(list.length).padStart(2,"0");$("#countLabel").textContent=list.length===1?"GAME IN VIEW":"GAMES IN VIEW";$("#clearSearch").hidden=!fullQuery;$("#savedCount").textContent=String(saved.size);$("#favouritesOnly").setAttribute("aria-pressed",String(favouritesOnly));
+ $("#archiveStatus").textContent="Showing "+list.length.toLocaleString()+" of "+games.length.toLocaleString()+" games"+(fullQuery?" matching “"+searchInput.value.trim()+"”":"")+".";gamesRoot.replaceChildren();
+ if(!list.length){const empty=document.createElement("div");empty.className="empty";const heading=document.createElement("strong");heading.textContent=favouritesOnly&&saved.size===0?"No saved games yet":"No games found";const message=document.createElement("span");message.textContent=favouritesOnly&&saved.size===0?"Use the heart on a game card to save it here.":"Try a shorter search, check the spelling, or reset your filters.";const reset=document.createElement("button");reset.type="button";reset.textContent="Reset search and filters";reset.addEventListener("click",resetFilters);empty.append(heading,message,document.createElement("br"),reset);gamesRoot.append(empty);return;}
  const fragment=document.createDocumentFragment();list.forEach(game=>{
-  const card=document.createElement("article");card.className="game-card";if(query&&motionSettings.animateSearch&&!motionSettings.reduceMotion)card.classList.add("search-enter");if(motionSettings.scrollReveal&&!motionSettings.reduceMotion)card.classList.add("scroll-reveal");
+  const card=document.createElement("article");card.className="game-card";if(fullQuery&&motionSettings.animateSearch&&!motionSettings.reduceMotion)card.classList.add("search-enter");if(motionSettings.scrollReveal&&!motionSettings.reduceMotion)card.classList.add("scroll-reveal");
   const top=document.createElement("div");top.className="card-top";const icon=document.createElement("div");icon.className="game-icon";icon.setAttribute("aria-hidden","true");icon.textContent=game.icon||game.name.slice(0,2).toUpperCase();const tag=document.createElement("span");tag.className="tag";tag.textContent=game.category;top.append(icon,tag);
   const title=document.createElement("h3");title.textContent=game.name;const description=document.createElement("p");description.textContent=game.desc;
   const bottom=document.createElement("div");bottom.className="card-bottom";const actions=document.createElement("div");actions.className="card-actions";
-  const launch=document.createElement("a");launch.className="launch";launch.textContent="Launch game ↗";launch.href=safeUrl(game.url);launch.target="_blank";launch.rel="noopener noreferrer";launch.setAttribute("aria-label",`Launch ${game.name} in a new tab`);
-  const save=document.createElement("button");save.className="save-game";save.type="button";save.textContent=saved.has(game.name)?"♥":"♡";save.setAttribute("aria-pressed",String(saved.has(game.name)));save.setAttribute("aria-label",saved.has(game.name)?`Remove ${game.name} from saved games`:`Save ${game.name}`);save.addEventListener("click",()=>{if(saved.has(game.name))saved.delete(game.name);else saved.add(game.name);try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{}render()});
+  const launch=document.createElement("a");launch.className="launch";launch.textContent="Launch game ↗";launch.href=safeUrl(game.url);launch.target="_blank";launch.rel="noopener noreferrer";launch.setAttribute("aria-label","Launch "+game.name+" in a new tab");
+  const save=document.createElement("button");save.className="save-game";save.type="button";save.textContent=saved.has(game.name)?"♥":"♡";save.setAttribute("aria-pressed",String(saved.has(game.name)));save.setAttribute("aria-label",saved.has(game.name)?"Remove "+game.name+" from saved games":"Save "+game.name);save.addEventListener("click",()=>{if(saved.has(game.name))saved.delete(game.name);else saved.add(game.name);try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{}render()});
   const copy=document.createElement("button");copy.className="copy-game-link";copy.type="button";copy.textContent="Copy link";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(safeUrl(game.url));copy.textContent="Copied!";setTimeout(()=>copy.textContent="Copy link",1400)}catch{copy.textContent="Copy unavailable"}});
   actions.append(launch,save,copy);
   if(game.dbId){const report=document.createElement("button");report.className="copy-game-link";report.type="button";report.textContent="Report link";report.addEventListener("click",()=>reportGame(game));actions.append(report)}
-  const views=document.createElement("span");views.className="tag";views.textContent=`${game.uses.toLocaleString()} views`;bottom.append(actions,views);card.append(top,title,description,bottom);fragment.append(card);
+  const views=document.createElement("span");views.className="tag";views.textContent=game.uses.toLocaleString()+" views";bottom.append(actions,views);card.append(top,title,description,bottom);fragment.append(card);
  });gamesRoot.append(fragment);
  if(scrollObserver){scrollObserver.disconnect();scrollObserver=null}if(motionSettings.scrollReveal&&!motionSettings.reduceMotion&&"IntersectionObserver" in window){scrollObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");scrollObserver.unobserve(entry.target)}}),{threshold:.08,rootMargin:"0px 0px -30px 0px"});gamesRoot.querySelectorAll(".scroll-reveal").forEach(card=>scrollObserver.observe(card))}else gamesRoot.querySelectorAll(".scroll-reveal").forEach(card=>card.classList.add("is-visible"));
 }
