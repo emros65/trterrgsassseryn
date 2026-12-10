@@ -288,8 +288,8 @@ html.motion-scroll{scroll-behavior:smooth}
 
 <div class="panel-backdrop" id="adminPanel" hidden>
  <section class="vault-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-  <div class="panel-heading"><div><span class="panel-kicker">LIVE ARCHIVE CONTROLS</span><h2 id="adminTitle">Archive manager</h2></div><button class="panel-close" type="button" data-close="adminPanel" aria-label="Close admin panel">×</button></div>
-  <p class="panel-note">Manage the shared Game Vault collection. Games are stored in the live database, separately from this website design.</p>
+  <div class="panel-heading"><div><span class="panel-kicker">GITHUB ARCHIVE CONTROLS</span><h2 id="adminTitle">Archive manager</h2></div><button class="panel-close" type="button" data-close="adminPanel" aria-label="Close admin panel">×</button></div>
+  <p class="panel-note">Manage the shared Game Vault collection. Games are stored in GitHub's games.json file, separately from this website design. Changes are applied through a secure GitHub Actions workflow.</p>
   <form id="gameForm" class="admin-form">
    <input type="hidden" id="editGameName">
    <label>Game name<input id="gameName" required maxlength="60" placeholder="e.g. SuperTuxKart"></label>
@@ -301,7 +301,7 @@ html.motion-scroll{scroll-behavior:smooth}
   </form>
   <div class="form-actions backup-actions"><button class="filter-reset" id="exportGames" type="button">↓ Download game backup (.json)</button></div>
   <p class="form-feedback" id="backupFeedback" role="status" aria-live="polite"></p>
-  <div class="admin-list-heading"><h3>Games in the live archive</h3><span id="adminGameCount"></span></div>
+  <div class="admin-list-heading"><h3>Games in the GitHub archive</h3><span id="adminGameCount"></span></div>
   <div class="admin-game-list" id="adminGameList"></div>
  </section>
 </div>
